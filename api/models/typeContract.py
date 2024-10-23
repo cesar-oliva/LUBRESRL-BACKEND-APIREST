@@ -1,0 +1,19 @@
+from django.db import models
+
+
+# Create your models here.
+class TypeContract(models.Model):
+    class Meta:
+        app_label = 'api'
+        verbose_name = 'typecontract'
+        verbose_name_plural = 'typecontracts'
+        ordering = ['id',]
+
+    def __str__(self):
+        cadena = (self.id)
+        return cadena
+    
+    description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
+    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
+    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    status = models.BooleanField(default=False)
