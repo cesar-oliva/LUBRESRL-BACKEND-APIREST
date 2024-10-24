@@ -13,6 +13,7 @@ class TypeContract(models.Model):
         cadena = (self.id)
         return cadena
     
+    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza

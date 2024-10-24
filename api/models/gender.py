@@ -12,6 +12,10 @@ class Gender(models.Model):
         cadena = (self.description)
         return cadena
     
+    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=25,blank=False, null=False, verbose_name='gender')
+    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
+    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    status = models.BooleanField(default=False)
 
     

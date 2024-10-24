@@ -17,7 +17,8 @@ class Contract(models.Model):
     
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
     typeContract = models.ForeignKey(TypeContract, on_delete=models.CASCADE)
-    date_end = models.DateField(blank = True,null=True)
+    date_start = models.DateField()
+    date_end = models.DateField()
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=False)
