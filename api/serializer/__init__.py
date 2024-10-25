@@ -1,12 +1,12 @@
-from . import serializerEmployee
-from . import serializerGender
-from . import serializerLaborAgreement
-from . import serializerDepartament
-from . import serializerAddress
-from . import serializerWorkstation
-from . import serializerSocialSecurity
-from . import serializerTypeContract
-from . import serializerBusinessUnit
-from . import serializerContract
-from .import serializerVacation
-from .import serializerVacationTrip
+from . import employee
+from . import gender
+from . import contract
+from . import type_contract
+from . import departament
+from . import workstation
+from . import address
+from . import business_unit
+from . import labor_agreement
+from . import social_security
+from . import vacation
+from . import vacation_trip

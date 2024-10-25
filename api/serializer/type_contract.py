@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.models.typeContract import TypeContract
+from api.models.type_contract import TypeContract
 
 class SerializerTypeContract(serializers.ModelSerializer):
     class Meta:

@@ -1,5 +1,5 @@
 from django.db import models
-from api.models.businessUnit import BusinessUnit
+from api.models.business_unit import BusinessUnit
 from api.models.workstation import Workstation
 from api.models.employee import Employee
 from api.models.departament import Departament
@@ -19,9 +19,9 @@ class WorkstationRotation(models.Model):
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
     departament = models.ForeignKey(Departament, on_delete=models.CASCADE)
     workstation = models.ForeignKey(Workstation, on_delete=models.CASCADE)
-    businessUnit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE)
-    date_start = models.DateField()
-    date_end = models.DateField()
+    business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE)
+    date_start = models.DateField(blank=False, null=False)
+    date_end = models.DateField(blank=False, null=False)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)

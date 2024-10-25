@@ -1,7 +1,8 @@
 from django.db import models
 from api.models.employee import Employee
-from api.models.typeContract import TypeContract
-from api.models.laborAgreement import LaborAgreement
+from api.models.type_contract import TypeContract
+from api.models.labor_agreement import LaborAgreement
+from datetime import datetime,timedelta
 
 
 # Create your models here.
@@ -14,13 +15,33 @@ class Contract(models.Model):
 
     def __str__(self):
         cadena = (self.id)
-        return cadena
+        return str(cadena)
     
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
-    typeContract = models.ForeignKey(TypeContract, on_delete=models.CASCADE)
-    laborAgreement = models.ForeignKey(LaborAgreement, on_delete=models.CASCADE)
-    date_start = models.DateField()
-    date_end = models.DateField()
+    type_contract = models.ForeignKey(TypeContract, on_delete=models.CASCADE)
+    labor_agreement = models.ForeignKey(LaborAgreement, on_delete=models.CASCADE)
+    date_start = models.DateField(blank=False, null=True)
+    date_end = models.DateField(blank=True, null=True)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)
+    
+    def get_vacation(self):
+        if datetime.now().year - self.date_start.year < 5:
+            return  14
+        if datetime.now().year - self.date_start.year < 10:
+            return  21
+        if datetime.now().year - self.date_start.year < 20:
+            return  28
+        if datetime.now().year - self.date_start.year >= 20:
+            return  35
+    
+    def get_antique(self):
+        if self.is_Active:
+            return str(datetime.now().year - self.date_start.year)+" years"
+        else:
+            return str(self.date_end.year - self.date_start.year)+" years"
+        
+    def set_vacation(self):
+        return get_vacation()
+        

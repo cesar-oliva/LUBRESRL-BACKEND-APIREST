@@ -1,6 +1,6 @@
 from django.db import models
 from api.models.gender import Gender
-from api.models.socialSecurity import SocialSecurity
+from api.models.social_security import SocialSecurity
 from datetime import datetime,timedelta
 from django.utils.html import format_html
 
@@ -23,12 +23,12 @@ class Employee(models.Model):
     first_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='first name')
     last_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='last name')
     gender = models.ForeignKey(Gender, on_delete=models.CASCADE)
-    socialSecurity= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
+    social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
     phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
     email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)
     
     def get_age(self):
         return  datetime.now().year - self.birth_date.year
@@ -38,3 +38,9 @@ class Employee(models.Model):
             return  format_html('<span style="color: red;">{0}</span>'.format(self.get_age()))
         else:
             return  format_html('<span style="color: blue;">{0}</span>'.format(self.get_age()))
+        
+
+
+
+
+#user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)

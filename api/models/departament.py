@@ -1,5 +1,5 @@
 from django.db import models
-from api.models.businessUnit import BusinessUnit
+from api.models.business_unit import BusinessUnit
 from api.models.workstation import Workstation
 from api.models.employee import Employee
 
@@ -17,11 +17,11 @@ class Departament(models.Model):
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=50,blank=False, null=False, verbose_name='departament')
-    businessUnit = models.ManyToManyField(BusinessUnit, through='WorkstationRotation', blank=True)
+    business_unit = models.ManyToManyField(BusinessUnit, through='WorkstationRotation', blank=True)
     workstation = models.ManyToManyField(Workstation, through='WorkstationRotation', blank=True)
     employee = models.ManyToManyField(Employee, through='WorkstationRotation', blank=True)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)
 
     

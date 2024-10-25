@@ -16,7 +16,7 @@ class Address(models.Model):
     
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
     street = models.CharField(max_length=50,blank=True, null=False, verbose_name='street')
-    number= models.CharField(max_length=10, blank=True, null=True, verbose_name='number')
+    number = models.CharField(max_length=10, blank=True, null=True, verbose_name='number')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)

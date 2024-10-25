@@ -1,17 +1,17 @@
 from django.urls import path, include
 from rest_framework import routers
-from api.view.viewEmployee import EmployeeViewSet
-from api.view.viewGender import GenderViewSet
-from api.view.viewContract import ContractViewSet
-from api.view.viewAddress import AddressViewSet
-from api.view.viewDepartament import DepartamentViewSet
-from api.view.viewWorkstation import WorkstationViewSet
-from api.view.viewTypeContract import TypeContractViewSet
-from api.view.viewBusinessUnit import BusinessUnitViewSet
-from api.view.viewSocialSecurity import SocialSecurityViewSet
-from api.view.viewLaborAgreement import LaborAgreementViewSet
-from api.view.viewVacation import VacationViewSet
-from api.view.viewVacationTrip import VacationTripViewSet
+from api.view.employee import EmployeeViewSet
+from api.view.gender import GenderViewSet
+from api.view.contract import ContractViewSet
+from api.view.address import AddressViewSet
+from api.view.departament import DepartamentViewSet
+from api.view.workstation import WorkstationViewSet
+from api.view.type_contract import TypeContractViewSet
+from api.view.business_unit import BusinessUnitViewSet
+from api.view.social_security import SocialSecurityViewSet
+from api.view.labor_agreement import LaborAgreementViewSet
+from api.view.vacation import VacationViewSet
+from api.view.vacation_trip import VacationTripViewSet
 
 router = routers.DefaultRouter()
 router.register(r'Employee',EmployeeViewSet)

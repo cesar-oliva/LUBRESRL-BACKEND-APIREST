@@ -1,21 +1,20 @@
 from django.db import models
 
+
 # Create your models here.
-class BusinessUnit(models.Model):
+class TypeContract(models.Model):
     class Meta:
         app_label = 'api'
-        verbose_name = 'businessUnit'
-        verbose_name_plural = 'businessUnits'
+        verbose_name = 'typecontract'
+        verbose_name_plural = 'typecontracts'
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.description)
+        cadena = (self.code)
         return cadena
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='departament')
+    description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
-
-    
+    is_Active = models.BooleanField(default=True)

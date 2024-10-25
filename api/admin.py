@@ -4,33 +4,33 @@ from api.models.gender import Gender
 from api.models.workstation import Workstation
 from api.models.address import Address
 from api.models.departament import Departament
-from api.models.typeContract import TypeContract
-from api.models.businessUnit import BusinessUnit
-from api.models.laborAgreement import LaborAgreement 
-from api.models.socialSecurity import SocialSecurity
-from api.models.workstationRotation import WorkstationRotation
+from api.models.type_contract import TypeContract
+from api.models.business_unit import BusinessUnit
+from api.models.labor_agreement import LaborAgreement 
+from api.models.social_security import SocialSecurity
+from api.models.workstation_rotation import WorkstationRotation
 from api.models.vacation import Vacation
-from api.models.vacationTrip import VacationTrip
+from api.models.vacation_trip import VacationTrip
 from api.models.contract import Contract
-from api.resources.employeeResource import EmployeeResource
-from api.resources.businessUnitResource import BusinessUnitResource
-from api.resources.addressResource import AddressResource
-from api.resources.departamentResource import DepartamentResource
-from api.resources.workstationResource import WorkstationResource
-from api.resources.genderResource import GenderResource
-from api.resources.typeContractResource import TypeContractResource
-from api.resources.contractResource import ContractResource
-from api.resources.socialSecurityResource import SocialSecurityResource
-from api.resources.laborAgreementResource import LaborAgreementResource
-from api.resources.vacationTripResource import VacationTripResource
-from api.resources.vacationResource import VacationResource
+from api.resources.employee import EmployeeResource
+from api.resources.business_unit import BusinessUnitResource
+from api.resources.address import AddressResource
+from api.resources.departament import DepartamentResource
+from api.resources.workstation import WorkstationResource
+from api.resources.gender import GenderResource
+from api.resources.type_contract import TypeContractResource
+from api.resources.contract import ContractResource
+from api.resources.social_security import SocialSecurityResource
+from api.resources.labor_agreement import LaborAgreementResource
+from api.resources.vacation_trip import VacationTripResource
+from api.resources.vacation import VacationResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 # Register your models here.
 
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
-    list_display = ('cuil','last_name','first_name','phone','set_age', 'gender','status')  #muestra los campos en admin
+    list_display = ('cuil','last_name','first_name','phone','set_age', 'gender','is_Active')  #muestra los campos en admin
     search_fields = ('dni','cuil') #campos para realizar busqueda
     list_filter = ('last_name','dni',) # agregar filtro
     date_hierarchy = 'date_creation' #agrega un estilo de filtrado tipo breakcump
@@ -72,6 +72,22 @@ class GenderAdmin(ImportExportModelAdmin):
     
 class ContractAdmin(ImportExportModelAdmin):
     resource_classes = [ContractResource]
+    list_display = ('cuil','last_name','first_name','type_contract','date_start','antique','date_end','is_Active')
+    
+    def last_name(self,obj):
+        return obj.employee.last_name #convierte a Mayuscula el objeto
+    
+    def first_name(self,obj):
+        return obj.employee.first_name #convierte a Mayuscula el objeto
+    
+    def type_contract(self,obj):
+        return obj.typeContract.description #convierte a Mayuscula el objeto
+    
+    def antique(self,obj):
+        return obj.get_antique() #convierte a Mayuscula el objeto
+    
+    def cuil(self,obj):
+        return obj.employee.cuil #convierte a Mayuscula el objeto
 
 class WorkstationAdmin(ImportExportModelAdmin):
     resource_classes = [WorkstationResource]

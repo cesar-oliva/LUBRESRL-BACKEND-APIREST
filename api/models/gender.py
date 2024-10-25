@@ -16,6 +16,6 @@ class Gender(models.Model):
     description = models.CharField(max_length=25,blank=False, null=False, verbose_name='gender')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)
 
     

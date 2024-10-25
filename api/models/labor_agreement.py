@@ -9,11 +9,11 @@ class LaborAgreement(models.Model):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.id)
+        cadena = (self.code)
         return cadena
     
     code = models.CharField(max_length=6,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=50,blank=False, null=False, verbose_name='laborAgreement')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)

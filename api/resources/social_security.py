@@ -1,5 +1,5 @@
 from import_export import resources
-from api.models.socialSecurity import SocialSecurity
+from api.models.social_security import SocialSecurity
 
 class SocialSecurityResource(resources.ModelResource):
 

@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from api.models.laborAgreement import LaborAgreement
-from api.serializer.serializerLaborAgreement import SerializerLaborAgreement
+from api.models.labor_agreement import LaborAgreement
+from api.serializer.labor_agreement import SerializerLaborAgreement
 
 # Create your views here.
 class LaborAgreementViewSet(viewsets.ModelViewSet):

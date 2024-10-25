@@ -15,8 +15,8 @@ class VacationTrip(models.Model):
         return cadena
     
     vacation = models.ForeignKey(Vacation, on_delete=models.CASCADE)
-    date_start = models.DateField()
-    date_end = models.DateField()
+    date_start = models.DateField(blank=False, null=False)
+    date_end = models.DateField(blank=False, null=False)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    status = models.BooleanField(default=False)
+    is_Active = models.BooleanField(default=True)

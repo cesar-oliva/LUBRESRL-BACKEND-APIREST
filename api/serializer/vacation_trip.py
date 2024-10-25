@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.models.vacationTrip import VacationTrip
+from api.models.vacation_trip import VacationTrip
 
 class SerializerVacationTrip(serializers.ModelSerializer):
     class Meta:

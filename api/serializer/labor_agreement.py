@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from api.models.laborAgreement import LaborAgreement
+from api.models.labor_agreement import LaborAgreement
 
 class SerializerLaborAgreement(serializers.ModelSerializer):
     class Meta:
