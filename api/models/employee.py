@@ -30,11 +30,11 @@ class Employee(models.Model):
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=False)
     
-    def age(self):
+    def get_age(self):
         return  datetime.now().year - self.birth_date.year
     
-    def color(self):
-        if self.age() > 60:
-            return  format_html('<span style="color: blue;">{0}</span>'.format(self.age()))
+    def set_age(self):
+        if self.get_age() > 60:
+            return  format_html('<span style="color: red;">{0}</span>'.format(self.get_age()))
         else:
-            return  format_html('<span style="color: red;">{0}</span>'.format(self.age()))
+            return  format_html('<span style="color: blue;">{0}</span>'.format(self.get_age()))

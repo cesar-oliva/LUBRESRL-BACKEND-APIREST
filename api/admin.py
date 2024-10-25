@@ -25,11 +25,12 @@ from api.resources.laborAgreementResource import LaborAgreementResource
 from api.resources.vacationTripResource import VacationTripResource
 from api.resources.vacationResource import VacationResource
 from import_export.admin import ImportExportModelAdmin
+from unfold.admin import ModelAdmin
 # Register your models here.
 
-class EmployeeAdmin(ImportExportModelAdmin):
+class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
-    list_display = ('cuil','last_name','first_name','phone','age','color', 'gender')  #muestra los campos en admin
+    list_display = ('cuil','last_name','first_name','phone','set_age', 'gender','status')  #muestra los campos en admin
     search_fields = ('dni','cuil') #campos para realizar busqueda
     list_filter = ('last_name','dni',) # agregar filtro
     date_hierarchy = 'date_creation' #agrega un estilo de filtrado tipo breakcump
