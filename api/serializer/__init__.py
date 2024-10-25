@@ -8,3 +8,5 @@ from . import serializerSocialSecurity
 from . import serializerTypeContract
 from . import serializerBusinessUnit
 from . import serializerContract
+from .import serializerVacation
+from .import serializerVacationTrip

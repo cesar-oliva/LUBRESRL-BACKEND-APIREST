@@ -9,3 +9,5 @@ from . import businessUnit
 from . import workstationRotation
 from . import laborAgreement
 from . import socialSecurity
+from . import vacation
+from . import vacationTrip

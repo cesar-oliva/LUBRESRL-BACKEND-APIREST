@@ -10,6 +10,8 @@ from api.view.viewTypeContract import TypeContractViewSet
 from api.view.viewBusinessUnit import BusinessUnitViewSet
 from api.view.viewSocialSecurity import SocialSecurityViewSet
 from api.view.viewLaborAgreement import LaborAgreementViewSet
+from api.view.viewVacation import VacationViewSet
+from api.view.viewVacationTrip import VacationTripViewSet
 
 router = routers.DefaultRouter()
 router.register(r'Employee',EmployeeViewSet)
@@ -22,6 +24,8 @@ router.register(r'Address',AddressViewSet)
 router.register(r'TypeContract',TypeContractViewSet)
 router.register(r'SocialSecurity',SocialSecurityViewSet)
 router.register(r'LaborAgreement',LaborAgreementViewSet)
+router.register(r'Vacation',VacationViewSet)
+router.register(r'VacationTrip',VacationTripViewSet)
 
 urlpatterns =[
     path('',include(router.urls))

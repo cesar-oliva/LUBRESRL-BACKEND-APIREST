@@ -8,3 +8,5 @@ from . import viewSocialSecurity
 from . import viewWorkstation
 from . import viewTypeContract
 from . import viewContract
+from .import viewVacation
+from .import viewVacationTrip

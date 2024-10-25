@@ -1,6 +1,9 @@
 from django.db import models
 from api.models.gender import Gender
 from api.models.socialSecurity import SocialSecurity
+from datetime import datetime,timedelta
+from django.utils.html import format_html
+
 
 # Create your models here.
 class Employee(models.Model):
@@ -26,3 +29,12 @@ class Employee(models.Model):
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=False)
+    
+    def age(self):
+        return  datetime.now().year - self.birth_date.year
+    
+    def color(self):
+        if self.age() > 60:
+            return  format_html('<span style="color: blue;">{0}</span>'.format(self.age()))
+        else:
+            return  format_html('<span style="color: red;">{0}</span>'.format(self.age()))

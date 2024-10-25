@@ -9,7 +9,7 @@ class SocialSecurity(models.Model):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.id)
+        cadena = (self.code)
         return cadena
     
     code = models.CharField(max_length=6,blank=False, null=False, verbose_name='code')

@@ -8,3 +8,5 @@ from . import addressResource
 from . import businessUnitResource
 from . import laborAgreementResource
 from . import socialSecurityResource
+from . import vacationResource
+from .import vacationTripResource
