@@ -6,3 +6,6 @@ from . import departament
 from . import workstation
 from . import address
 from . import businessUnit
+from . import workstationRotation
+from . import laborAgreement
+from . import socialSecurity
