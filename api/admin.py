@@ -30,7 +30,7 @@ from unfold.admin import ModelAdmin
 
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
-    list_display = ('cuil','last_name','first_name','phone','age', 'gender','is_Active')  #muestra los campos en admin
+    list_display = ('number_file','cuil','last_name','first_name','phone','age', 'gender','is_Active')  #muestra los campos en admin
     search_fields = ('dni','cuil') #campos para realizar busqueda
     list_filter = ('last_name','dni',) # agregar filtro
     date_hierarchy = 'date_creation' #agrega un estilo de filtrado tipo breakcump
@@ -58,6 +58,10 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     def age(self,obj):
         return obj.set_age() #convierte a Mayuscula el objeto
     
+    def number_file(self,obj):
+        len_num = len(str(obj.id))
+        print(len_num)
+        return "000"+str(obj.id) #convierte a Mayuscula el objeto
     """
     def datos(self,obj):
         return obj.last_name.upper() #convierte a Mayuscula el objeto
@@ -93,6 +97,8 @@ class ContractAdmin(ImportExportModelAdmin):
     
     def age(self,obj):
         return obj.employee.set_age() #convierte a Mayuscula el objeto
+    
+    
 
 class WorkstationAdmin(ImportExportModelAdmin):
     resource_classes = [WorkstationResource]
