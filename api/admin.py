@@ -70,6 +70,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
 
 class GenderAdmin(ImportExportModelAdmin):
     resource_classes = [GenderResource]
+    list_display = ('code','description','is_Active') 
     
 class ContractAdmin(ImportExportModelAdmin):
     resource_classes = [ContractResource]
