@@ -11,7 +11,7 @@ class Address(models.Model):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.id)
+        cadena = (self.street)
         return cadena
     
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)

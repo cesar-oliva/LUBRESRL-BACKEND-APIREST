@@ -96,30 +96,39 @@ class ContractAdmin(ImportExportModelAdmin):
 
 class WorkstationAdmin(ImportExportModelAdmin):
     resource_classes = [WorkstationResource]
+    list_display = ('code','description','is_Active') 
 
 class DepartamentAdmin(ImportExportModelAdmin):
     resource_classes = [DepartamentResource]
+    list_display = ('code','description','is_Active') 
 
 class TypeContractAdmin(ImportExportModelAdmin):
     resource_classes = [TypeContractResource]
+    list_display = ('code','description','is_Active') 
 
 class AddressAdmin(ImportExportModelAdmin):
     resource_classes = [AddressResource]
+    list_display = ('street','number','is_Active') 
 
 class BusinessUnitAdmin(ImportExportModelAdmin):
     resource_classes = [BusinessUnitResource]
+    list_display = ('code','description','is_Active') 
 
 class SocialSecurityAdmin(ImportExportModelAdmin):
     resource_classes = [SocialSecurityResource]
+    list_display = ('code','description','is_Active') 
 
 class LaborAgreementAdmin(ImportExportModelAdmin):
     resource_classes = [LaborAgreementResource]
+    list_display = ('code','description','is_Active') 
 
 class VacationAdmin(ImportExportModelAdmin):
     resource_classes = [VacationResource]
+    list_display = ('period','available_day','pending_day','is_Active') 
 
 class VacationTripAdmin(ImportExportModelAdmin):
     resource_classes = [VacationTripResource]
+    list_display = ('date_start','date_end','is_Active') 
 
 
 admin.site.register(Employee, EmployeeAdmin)
