@@ -72,11 +72,11 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
 
 
 
-class GenderAdmin(ImportExportModelAdmin):
+class GenderAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [GenderResource]
     list_display = ('code','description','is_Active') 
     
-class ContractAdmin(ImportExportModelAdmin):
+class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
     list_display = ('cuil','last_name','first_name','type_contract','date_start','antique','date_end','is_Active')
     
@@ -100,39 +100,39 @@ class ContractAdmin(ImportExportModelAdmin):
     
     
 
-class WorkstationAdmin(ImportExportModelAdmin):
+class WorkstationAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [WorkstationResource]
     list_display = ('code','description','is_Active') 
 
-class DepartamentAdmin(ImportExportModelAdmin):
+class DepartamentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [DepartamentResource]
     list_display = ('code','description','is_Active') 
 
-class TypeOfContractAdmin(ImportExportModelAdmin):
+class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
     list_display = ('code','description','is_Active') 
 
-class AddressAdmin(ImportExportModelAdmin):
+class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [AddressResource]
     list_display = ('street','number','is_Active') 
 
-class BusinessUnitAdmin(ImportExportModelAdmin):
+class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [BusinessUnitResource]
     list_display = ('code','description','is_Active') 
 
-class SocialSecurityAdmin(ImportExportModelAdmin):
+class SocialSecurityAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SocialSecurityResource]
     list_display = ('code','description','is_Active') 
 
-class LaborAgreementAdmin(ImportExportModelAdmin):
+class LaborAgreementAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [LaborAgreementResource]
     list_display = ('code','description','is_Active') 
 
-class VacationAdmin(ImportExportModelAdmin):
+class VacationAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationResource]
     list_display = ('period','available_day','pending_day','is_Active') 
 
-class VacationTripAdmin(ImportExportModelAdmin):
+class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationTripResource]
     list_display = ('date_start','date_end','is_Active') 
 
