@@ -1,0 +1,20 @@
+from django.db import models
+
+
+# Create your models here.
+class TypeOfContract(models.Model):
+    class Meta:
+        app_label = 'rrhh'
+        verbose_name = 'typeofcontract'
+        verbose_name_plural = 'typeofcontracts'
+        ordering = ['id',]
+
+    def __str__(self):
+        cadena = (self.code)
+        return cadena
+    
+    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
+    description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
+    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
+    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    is_Active = models.BooleanField(default=True)
