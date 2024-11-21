@@ -5,7 +5,7 @@ from rrhh.models.models_employee import Employee
 # Create your models here.
 class Address(models.Model):
     class Meta:
-        app_label = 'rrhh'
+        app_label = 'common'
         verbose_name = 'address'
         verbose_name_plural = 'addresses'
         ordering = ['id',]

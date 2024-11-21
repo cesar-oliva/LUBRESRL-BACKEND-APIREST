@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rrhh.models.models_address import Address
+from common.models.models_address import Address
 
 class SerializerAddress(serializers.ModelSerializer):
     class Meta:

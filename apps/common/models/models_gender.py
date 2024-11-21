@@ -3,7 +3,7 @@ from django.db import models
 # Create your models here.
 class Gender(models.Model):
     class Meta:
-        app_label = 'rrhh'
+        app_label = 'common'
         verbose_name = 'gender'
         verbose_name_plural = 'genders'
         ordering = ['id',]

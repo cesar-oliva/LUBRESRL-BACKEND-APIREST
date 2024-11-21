@@ -56,7 +56,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'import_export',
-    'rrhh'
+    'rrhh',
+    'common'
 ]
 
 MIDDLEWARE = [

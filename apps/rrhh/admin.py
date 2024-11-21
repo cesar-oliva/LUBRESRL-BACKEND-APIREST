@@ -1,8 +1,6 @@
 from django.contrib import admin
 from rrhh.models.models_employee import Employee
-from rrhh.models.models_gender import Gender
 from rrhh.models.models_workstation import Workstation
-from rrhh.models.models_address import Address
 from rrhh.models.models_departament import Departament
 from rrhh.models.models_type_of_contract import TypeOfContract
 from rrhh.models.models_business_unit import BusinessUnit
@@ -14,10 +12,8 @@ from rrhh.models.models_vacation_trip import VacationTrip
 from rrhh.models.models_contract import Contract
 from rrhh.resources.resources_employee import EmployeeResource
 from rrhh.resources.resources_business_unit import BusinessUnitResource
-from rrhh.resources.resources_address import AddressResource
 from rrhh.resources.resources_departament import DepartamentResource
 from rrhh.resources.resources_workstation import WorkstationResource
-from rrhh.resources.resources_gender import GenderResource
 from rrhh.resources.resources_type_of_contract import TypeOfContractResource
 from rrhh.resources.resources_contract import ContractResource
 from rrhh.resources.resources_social_security import SocialSecurityResource
@@ -70,12 +66,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     datos.admin_order_field = 'dni' #indica el ordenamiento a traves del link en dni
     """
 
-
-
-class GenderAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [GenderResource]
-    list_display = ('code','description','is_Active') 
-    
+   
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
     list_display = ('cuil','last_name','first_name','type_contract','date_start','antique','date_end','is_Active')
@@ -112,10 +103,6 @@ class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
     list_display = ('code','description','is_Active') 
 
-class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [AddressResource]
-    list_display = ('street','number','is_Active') 
-
 class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [BusinessUnitResource]
     list_display = ('code','description','is_Active') 
@@ -138,11 +125,10 @@ class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
 
 
 admin.site.register(Employee, EmployeeAdmin)
-admin.site.register(Gender, GenderAdmin)
 admin.site.register(Contract, ContractAdmin)
 admin.site.register(Workstation, WorkstationAdmin)
 admin.site.register(Departament, DepartamentAdmin)
-admin.site.register(Address, AddressAdmin)
+
 admin.site.register(BusinessUnit, BusinessUnitAdmin)
 admin.site.register(TypeOfContract, TypeOfContractAdmin)
 admin.site.register(SocialSecurity, SocialSecurityAdmin)

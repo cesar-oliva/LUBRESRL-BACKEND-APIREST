@@ -1,5 +1,5 @@
 from django.db import models
-from rrhh.models.models_gender import Gender
+from common.models.models_gender import Gender
 from rrhh.models.models_social_security import SocialSecurity
 from datetime import datetime,timedelta
 from django.utils.html import format_html
