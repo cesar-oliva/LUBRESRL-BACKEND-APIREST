@@ -1,8 +1,9 @@
 from django.db import models
+from common.models.audit import Audit
 
 
 # Create your models here.
-class TypeOfContract(models.Model):
+class TypeOfContract(Audit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'typeofcontract'
@@ -15,6 +16,3 @@ class TypeOfContract(models.Model):
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)

@@ -1,12 +1,12 @@
 from django.db import models
-from common.models.gender import Gender
-from rrhh.models.social_security import SocialSecurity
 from datetime import datetime,timedelta
 from django.utils.html import format_html
+from common.models.audit import Audit
+from common.models.person import Person
 
 
 # Create your models here.
-class Employee(models.Model):
+class Employee(Person, Audit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'employee'
@@ -18,17 +18,6 @@ class Employee(models.Model):
         return cadena
     
     cuil = models.CharField(editable=True, max_length=11, verbose_name='cuil')
-    dni = models.CharField(max_length=8,blank=True, null=False, verbose_name='dni')
-    birth_date = models.DateField() 
-    first_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='first name')
-    last_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='last name')
-    gender = models.ForeignKey(Gender, on_delete=models.CASCADE)
-    social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
-    phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
-    email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
     
     def get_age(self):
         return  datetime.now().year - self.birth_date.year

@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.models.departament import Departament
-from rrhh.serializers.departament import SerializerDepartament
+from company.models.departament import Departament
+from company.serializers.departament import SerializerDepartament
 
 # Create your views here.
 class DepartamentViewSet(viewsets.ModelViewSet):

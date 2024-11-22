@@ -1,9 +1,10 @@
 from django.db import models
 from rrhh.models.vacation import Vacation
+from common.models.audit import Audit
 
 
 # Create your models here.
-class VacationTrip(models.Model):
+class VacationTrip(Audit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'vacationTrip'
@@ -17,6 +18,3 @@ class VacationTrip(models.Model):
     vacation = models.ForeignKey(Vacation, on_delete=models.CASCADE)
     date_start = models.DateField(blank=False, null=False)
     date_end = models.DateField(blank=False, null=False)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)

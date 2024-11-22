@@ -1,7 +1,8 @@
 from django.db import models
+from common.models.audit import Audit
 
 # Create your models here.
-class Gender(models.Model):
+class Gender(Audit):
     class Meta:
         app_label = 'common'
         verbose_name = 'gender'
@@ -14,8 +15,6 @@ class Gender(models.Model):
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=25,blank=False, null=False, verbose_name='description')
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
+
 
     

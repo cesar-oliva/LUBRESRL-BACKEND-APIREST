@@ -3,10 +3,11 @@ from rrhh.models.employee import Employee
 from rrhh.models.type_of_contract import TypeOfContract
 from rrhh.models.labor_agreement import LaborAgreement
 from datetime import datetime,timedelta
+from common.models.audit import Audit
 
 
 # Create your models here.
-class Contract(models.Model):
+class Contract(Audit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'contract'
@@ -22,9 +23,7 @@ class Contract(models.Model):
     labor_agreement = models.ForeignKey(LaborAgreement, on_delete=models.CASCADE)
     date_start = models.DateField(blank=False, null=True)
     date_end = models.DateField(blank=True, null=True)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
+
     
     def get_vacation(self):
         if datetime.now().year - self.date_start.year < 5:

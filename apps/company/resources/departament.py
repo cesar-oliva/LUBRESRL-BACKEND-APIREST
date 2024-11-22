@@ -1,5 +1,5 @@
 from import_export import resources
-from rrhh.models.departament import Departament
+from company.models.departament import Departament
 
 class DepartamentResource(resources.ModelResource):
 

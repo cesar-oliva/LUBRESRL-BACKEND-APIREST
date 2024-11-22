@@ -1,8 +1,9 @@
 from django.db import models
 from common.models.country import Country
+from common.models.audit import Audit
 
 # Create your models here.
-class State(models.Model):
+class State(Audit):
     class Meta:
         app_label = 'common'
         verbose_name = 'State'
@@ -14,8 +15,6 @@ class State(models.Model):
     
     description = models.CharField(max_length=40, blank=False, null=False)
     country = models.ForeignKey(Country, on_delete=models.CASCADE, blank=True, null=True)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
+
 
 

@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.models.workstation import Workstation
-from rrhh.serializers.workstation import SerializerWorkstation
+from company.models.workstation import Workstation
+from company.serializers.workstation import SerializerWorkstation
 
 # Create your views here.
 class WorkstationViewSet(viewsets.ModelViewSet):

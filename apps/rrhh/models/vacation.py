@@ -1,9 +1,10 @@
 from django.db import models
 from rrhh.models.employee import Employee
+from common.models.audit import Audit
 
 
 # Create your models here.
-class Vacation(models.Model):
+class Vacation(Audit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'vacation'
@@ -18,8 +19,6 @@ class Vacation(models.Model):
     period = models.CharField(max_length=4,blank=True, null=False, verbose_name='period')
     available_day= models.IntegerField(default=0, blank=True, null=True, verbose_name='available day')
     pending_day= models.IntegerField(default=0, blank=True, null=True, verbose_name='pending day')
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
+   
     
     

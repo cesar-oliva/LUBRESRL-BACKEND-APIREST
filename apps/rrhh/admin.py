@@ -1,19 +1,12 @@
 from django.contrib import admin
 from rrhh.models.employee import Employee
-from rrhh.models.workstation import Workstation
-from rrhh.models.departament import Departament
 from rrhh.models.type_of_contract import TypeOfContract
-from rrhh.models.business_unit import BusinessUnit
 from rrhh.models.labor_agreement import LaborAgreement 
 from rrhh.models.social_security import SocialSecurity
-from rrhh.models.workstation_rotation import WorkstationRotation
 from rrhh.models.vacation import Vacation
 from rrhh.models.vacation_trip import VacationTrip
 from rrhh.models.contract import Contract
 from rrhh.resources.employee import EmployeeResource
-from rrhh.resources.business_unit import BusinessUnitResource
-from rrhh.resources.departament import DepartamentResource
-from rrhh.resources.workstation import WorkstationResource
 from rrhh.resources.type_of_contract import TypeOfContractResource
 from rrhh.resources.contract import ContractResource
 from rrhh.resources.social_security import SocialSecurityResource
@@ -89,22 +82,8 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     def age(self,obj):
         return obj.employee.set_age() #convierte a Mayuscula el objeto
     
-    
-
-class WorkstationAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [WorkstationResource]
-    list_display = ('code','description','is_Active') 
-
-class DepartamentAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [DepartamentResource]
-    list_display = ('code','description','is_Active') 
-
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
-    list_display = ('code','description','is_Active') 
-
-class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [BusinessUnitResource]
     list_display = ('code','description','is_Active') 
 
 class SocialSecurityAdmin(ImportExportModelAdmin, ModelAdmin):
@@ -126,10 +105,6 @@ class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
 
 admin.site.register(Employee, EmployeeAdmin)
 admin.site.register(Contract, ContractAdmin)
-admin.site.register(Workstation, WorkstationAdmin)
-admin.site.register(Departament, DepartamentAdmin)
-
-admin.site.register(BusinessUnit, BusinessUnitAdmin)
 admin.site.register(TypeOfContract, TypeOfContractAdmin)
 admin.site.register(SocialSecurity, SocialSecurityAdmin)
 admin.site.register(LaborAgreement, LaborAgreementAdmin)

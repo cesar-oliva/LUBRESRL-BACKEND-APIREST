@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rrhh.models.departament import Departament
+from company.models.departament import Departament
 
 class SerializerDepartament(serializers.ModelSerializer):
     class Meta:

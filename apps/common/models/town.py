@@ -1,9 +1,10 @@
 from django.db import models
 from common.models.city import City
 from common.models.zipCode import ZipCode
+from common.models.audit import Audit
 
 # Create your models here.
-class Town(models.Model):
+class Town(Audit):
     class Meta:
         app_label = 'common'
         verbose_name = 'Town'
@@ -13,8 +14,6 @@ class Town(models.Model):
     description = models.CharField(max_length=60, blank=False, null=False)
     city = models.ForeignKey(City, on_delete=models.CASCADE, blank=True, null=True)
     code = models.ForeignKey(ZipCode, on_delete=models.CASCADE, blank=True, null=True)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
+
     
     

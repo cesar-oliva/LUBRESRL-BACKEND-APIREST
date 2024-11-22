@@ -1,12 +1,13 @@
 from django.db import models
-from rrhh.models.business_unit import BusinessUnit
-from rrhh.models.workstation import Workstation
+from company.models.business_unit import BusinessUnit
+from company.models.workstation import Workstation
 from rrhh.models.employee import Employee
+from common.models.audit import Audit
 
 # Create your models here.
-class Departament(models.Model):
+class Departament(Audit):
     class Meta:
-        app_label = 'rrhh'
+        app_label = 'company'
         verbose_name = 'departament'
         verbose_name_plural = 'departaments'
         ordering = ['id',]
@@ -20,8 +21,5 @@ class Departament(models.Model):
     business_unit = models.ManyToManyField(BusinessUnit, through='WorkstationRotation', blank=True)
     workstation = models.ManyToManyField(Workstation, through='WorkstationRotation', blank=True)
     employee = models.ManyToManyField(Employee, through='WorkstationRotation', blank=True)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)
 
     

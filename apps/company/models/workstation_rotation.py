@@ -1,13 +1,14 @@
 from django.db import models
-from rrhh.models.business_unit import BusinessUnit
-from rrhh.models.workstation import Workstation
+from company.models.business_unit import BusinessUnit
+from company.models.workstation import Workstation
 from rrhh.models.employee import Employee
-from rrhh.models.departament import Departament
+from company.models.departament import Departament
+from common.models.audit import Audit
 
 # Create your models here.
-class WorkstationRotation(models.Model):
+class WorkstationRotation(Audit):
     class Meta:
-        app_label = 'rrhh'
+        app_label = 'company'
         verbose_name = 'workstationRotation'
         verbose_name_plural = 'workstationRotations'
         ordering = ['id',]
@@ -22,6 +23,3 @@ class WorkstationRotation(models.Model):
     business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE)
     date_start = models.DateField(blank=False, null=False)
     date_end = models.DateField(blank=False, null=False)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    is_Active = models.BooleanField(default=True)

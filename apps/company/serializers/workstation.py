@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rrhh.models.workstation import Workstation
+from company.models.workstation import Workstation
 
 class SerializerWorkstation(serializers.ModelSerializer):
     class Meta:

@@ -58,7 +58,8 @@ INSTALLED_APPS = [
     'import_export',
     'easyaudit',
     'rrhh',
-    'common'
+    'common',
+    'company'
 ]
 
 MIDDLEWARE = [
