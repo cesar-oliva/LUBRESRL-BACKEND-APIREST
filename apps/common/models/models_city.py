@@ -1,5 +1,5 @@
 from django.db import models
-from common.models.state import State
+from common.models.models_state import State
 
 # Create your models here.
 class City(models.Model):

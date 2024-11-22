@@ -1,5 +1,5 @@
 from django.db import models
-from common.models.country import Country
+from common.models.models_country import Country
 
 # Create your models here.
 class State(models.Model):

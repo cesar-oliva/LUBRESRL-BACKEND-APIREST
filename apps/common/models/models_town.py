@@ -1,6 +1,6 @@
 from django.db import models
-from common.models.city import City
-from common.models.zipCode import ZipCode
+from common.models.models_city import City
+from common.models.models_zipCode import ZipCode
 
 # Create your models here.
 class Town(models.Model):
