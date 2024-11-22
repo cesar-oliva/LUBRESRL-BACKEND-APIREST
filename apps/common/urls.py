@@ -1,5 +1,5 @@
-from common.views.view_gender import GenderViewSet
-from common.views.view_address import AddressViewSet
+from common.views.gender import GenderViewSet
+from common.views.address import AddressViewSet
 
 
 router = routers.DefaultRouter()
