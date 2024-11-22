@@ -4,7 +4,7 @@ from django.db import models
 class Audit(models.Model):
     class Meta:
         abstract = True
-        app_label = 'common'
+        app_label = 'abstract'
         verbose_name = 'Audit'
         verbose_name_plural = 'Audits'
     

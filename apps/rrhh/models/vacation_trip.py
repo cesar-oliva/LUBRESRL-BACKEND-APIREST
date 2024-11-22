@@ -1,6 +1,6 @@
 from django.db import models
 from rrhh.models.vacation import Vacation
-from common.models.audit import Audit
+from abstract.models.audit import Audit
 
 
 # Create your models here.

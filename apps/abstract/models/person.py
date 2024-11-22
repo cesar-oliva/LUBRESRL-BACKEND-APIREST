@@ -1,12 +1,13 @@
 from django.db import models
 from common.models.gender import Gender
-from rrhh.models.social_security import SocialSecurity
+from abstract.models.audit import Audit
+from common.models.address import Address
 
 # Create your models here.
-class Person(models.Model):
+class Person(Audit):
     class Meta:
         abstract = True
-        app_label = 'common'
+        app_label = 'abstract'
         verbose_name = 'Person'
         verbose_name_plural = 'Peoples'
         ordering = ['dni',]
@@ -19,6 +20,6 @@ class Person(models.Model):
     first_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='first name')
     last_name = models.CharField(max_length=90,blank=False, null=False, verbose_name='last name')
     gender = models.ForeignKey(Gender, on_delete=models.CASCADE)
-    social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
     phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
     email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
+    addrees = models.ForeignKey(Address, on_delete=models.CASCADE, blank=True, null=True)

@@ -1,5 +1,5 @@
 from django.db import models
-from common.models.audit import Audit
+from abstract.models.audit import Audit
 
 # Create your models here.
 class Country(Audit):

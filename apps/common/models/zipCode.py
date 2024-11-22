@@ -1,6 +1,6 @@
 from datetime import timezone
 from django.db import models
-from common.models.audit import Audit
+from abstract.models.audit import Audit
 
 # Create your models here.
 class ZipCode(Audit):

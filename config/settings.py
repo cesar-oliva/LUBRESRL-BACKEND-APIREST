@@ -57,9 +57,10 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'import_export',
     'easyaudit',
-    'rrhh',
     'common',
-    'company'
+    'company',
+    'rrhh',
+    'training'
 ]
 
 MIDDLEWARE = [

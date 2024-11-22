@@ -3,7 +3,7 @@ from rrhh.models.employee import Employee
 from rrhh.models.type_of_contract import TypeOfContract
 from rrhh.models.labor_agreement import LaborAgreement
 from datetime import datetime,timedelta
-from common.models.audit import Audit
+from abstract.models.audit import Audit
 
 
 # Create your models here.

@@ -23,7 +23,10 @@ from rest_framework_simplejwt.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('rrhh/',include('rrhh.urls')),
+    path('setting/',include('common.urls')),
+    path('company/',include('company.urls')),
+    path('company/rrhh/',include('rrhh.urls')),
+    path('company/rrhh/training/',include('training.urls')),
     path('user/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('user/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
