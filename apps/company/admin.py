@@ -7,12 +7,22 @@ from company.resources.business_unit import BusinessUnitResource
 from company.resources.departament import DepartamentResource
 from company.resources.workstation import WorkstationResource
 from import_export.admin import ImportExportModelAdmin
+from unfold.contrib.import_export.forms import ExportForm, ImportForm, SelectableFieldsExportForm
 from unfold.admin import ModelAdmin
+from unfold.contrib.filters.admin import RangeDateFilter
 
 
 class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [BusinessUnitResource]
-    list_display = ('code','description','is_Active') 
+    list_display = ('code','description','is_Active','date_creation') 
+    import_form_class = ImportForm
+    #export_form_class = ExportForm
+    export_form_class = SelectableFieldsExportForm
+    list_filter = [
+        'description',
+        ('date_creation',RangeDateFilter) 
+                   ]
+    list_filter_submit = True
 
 class WorkstationAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [WorkstationResource]

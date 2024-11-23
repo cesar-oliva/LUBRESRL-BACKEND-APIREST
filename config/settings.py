@@ -42,7 +42,6 @@ ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 INSTALLED_APPS = [
     "unfold",  # before django.contrib.admin
     "unfold.contrib.filters",  # optional, if special filters are needed
-    "unfold.contrib.forms",  # optional, if special form elements are needed
     "unfold.contrib.inlines",  # optional, if special inlines are needed
     "unfold.contrib.import_export",  # optional, if django-import-export package is used
     "unfold.contrib.guardian",  # optional, if django-guardian package is used
@@ -169,18 +168,15 @@ REST_FRAMEWORK = {
     ]
 }
 
-
-
 UNFOLD = {
-    "SITE_TITLE": "CESAR",
+    "SITE_TITLE": "LUBRE-SRL",
     "SITE_HEADER": "Appears in sidebar at the top",
     "SITE_URL": "/",
-    "SITE_ICON": lambda request: static("icon.svg"),  # both modes, optimise for 32px height
     "SITE_ICON": {
         "light": lambda request: static("icon-light.svg"),  # light mode
         "dark": lambda request: static("icon-dark.svg"),  # dark mode
     },
-    "SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
+    #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
     "SITE_LOGO": {
         "light": lambda request: static("logo-light.svg"),  # light mode
         "dark": lambda request: static("logo-dark.svg"),  # dark mode
@@ -194,11 +190,7 @@ UNFOLD = {
             "href": lambda request: static("favicon.svg"),
         },
     ],
-
-
-
 }
-
 
 def dashboard_callback(request, context):
     """
