@@ -25,8 +25,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('setting/',include('common.urls')),
     path('company/',include('company.urls')),
-    path('company/rrhh/',include('rrhh.urls')),
-    path('company/rrhh/training/',include('training.urls')),
-    path('user/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('user/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('rrhh/',include('rrhh.urls')),
+    #path('company/rrhh/',include('rrhh.urls')),
+    path('training/',include('training.urls')),
+    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
