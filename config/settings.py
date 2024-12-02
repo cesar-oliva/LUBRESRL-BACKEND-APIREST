@@ -40,12 +40,12 @@ ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 # Application definition
 
 INSTALLED_APPS = [
-    "unfold",  # before django.contrib.admin
-    "unfold.contrib.filters",  # optional, if special filters are needed
-    "unfold.contrib.inlines",  # optional, if special inlines are needed
-    "unfold.contrib.import_export",  # optional, if django-import-export package is used
-    "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
+    #"unfold",  # before django.contrib.admin
+    #"unfold.contrib.filters",  # optional, if special filters are needed
+    #"unfold.contrib.inlines",  # optional, if special inlines are needed
+    #"unfold.contrib.import_export",  # optional, if django-import-export package is used
+    #"unfold.contrib.guardian",  # optional, if django-guardian package is used
+    #"unfold.contrib.simple_history",  # optional, if django-simple-history package is used
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -154,6 +154,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+from import_export.formats.base_formats import CSV, XLSX
+IMPORT_FORMATS = [CSV, XLSX]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field

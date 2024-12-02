@@ -12,40 +12,40 @@ from common.resources.gender import GenderResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 
-class GenderAdmin(ImportExportModelAdmin, ModelAdmin):
+class GenderAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     resource_classes = [GenderResource]
     list_display = ('code','description','is_Active') 
 
 
-class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
+class AddressAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     resource_classes = [AddressResource]
     list_display = ('street','number','is_Active') 
     
-class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
+class AddressAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     resource_classes = [AddressResource]
     list_display = ('street','number','is_Active') 
 
-class CountryAdmin(ImportExportModelAdmin):
+class CountryAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     list_display = ('id','description') # campos que se muestran
     ordering = ('-description',) # ordenamiento
     search_fields = ('description',) # busqueda
 
-class StateAdmin(ImportExportModelAdmin):
+class StateAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     list_display = ('id','description') # campos que se muestran
     ordering = ('description',) # ordenamiento
     search_fields = ('description',) # busqueda
 
-class CityAdmin(ImportExportModelAdmin):
+class CityAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     list_display = ('id','description','state_id') # campos que se muestran
     ordering = ('description',) # ordenamiento
     search_fields = ('description',) # busqueda
 
-class TownAdmin(ImportExportModelAdmin): 
+class TownAdmin(ImportExportModelAdmin, admin.ModelAdmin): 
     list_display = ('id','description','code') # campos que se muestran
     ordering = ('description',) # ordenamiento
     search_fields = ('description','code') # busqueda
 
-class ZipCodeAdmin(ImportExportModelAdmin): 
+class ZipCodeAdmin(ImportExportModelAdmin, admin.ModelAdmin): 
     list_display = ('code',) # campos que se muestran
     ordering = ('code',) # ordenamiento
     search_fields = ('code',) # busqueda

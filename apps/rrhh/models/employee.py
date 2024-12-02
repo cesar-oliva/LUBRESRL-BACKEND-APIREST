@@ -29,8 +29,14 @@ class Employee(Person):
         else:
             return  format_html('<span style="color: orange;">{0}</span>'.format(self.get_age()))
         
-
-
+    def get_all_active(self):
+        if self.is_Active:
+            return  self.objects.all()
+    
+    def get_quantity_by_gender(self):
+        if self.is_Active:
+            return  {male: self.objects.filter(gender="Male").count(),female: self.objects.filter(gender="Female").count()}
+        
 
 
 #user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
