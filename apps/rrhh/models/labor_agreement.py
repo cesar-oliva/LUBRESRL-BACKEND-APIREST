@@ -13,6 +13,6 @@ class LaborAgreement(Audit):
         cadena = (self.code)
         return cadena
     
-    code = models.CharField(max_length=6,blank=False, null=False, verbose_name='code')
+    code = models.CharField(max_length=12,blank=False, null=False, verbose_name='code')
     description = models.CharField(max_length=50,blank=False, null=False, verbose_name='description')
 

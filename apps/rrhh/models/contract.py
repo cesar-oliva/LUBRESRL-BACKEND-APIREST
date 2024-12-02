@@ -4,6 +4,7 @@ from rrhh.models.type_of_contract import TypeOfContract
 from rrhh.models.labor_agreement import LaborAgreement
 from datetime import datetime,timedelta
 from abstract.models.audit import Audit
+from company.models.company import Company
 
 
 # Create your models here.
@@ -18,6 +19,7 @@ class Contract(Audit):
         cadena = (self.id)
         return str(cadena)
     
+    company = models.ForeignKey(Company, on_delete=models.CASCADE)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
     type_contract = models.ForeignKey(TypeOfContract, on_delete=models.CASCADE)
     labor_agreement = models.ForeignKey(LaborAgreement, on_delete=models.CASCADE)
