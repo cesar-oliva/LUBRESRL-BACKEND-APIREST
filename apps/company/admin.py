@@ -12,7 +12,7 @@ from unfold.admin import ModelAdmin
 from unfold.contrib.filters.admin import RangeDateFilter
 
 
-class BusinessUnitAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [BusinessUnitResource]
     list_display = ('code','description','is_Active','date_creation') 
     #import_form_class = ImportForm
@@ -24,11 +24,11 @@ class BusinessUnitAdmin(ImportExportModelAdmin, admin.ModelAdmin):
                    ]
     list_filter_submit = True
 
-class WorkstationAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+class WorkstationAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [WorkstationResource]
     list_display = ('code','description','is_Active') 
 
-class DepartamentAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+class DepartamentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [DepartamentResource]
     list_display = ('code','description','is_Active') 
     

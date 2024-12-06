@@ -17,7 +17,7 @@ from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 # Register your models here.
 
-class EmployeeAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     list_display = ('number_file','cuil','last_name','first_name','phone','age', 'gender','is_Active')  #muestra los campos en admin
     search_fields = ('dni','cuil') #campos para realizar busqueda

@@ -7,15 +7,19 @@ from rrhh.views.social_security import SocialSecurityViewSet
 from rrhh.views.labor_agreement import LaborAgreementViewSet
 from rrhh.views.vacation import VacationViewSet
 from rrhh.views.vacation_trip import VacationTripViewSet
+from rrhh.views.dashboard import DashboardViewSet
+
+
 
 router = routers.DefaultRouter()
-router.register(r'Employee',EmployeeViewSet)
-router.register(r'Contract',ContractViewSet)
-router.register(r'TypeOfContract',TypeOfContractViewSet)
-router.register(r'SocialSecurity',SocialSecurityViewSet)
-router.register(r'LaborAgreement',LaborAgreementViewSet)
-router.register(r'Vacation',VacationViewSet)
-router.register(r'VacationTrip',VacationTripViewSet)
+router.register(r'Employees',EmployeeViewSet)
+router.register(r'Contracts',ContractViewSet)
+router.register(r'TypeOfContracts',TypeOfContractViewSet)
+router.register(r'SocialSecuritys',SocialSecurityViewSet)
+router.register(r'LaborAgreements',LaborAgreementViewSet)
+router.register(r'Vacations',VacationViewSet)
+router.register(r'VacationTrips',VacationTripViewSet)
+""" router.register(r'Dashboards', DashboardViewSet, basename='dashboard') """
 
 urlpatterns =[
     path('',include(router.urls))

@@ -4,5 +4,5 @@ from rrhh.serializers.labor_agreement import SerializerLaborAgreement
 
 # Create your views here.
 class LaborAgreementViewSet(viewsets.ModelViewSet):
-    queryset =LaborAgreement.objects.all()
+    queryset = LaborAgreement.objects.all()
     serializer_class = SerializerLaborAgreement
