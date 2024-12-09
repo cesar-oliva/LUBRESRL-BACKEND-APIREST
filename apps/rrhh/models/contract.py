@@ -25,24 +25,3 @@ class Contract(Audit):
     labor_agreement = models.ForeignKey(LaborAgreement, on_delete=models.CASCADE)
     date_start = models.DateField(blank=False, null=True)
     date_end = models.DateField(blank=True, null=True)
-
-    
-    def get_vacation(self):
-        if datetime.now().year - self.date_start.year < 5:
-            return  14
-        if datetime.now().year - self.date_start.year < 10:
-            return  21
-        if datetime.now().year - self.date_start.year < 20:
-            return  28
-        if datetime.now().year - self.date_start.year >= 20:
-            return  35
-    
-    def get_antique(self):
-        if self.is_Active:
-            return str(datetime.now().year - self.date_start.year)+" years"
-        else:
-            return str(self.date_end.year - self.date_start.year)+" years"
-        
-    def set_vacation(self):
-        return get_vacation()
-        

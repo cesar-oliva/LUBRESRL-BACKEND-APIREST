@@ -1,5 +1,6 @@
 from django.db import models
 from abstract.models.person import Person
+from django.utils.html import format_html
 from rrhh.models.social_security import SocialSecurity
 
 
@@ -12,10 +13,11 @@ class Employee(Person):
         ordering = ['cuil',]
 
     def __str__(self):
-        cadena = (self.cuil)
-        return cadena
-    
+        return f"{self.cuil} - {self.last_name}, {self.first_name}"
+
+        
+
     cuil = models.CharField(editable=True, max_length=11, verbose_name='cuil')
     social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
     
-    
+  

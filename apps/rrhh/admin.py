@@ -43,6 +43,11 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
        'date_creation',
        'date_updated',
     ]
+    def status(self, obj):
+        # Utiliza mark_safe para asegurar que el HTML se renderice en lugar de ser escapado
+        return mark_safe(obj.__str__())
+
+    status.short_description = 'Status'
     #fields = ('first_name', 'last_name',)
     def age(self,obj):
         return obj.set_age() #convierte a Mayuscula el objeto

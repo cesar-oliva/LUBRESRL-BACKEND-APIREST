@@ -7,12 +7,11 @@ class Company(Audit):
     class Meta:
         app_label = 'company'
         verbose_name = 'company'
-        verbose_name_plural = 'companies'
+        verbose_name_plural = 'Companies'
         ordering = ['cuit',]
 
     def __str__(self):
-        cadena = (self.cuit)
-        return cadena
+        return f"{self.cuit} - {self.name}"
     
     cuit = models.CharField(primary_key=True, editable=True, max_length=11)
     name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
