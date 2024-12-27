@@ -11,8 +11,7 @@ class TypeOfContract(Audit):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.code)
-        return cadena
+        return f"{self.code} - {self.description}"
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=100,blank=False, null=False, verbose_name='type contract')
+    description = models.CharField(max_length=150,blank=False, null=False, verbose_name='type contract')
