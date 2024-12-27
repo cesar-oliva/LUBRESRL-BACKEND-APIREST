@@ -14,7 +14,7 @@ from unfold.admin import ModelAdmin
 
 class GenderAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [GenderResource]
-    list_display = ('code','description','is_Active') 
+    list_display = ('description','is_Active') 
 
 
 class AddressAdmin(ImportExportModelAdmin, ModelAdmin):

@@ -13,9 +13,9 @@ class Address(Audit):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.street)
-        return cadena
+        return '{} {} ({})'.format(self.street,self.number,self.additional_reference)
     
-    street = models.CharField(max_length=50,blank=True, null=False, verbose_name='street')
-    number = models.CharField(max_length=10, blank=True, null=True, verbose_name='number')
     town = models.ForeignKey(Town, on_delete=models.CASCADE, blank=True, null=True)
+    street = models.CharField(verbose_name='calle',max_length=50,blank=True, null=False)
+    number = models.CharField(verbose_name='número', max_length=10, blank=True, null=True)
+    additional_reference = models.CharField(verbose_name='referencia_adicional', max_length=100, blank=True, null=True)

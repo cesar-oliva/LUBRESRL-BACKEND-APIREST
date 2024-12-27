@@ -24,7 +24,6 @@ class Person(Audit):
     gender = models.ForeignKey(Gender, on_delete=models.CASCADE)
     phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
     email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
-    addrees = models.ForeignKey(Address, on_delete=models.CASCADE, blank=True, null=True)
 
     def get_age(self):
         return  datetime.now().year - self.birth_date.year

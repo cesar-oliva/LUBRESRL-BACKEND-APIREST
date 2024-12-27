@@ -13,5 +13,5 @@ class ZipCode(Audit):
     def __str__(self):
         return self.code
 
-    code = models.CharField(primary_key=True,editable=True, max_length=8)    
+    code = models.CharField(verbose_name='codigo_postal',primary_key=True,editable=True, max_length=8)    
 

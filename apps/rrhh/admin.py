@@ -3,7 +3,6 @@ from rrhh.models.employee import Employee
 from rrhh.models.type_of_contract import TypeOfContract
 from rrhh.models.labor_agreement import LaborAgreement 
 from rrhh.models.social_security import SocialSecurity
-from rrhh.models.vacation import Vacation
 from rrhh.models.vacation_trip import VacationTrip
 from rrhh.models.contract import Contract
 from rrhh.resources.employee import EmployeeResource
@@ -12,7 +11,6 @@ from rrhh.resources.contract import ContractResource
 from rrhh.resources.social_security import SocialSecurityResource
 from rrhh.resources.labor_agreement import LaborAgreementResource
 from rrhh.resources.vacation_trip import VacationTripResource
-from rrhh.resources.vacation import VacationResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 # Register your models here.
@@ -94,13 +92,11 @@ class LaborAgreementAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [LaborAgreementResource]
     list_display = ('code','description','is_Active') 
 
-class VacationAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [VacationResource]
-    list_display = ('period','available_day','pending_day','is_Active') 
 
 class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationTripResource]
-    list_display = ('date_start','date_end','is_Active') 
+    #readonly_fields = ('number_of_days_requested',)
+    list_display = ('period','contract','date_application','date_start','date_end','number_of_days_requested','state','is_Active') 
 
 
 admin.site.register(Employee, EmployeeAdmin)
@@ -108,5 +104,4 @@ admin.site.register(Contract, ContractAdmin)
 admin.site.register(TypeOfContract, TypeOfContractAdmin)
 admin.site.register(SocialSecurity, SocialSecurityAdmin)
 admin.site.register(LaborAgreement, LaborAgreementAdmin)
-admin.site.register(Vacation, VacationAdmin)
 admin.site.register(VacationTrip, VacationTripAdmin)

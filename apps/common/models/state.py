@@ -13,8 +13,9 @@ class State(Audit):
     def __str__(self):
         return self.description
     
-    description = models.CharField(max_length=40, blank=False, null=False)
     country = models.ForeignKey(Country, on_delete=models.CASCADE, blank=True, null=True)
+    description = models.CharField(verbose_name='provincia',max_length=40, blank=False, null=False)
+   
 
 
 

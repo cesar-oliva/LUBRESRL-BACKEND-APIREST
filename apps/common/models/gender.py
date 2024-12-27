@@ -13,8 +13,7 @@ class Gender(Audit):
         cadena = (self.description)
         return cadena
     
-    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=25,blank=False, null=False, verbose_name='description')
+    description = models.CharField(verbose_name='genero',max_length=25,blank=False, null=False)
 
 
     

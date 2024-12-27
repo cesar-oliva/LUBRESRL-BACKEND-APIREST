@@ -12,4 +12,4 @@ class Country(Audit):
     def __str__(self):
         return self.description
 
-    description = models.CharField(max_length=40, blank=False, null=False)
+    description = models.CharField(verbose_name='país',max_length=40, blank=False, null=False)

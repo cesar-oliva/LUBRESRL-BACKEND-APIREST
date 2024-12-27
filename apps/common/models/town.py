@@ -11,9 +11,8 @@ class Town(Audit):
         verbose_name_plural = 'Towns'
         ordering = ['description','code']
 
-    description = models.CharField(max_length=60, blank=False, null=False)
     city = models.ForeignKey(City, on_delete=models.CASCADE, blank=True, null=True)
     code = models.ForeignKey(ZipCode, on_delete=models.CASCADE, blank=True, null=True)
-
+    description = models.CharField(verbose_name='localidad',max_length=60, blank=False, null=False)
     
     

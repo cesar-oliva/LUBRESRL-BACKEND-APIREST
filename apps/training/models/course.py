@@ -14,8 +14,11 @@ class Course(Audit):
         cadena = (self.id)
         return str(cadena)
     
-    description = models.CharField(max_length=80,blank=True, null=False, verbose_name='description')
-
+    title = models.CharField(max_length=80,blank=True, null=False, verbose_name='title')
+    content = models.TextField()
+    duration = models.TimeField()
+    date_start = models.DateField(blank=False, null=True)
+    date_end = models.DateField(blank=True, null=True)
    
     
     

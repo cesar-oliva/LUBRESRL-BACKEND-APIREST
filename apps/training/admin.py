@@ -7,7 +7,7 @@ from unfold.admin import ModelAdmin
 # Register your models here.
 class CourseAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [CourseResource]
-    list_display = ('description','is_Active') 
+    list_display = ('title','is_Active') 
 
 
 admin.site.register(Course, CourseAdmin)
