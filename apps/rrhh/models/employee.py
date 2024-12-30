@@ -6,6 +6,7 @@ from rrhh.models.social_security import SocialSecurity
 
 # Create your models here.
 class Employee(Person):
+
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'employee'
@@ -17,5 +18,8 @@ class Employee(Person):
     
     cuil = models.CharField(editable=True, max_length=11, verbose_name='cuil')
     social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
-    
-  
+
+
+
+
+

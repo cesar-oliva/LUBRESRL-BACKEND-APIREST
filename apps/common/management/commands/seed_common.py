@@ -14,7 +14,7 @@ class Command(BaseCommand):
             Gender.objects.create(
                 description = 'Male'
             )
-            self.stdout.write(self.style.SUCCESS('¡Datos de semilla cargados con éxito!'))
+            self.stdout.write(self.style.SUCCESS('¡Datos de Gender cargados con éxito!'))
         else:
-            self.stdout.write(self.style.WARNING('Los datos de semilla ya existen.'))
+            self.stdout.write(self.style.WARNING('El registro de Gender ya existe.'))
 

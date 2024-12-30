@@ -6,7 +6,6 @@ class Command(BaseCommand):
     help = 'Cargar datos de semilla al iniciar el servidor'
 
     def handle(self, *args, **kwargs):
-        
         social_security, created = SocialSecurity.objects.get_or_create(
             code='12345',
             defaults={

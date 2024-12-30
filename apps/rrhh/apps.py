@@ -7,4 +7,4 @@ class RrhhConfig(AppConfig):
     def ready(self):
         # Importa y ejecuta el comando para cargar los datos
         from django.core.management import call_command
-        call_command('seed_rrhh')  # Llama al comando seed_data que hemos definido
+        call_command('seed_rrhh')  # Llama al comando seed_data que hemos definido 

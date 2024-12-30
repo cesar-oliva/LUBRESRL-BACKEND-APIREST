@@ -20,4 +20,5 @@ class SerializerEmployee(serializers.ModelSerializer):
     def get_age(self, obj):
         return obj.get_age()
     
-    
+    def get_full_name(self, obj):
+        return obj.get_full_name()

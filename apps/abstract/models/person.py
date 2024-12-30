@@ -7,6 +7,7 @@ from common.models.address import Address
 
 # Create your models here.
 class Person(Audit):
+    
     class Meta:
         abstract = True
         app_label = 'abstract'
