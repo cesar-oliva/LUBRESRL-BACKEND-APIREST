@@ -23,10 +23,10 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 
         # Agregar la información adicional al final de la respuesta
         response_data = serializer.data
-        response_data.append({
-            'all_active_employees': all_active_employees,
-            'quantity_by_gender': quantity_by_gender
-        })
+        # response_data.append({
+        #     'all_active_employees': all_active_employees,
+        #     'quantity_by_gender': quantity_by_gender
+        # })
 
         return Response(response_data)
 

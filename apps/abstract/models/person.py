@@ -26,8 +26,18 @@ class Person(Audit):
     phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
     email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
 
+     # def get_age(self):
+    #     return  datetime.now().year - self.birth_date.year
+    
     def get_age(self):
-        return  datetime.now().year - self.birth_date.year
+        today = datetime.now()
+        age = today.year - self.birth_date.year
+        
+        # Verificar si ya pasó el cumpleaños este año
+        if (today.month, today.day) < (self.birth_date.month, self.birth_date.day):
+            age -= 1
+        
+        return age
     
     def get_full_name(self):
         return  str(self.last_name)+','+str(self.first_name)

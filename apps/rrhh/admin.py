@@ -18,11 +18,11 @@ from unfold.admin import ModelAdmin
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     list_display = ('number_file','cuil','last_name','first_name','phone','age', 'gender','is_Active')  #muestra los campos en admin
-    search_fields = ('dni','cuil') #campos para realizar busqueda
+    search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
     list_filter = ('last_name','dni',) # agregar filtro
     date_hierarchy = 'date_creation' #agrega un estilo de filtrado tipo breakcump
     #exclude = ['birth_date'] #excluye el dato
-    ordering = ('cuil',) #ordena por un criterio
+    ordering = ('id','cuil',) #ordena por un criterio
     #list_editable = ('dni',)
     list_per_page = 10 #paginacion
     """
