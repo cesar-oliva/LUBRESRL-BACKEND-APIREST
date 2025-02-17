@@ -13,10 +13,17 @@ from rrhh.resources.labor_agreement import LaborAgreementResource
 from rrhh.resources.vacation_trip import VacationTripResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
+from unfold.admin import StackedInline
 # Register your models here.
 
+class ContractInline(StackedInline):
+    model = Contract
+    extra = 0
+    list_display = ('company', 'type_contract','labor_agreement','date_start','date_end')
+ 
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
+    inlines = [ContractInline]
     list_display = ('number_file','cuil','last_name','first_name','phone','age', 'gender','is_Active')  #muestra los campos en admin
     search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
     list_filter = ('last_name','dni',) # agregar filtro
@@ -62,8 +69,9 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     datos.admin_order_field = 'dni' #indica el ordenamiento a traves del link en dni
     """
 
+
    
-class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
+""" class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
     list_display = ('cuil','last_name','first_name','type_contract','date_start','antique','date_end','is_Active')
     
@@ -83,7 +91,7 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
         return obj.employee.cuil #convierte a Mayuscula el objeto
     
     def age(self,obj):
-        return obj.employee.set_age() #convierte a Mayuscula el objeto
+        return obj.employee.set_age() #convierte a Mayuscula el objeto """
     
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
@@ -105,7 +113,7 @@ class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
 
 
 admin.site.register(Employee, EmployeeAdmin)
-admin.site.register(Contract, ContractAdmin)
+# admin.site.register(Contract, ContractAdmin)
 admin.site.register(TypeOfContract, TypeOfContractAdmin)
 admin.site.register(SocialSecurity, SocialSecurityAdmin)
 admin.site.register(LaborAgreement, LaborAgreementAdmin)
