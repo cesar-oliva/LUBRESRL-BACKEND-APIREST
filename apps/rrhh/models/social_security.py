@@ -11,8 +11,7 @@ class SocialSecurity(Audit):
         ordering = ['code',]
 
     def __str__(self):
-        cadena = (self.code)
-        return cadena
+        return '{} - {}'.format(self.code,self.description)
     
     code = models.CharField(primary_key=True, editable=True, max_length=6, null=False, verbose_name='code')
     description = models.CharField(max_length=200,blank=False, null=False, verbose_name='socialSecurity')

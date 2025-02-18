@@ -29,9 +29,8 @@ class VacationTrip(Audit):
     
     vacation_state = [('A', 'Approved'), ('P', 'Pending'), ('C', 'Canceled')]
         
-    period = models.CharField(verbose_name='año', max_length=4,blank=True, null=False)
+    period = models.CharField(verbose_name='Periodo', max_length=4,blank=True, null=False)
     contract= models.ForeignKey(Contract, on_delete=models.CASCADE)
-    date_application = models.DateField(verbose_name='fecha_solicitud', blank=False, null=False)
     date_start = models.DateField(verbose_name='fecha_inicio', blank=False, null=False)
     date_end = models.DateField(verbose_name='fecha_fin', blank=False, null=False)
     state =  models.CharField(verbose_name='estado', max_length=1, choices=vacation_state, default='P', blank=True, null=False)

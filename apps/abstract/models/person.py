@@ -40,7 +40,7 @@ class Person(Audit):
         return age
     
     def get_full_name(self):
-        return  str(self.last_name)+','+str(self.first_name)
+        return  str(self.last_name)+', '+str(self.first_name)
     
     def set_age(self):
         if self.get_age() > 60:
