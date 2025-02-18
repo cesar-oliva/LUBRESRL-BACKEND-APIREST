@@ -1,7 +1,7 @@
 from django.contrib import admin
 from rrhh.models.employee import Employee
 from rrhh.models.type_of_contract import TypeOfContract
-from rrhh.models.labor_agreement import LaborAgreement 
+from rrhh.models.employment_agreement import EmploymentAgreement 
 from rrhh.models.social_security import SocialSecurity
 from rrhh.models.vacation_trip import VacationTrip
 from rrhh.models.contract import Contract
@@ -9,7 +9,7 @@ from rrhh.resources.employee import EmployeeResource
 from rrhh.resources.type_of_contract import TypeOfContractResource
 from rrhh.resources.contract import ContractResource
 from rrhh.resources.social_security import SocialSecurityResource
-from rrhh.resources.labor_agreement import LaborAgreementResource
+from rrhh.resources.employment_agreement import EmploymentAgreementResource
 from rrhh.resources.vacation_trip import VacationTripResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
@@ -19,8 +19,8 @@ from unfold.admin import StackedInline
 class ContractInline(StackedInline):
     model = Contract
     extra = 0
-    list_display = ('company', 'type_contract','labor_agreement','date_start','date_end')
- 
+    list_display = ('company', 'type_contract','employment_agreement','date_start','date_end')
+
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     inlines = [ContractInline]
@@ -71,27 +71,27 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
 
 
    
-""" class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
+class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('cuil','last_name','first_name','type_contract','date_start','antique','date_end','is_Active')
+    list_display = ('cuil','last_name','first_name','type_contract','employment_agreement','date_start','date_end','antique','is_Active')
     
     def last_name(self,obj):
-        return obj.employee.last_name #convierte a Mayuscula el objeto
+        return obj.employee.last_name 
     
     def first_name(self,obj):
-        return obj.employee.first_name #convierte a Mayuscula el objeto
+        return obj.employee.first_name 
     
     def type_contract(self,obj):
-        return obj.typeContract.description #convierte a Mayuscula el objeto
+        return obj.typeContract.description 
     
     def antique(self,obj):
-        return obj.get_antique() #convierte a Mayuscula el objeto
+        return obj.get_antique() 
     
     def cuil(self,obj):
-        return obj.employee.cuil #convierte a Mayuscula el objeto
+        return obj.employee.cuil 
     
     def age(self,obj):
-        return obj.employee.set_age() #convierte a Mayuscula el objeto """
+        return obj.employee.set_age() 
     
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
@@ -101,8 +101,8 @@ class SocialSecurityAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SocialSecurityResource]
     list_display = ('code','description','acronym','phone','email','is_Active') 
 
-class LaborAgreementAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [LaborAgreementResource]
+class EmploymentAgreementAdmin(ImportExportModelAdmin, ModelAdmin):
+    resource_classes = [EmploymentAgreementResource]
     list_display = ('code','description','is_Active') 
 
 
@@ -113,8 +113,8 @@ class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
 
 
 admin.site.register(Employee, EmployeeAdmin)
-# admin.site.register(Contract, ContractAdmin)
+admin.site.register(Contract, ContractAdmin)
 admin.site.register(TypeOfContract, TypeOfContractAdmin)
 admin.site.register(SocialSecurity, SocialSecurityAdmin)
-admin.site.register(LaborAgreement, LaborAgreementAdmin)
+admin.site.register(EmploymentAgreement, EmploymentAgreementAdmin)
 admin.site.register(VacationTrip, VacationTripAdmin)
