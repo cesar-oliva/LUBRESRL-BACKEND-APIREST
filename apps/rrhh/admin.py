@@ -21,7 +21,7 @@ class ContractInline(StackedInline):
     model = Contract
     extra = 0
     list_display = ('company', 'type_contract','employment_agreement','date_start','date_end')
-    
+      
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     inlines = [ContractInline]
@@ -30,7 +30,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     list_filter = ('last_name','dni','is_Active',) # agregar filtro
     date_hierarchy = 'date_creation' #agrega un estilo de filtrado tipo breakcump
     #exclude = ['birth_date'] #excluye el dato
-    ordering = ('id','cuil',) #ordena por un criterio
+    ordering = ('cuil',) #ordena por un criterio
     #list_editable = ('dni',)
     list_per_page = 10 #paginacion
     list_select_related = True 
@@ -48,7 +48,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','date_start','date_end','antique','is_Active')
+    list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','date_start','date_end','is_Active')
     
     def last_name(self,obj):
         return obj.employee.last_name 
