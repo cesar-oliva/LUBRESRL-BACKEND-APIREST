@@ -48,7 +48,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','date_start','date_end','is_Active')
+    list_display = ('number_file','cuil','last_name','first_name','type_contract','date_start','date_end','is_Active')
     
     def last_name(self,obj):
         return obj.employee.last_name 
@@ -89,7 +89,7 @@ class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
     list_filter = ('period','state',) # agregar filtro
     search_fields = ('period','contract__employee__first_name', 'contract__employee__last_name') #campos para realizar busqueda
     readonly_fields = ('number_of_days_requested',)
-    list_display = ('period','contract','full_name','date_start','date_end','number_of_days_requested','state','is_Active') 
+    list_display = ('period','full_name','vacation_days','remaining_vacation_days','number_of_days_requested','is_Active') 
     
     def full_name(self,obj):
         return obj.contract.employee.get_full_name()
