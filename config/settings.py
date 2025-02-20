@@ -63,7 +63,8 @@ INSTALLED_APPS = [
     'common',
     'company',
     'rrhh',
-    'training'
+    'training',
+    'sma',
 ]
 
 MIDDLEWARE = [

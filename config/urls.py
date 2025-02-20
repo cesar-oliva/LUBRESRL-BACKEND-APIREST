@@ -26,6 +26,7 @@ urlpatterns = [
     path('setting/',include('common.urls')),
     path('company/',include('company.urls')),
     path('rrhh/',include('rrhh.urls')),
+    path('sma/',include('sma.urls')),
     #path('company/rrhh/',include('rrhh.urls')),
     path('training/',include('training.urls')),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
