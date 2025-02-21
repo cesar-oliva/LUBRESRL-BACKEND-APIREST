@@ -1,11 +1,11 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.task import Task
+from sma.models.taskToDo import TaskToDo
 
-class SerializerTask(serializers.ModelSerializer):
+class SerializerTaskToDo(serializers.ModelSerializer):
     
     class Meta:
-        model = Task
+        model = TaskToDo
         fields = ['']
         depth = 2 # indica que debe mostrar las relaciones
         

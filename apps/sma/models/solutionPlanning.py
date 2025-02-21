@@ -1,6 +1,6 @@
 from django.db import models
 from abstract.models.audit import Audit
-from sma.models.task import Task
+from sma.models.taskToDo import TaskToDo
 from sma.models.riskAnalysis import RiskAnalysis
 from rrhh.models.employee import Employee
 from django.db import models
@@ -13,11 +13,11 @@ class SolutionPlanning(Audit):
         ordering = ['id']
     
     def __str__(self):
-        return str(self.id)
+        return str(self.observations)
      
-    riskAnalysis = models.ForeignKey(RiskAnalysis, on_delete=models.CASCADE, verbose_name='Riesgo',null=True, blank=True)
-    taskList = models.ForeignKey(Task, on_delete=models.CASCADE)
-    dateOfImplementation = models.DateField(verbose_name='Fecha de Implementación', blank=False, null=True)
+    task = models.ForeignKey(TaskToDo, on_delete=models.CASCADE,null=True, blank=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable',null=True, blank=True)
     #externalResponsibleImplementation = models.ForeignKey(proveedor.Proveedor, on_delete=models.CASCADE,verbose_name='Responsable Externo')
-    dateClosingPlanning = models.DateField(verbose_name='Fecha de Cierre Implementación', blank=False, null=True)
+    TaskImage = models.ImageField(upload_to='imagenes/',verbose_name='Evidencia',blank=True)
+    observations = models.TextField(verbose_name='Trabajo Realizado', max_length=200,blank=False, null=False) 
+    dateClosingPlanning = models.DateField(verbose_name='Fecha de Cierre', blank=False, null=True)

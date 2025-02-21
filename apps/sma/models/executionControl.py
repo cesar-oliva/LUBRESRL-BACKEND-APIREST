@@ -1,7 +1,7 @@
 from django.db import models
 from abstract.models.audit import Audit
 from rrhh.models.employee import Employee
-from sma.models.solutionPlanning import SolutionPlanning
+from sma.models.riskAssessment import RiskAssessment
 from django.db import models
 
 class ExecutionControl(Audit):
@@ -24,7 +24,7 @@ class ExecutionControl(Audit):
     def __str__(self):
         return str(self.id)
      
-    solutionPlanning = models.ForeignKey(SolutionPlanning, on_delete=models.CASCADE, verbose_name='Planeación', null=True, blank=True)
+    riskAssessment = models.ForeignKey(RiskAssessment, on_delete=models.CASCADE, verbose_name='Riesgo', null=True, blank=True)
     dateOfControl = models.DateField(verbose_name='Fecha de Control', blank=False, null=True)
     effectivenessOfAction = models.CharField(verbose_name='Efectividad de Acción', max_length=1, choices=ACTION_CHOICES, default='A', blank=True, null=False)
     residualRiskLevel = models.CharField(verbose_name='Riesgo Residual', max_length=1, choices=RESIDUAL_CHOICES, default='B', blank=True, null=False)

@@ -11,7 +11,7 @@ class Company(Audit):
         ordering = ['cuit',]
 
     def __str__(self):
-        return f"{self.cuit} - {self.name}"
+        return f"{self.name}"
     
     cuit = models.CharField(primary_key=True, editable=True, max_length=11)
     name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')

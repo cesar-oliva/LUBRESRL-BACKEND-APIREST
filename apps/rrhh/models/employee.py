@@ -14,7 +14,7 @@ class Employee(Person):
         ordering = ['cuil',]
 
     def __str__(self):
-        return '{} - {},{}'.format(self.cuil,self.last_name,self.first_name)
+        return '{},{}'.format(self.last_name,self.first_name)
     
     cuil = models.CharField(primary_key=True, editable=True, max_length=11,verbose_name='cuil')
     social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)

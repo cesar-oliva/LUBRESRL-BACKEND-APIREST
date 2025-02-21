@@ -20,9 +20,10 @@ class RiskAssessment(Audit):
     ]
     
     LEVEL_CHOICES = [
-        ('A', 'Alto'),
+        ('B', 'Bajo'),
         ('M', 'Medio'),
-        ('B', 'Bajo')
+        ('A', 'Alto')
+        
     ]
     
     AUDIT_CHOICES = [
@@ -31,10 +32,10 @@ class RiskAssessment(Audit):
     ]
     
     def __str__(self):
-        return str(self.id)
+        return str(self.description)
 
     company = models.ForeignKey(Company, on_delete=models.CASCADE,null=True, blank=True)
-    dateOfDiscovery = models.DateField(verbose_name='Fecha de Levantamiento', blank=False, null=True)
+    dateOfDiscovery = models.DateField(verbose_name='Fecha', blank=False, null=True)
     description = models.TextField(verbose_name='Descripción', max_length=200, blank=False, null=False)
     typeOfRisk = models.CharField(verbose_name='Tipo de Riesgo', max_length=2, choices=RISK_CHOICES, default='CI', blank=True, null=False)
     riskLevel = models.CharField(verbose_name='Nivel de Riesgo', max_length=1, choices=LEVEL_CHOICES, default='B', blank=True, null=False)
@@ -42,9 +43,10 @@ class RiskAssessment(Audit):
     department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='Area Afectada', null=True, blank=True)
     origin = models.CharField(verbose_name='Origen', max_length=2, choices=AUDIT_CHOICES, default='AI', blank=True, null=False)
     observations = models.TextField(verbose_name='Observaciones', max_length=200, blank=False, null=False)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable', null=True, blank=True)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Auditor', null=True, blank=True)
     externalAuditor = models.CharField(verbose_name='Institución Externa', max_length=200, blank=True, null=True)
-    auditor = models.CharField(verbose_name='Auditor', max_length=80, blank=False, null=False)
+    auditor = models.CharField(verbose_name='Auditor', max_length=80, blank=True, null=False)
+    dateClosingRisk= models.DateField(verbose_name='Fecha de Cierre', blank=True, null=True)
 
     def clean(self):
         # Validación para permitir solo uno de los dos campos: 'employee' o 'externalAuditor'
