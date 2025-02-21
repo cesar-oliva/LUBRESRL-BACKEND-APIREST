@@ -1,11 +1,11 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.risk import Risk
+from sma.models.solutionPlanning import SolutionPlanning
 
-class SerializerRisk(serializers.ModelSerializer):
+class SerializerSolutionPlanning(serializers.ModelSerializer):
     
     class Meta:
-        model = Risk
+        model = SolutionPlanning
         fields = ['']
         depth = 2 # indica que debe mostrar las relaciones
         

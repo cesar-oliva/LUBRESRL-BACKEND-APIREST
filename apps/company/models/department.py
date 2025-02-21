@@ -5,11 +5,11 @@ from rrhh.models.employee import Employee
 from abstract.models.audit import Audit
 
 # Create your models here.
-class Departament(Audit):
+class Department(Audit):
     class Meta:
         app_label = 'company'
-        verbose_name = 'departament'
-        verbose_name_plural = 'departaments'
+        verbose_name = 'department'
+        verbose_name_plural = 'departments'
         ordering = ['id',]
 
     def __str__(self):
@@ -17,7 +17,7 @@ class Departament(Audit):
         return cadena
     
     code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='departament')
+    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='department')
     business_unit = models.ManyToManyField(BusinessUnit, through='WorkstationRotation', blank=True)
     workstation = models.ManyToManyField(Workstation, through='WorkstationRotation', blank=True)
     employee = models.ManyToManyField(Employee, through='WorkstationRotation', blank=True)

@@ -1,11 +1,11 @@
 from django.contrib import admin
 from company.models.workstation import Workstation
-from company.models.departament import Departament
+from company.models.department import Department
 from company.models.business_unit import BusinessUnit
 from company.models.company import Company
 from company.models.workstation_rotation import WorkstationRotation
 from company.resources.business_unit import BusinessUnitResource
-from company.resources.departament import DepartamentResource
+from company.resources.department import DepartmentResource
 from company.resources.workstation import WorkstationResource
 from company.resources.company import CompanyResource
 from import_export.admin import ImportExportModelAdmin
@@ -34,12 +34,12 @@ class CompanyAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [CompanyResource]
     list_display = ('cuit','name','street','number','town','is_Active') 
 
-class DepartamentAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [DepartamentResource]
+class DepartmentAdmin(ImportExportModelAdmin, ModelAdmin):
+    resource_classes = [DepartmentResource]
     list_display = ('code','description','is_Active') 
     
 
 admin.site.register(Workstation, WorkstationAdmin)
-admin.site.register(Departament, DepartamentAdmin)
+admin.site.register(Department, DepartmentAdmin)
 admin.site.register(BusinessUnit, BusinessUnitAdmin)
 admin.site.register(Company,CompanyAdmin)

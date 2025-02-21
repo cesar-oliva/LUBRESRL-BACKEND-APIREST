@@ -1,0 +1,8 @@
+from rest_framework import viewsets
+from sma.models.riskAnalysis import RiskAnalysis
+from sma.serializers.riskAnalysis import SerializerRiskAnalysis
+
+# Create your views here.
+class RiskAnalysisViewSet(viewsets.ModelViewSet):
+    queryset = RiskAnalysis.objects.all()
+    serializer_class = SerializerRiskAnalysis

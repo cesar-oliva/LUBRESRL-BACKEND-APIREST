@@ -1,11 +1,10 @@
 from django.urls import path, include
 from rest_framework import routers
-from sma.views import risk
-
+from sma.views.riskAssessment import RiskAssessmentViewSet
 
 
 router = routers.DefaultRouter()
-router.register(r'risk',risk.RiskViewSet)
+router.register(r'riskAssessment',RiskAssessmentViewSet)
 
 
 urlpatterns =[
