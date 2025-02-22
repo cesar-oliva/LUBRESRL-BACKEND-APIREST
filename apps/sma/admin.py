@@ -2,6 +2,7 @@ from django.contrib import admin
 from sma.models.riskAssessment import RiskAssessment
 from sma.models.executionControl import ExecutionControl
 from sma.models.riskAnalysis import RiskAnalysis
+from sma.models.riskImage import RiskImage
 from sma.models.solutionPlanning import SolutionPlanning
 from sma.models.taskToDo import TaskToDo
 from sma.resources.riskAssessment import RiskAssessmentResource
@@ -10,6 +11,7 @@ from sma.resources.riskAnalysis import RiskAnalysisResource
 from sma.resources.solutionPlanning import SolutionPlanningResource
 from sma.resources.taskToDo import TaskToDoResource 
 from import_export.admin import ImportExportModelAdmin
+from django.utils.safestring import mark_safe 
 from unfold.admin import ModelAdmin
 from unfold.admin import StackedInline
 # Register your models here.
@@ -23,10 +25,43 @@ class SolutionPlanningInline(StackedInline):
     model = SolutionPlanning
     extra = 0
 
+class RiskImageInline(StackedInline):
+    model = RiskImage
+    extra = 1  # Esto define cuántos formularios vacíos se mostrarán por defecto
+
+    def image_preview(self, obj):
+        if obj.riskImage:
+            return mark_safe(f'<img src="http://127.0.0.1:8080{obj.riskImage.url}" width="50" height="50" />')
+        return "No Image"
+    image_preview.allow_tags = True
+    image_preview.short_description = 'Vista previa de evidencia' 
+
+    list_display = ('image_preview',)
+
 class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAssessmentResource]
-    list_display = ('dateOfDiscovery','company','typeOfRisk','description','riskLevel', 'employee', 'isActive')  #muestra los campos en admin
+    list_display = ('dateOfDiscovery','company','typeOfRisk','description','riskLevel','employee','isActive')  #muestra los campos en admin
+    inlines = [RiskImageInline]
+
+    def images_preview(self, obj):
+        images = obj.images.all()
+        previews = []
+
+        for i in range(0, len(images), 3):
+            row_images = images[i:i+3]  # Tomamos tres imágenes por vez
+            row_html = '<div class="row mb-3 flex">'  # Usamos la clase row de Bootstrap para la fila
+            for image in row_images:
+                # Crear el HTML para cada imagen dentro de una columna col-4 (Bootstrap divide 12 columnas)
+                row_html += f'<div class="col-4"><img src="http://127.0.0.1:8080{image.riskImage.url}" width="50" height="50""/></div>'
+            row_html += '</div>'  # Cerrar el contenedor de la fila
+            previews.append(row_html)
+
+        return mark_safe(" ".join(previews) if previews else "No Images")
     
+    images_preview.short_description = 'Imágenes'
+
+    list_display += ('images_preview',)
+
 class ExecutionControlAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ExecutionControlResource]
 
@@ -34,7 +69,6 @@ class RiskAnalysisAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAnalysisResource]
     inlines = [TaskToDoInline]    
     list_display = ('riskAssessment','dateOfReviewed','methodUsed','potencialImpact','employee','isActive')  #muestra los campos en admin
-
     
 class SolutionPlanningAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SolutionPlanningResource]
@@ -48,3 +82,4 @@ admin.site.register(ExecutionControl, ExecutionControlAdmin)
 admin.site.register(RiskAnalysis, RiskAnalysisAdmin)
 admin.site.register(SolutionPlanning, SolutionPlanningAdmin)
 admin.site.register(TaskToDo, TaskToDoAdmin)
+admin.site.register(RiskImage)

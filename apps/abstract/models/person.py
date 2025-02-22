@@ -4,6 +4,8 @@ from django.utils.html import format_html
 from common.models.gender import Gender
 from abstract.models.audit import Audit
 from common.models.address import Address
+import uuid
+import os
 
 # Create your models here.
 class Person(Audit):
@@ -15,10 +17,16 @@ class Person(Audit):
         verbose_name_plural = 'Peoples'
         ordering = ['dni',]
 
+    def renameImageWithGuid(instance, filename):
+        ext = filename.split('.')[-1]
+        unique_name = f"{uuid.uuid4()}.{ext}"
+        return os.path.join('images/rrhh', unique_name)
+
     def __str__(self):
-        return '{}, {}'.format(self.last_name, self.first_name)
+        return '{}, {}'.format(self.lastName, self.firstName)
     
     dni = models.CharField(max_length=8,blank=True, null=False, verbose_name='dni')
+    employeeImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='Foto',blank=True)
     birthDate = models.DateField() 
     lastName = models.CharField(max_length=90,blank=False, null=False, verbose_name='last name')
     firstName = models.CharField(max_length=90,blank=False, null=False, verbose_name='first name')
