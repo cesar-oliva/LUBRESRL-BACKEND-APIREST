@@ -18,6 +18,6 @@ class SolutionPlanning(Audit):
     task = models.ForeignKey(TaskToDo, on_delete=models.CASCADE,null=True, blank=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable',null=True, blank=True)
     #externalResponsibleImplementation = models.ForeignKey(proveedor.Proveedor, on_delete=models.CASCADE,verbose_name='Responsable Externo')
-    TaskImage = models.ImageField(upload_to='imagenes/',verbose_name='Evidencia',blank=True)
+    taskImage = models.ImageField(upload_to='media/documents/images/%Y/%m/%d/',verbose_name='Evidencia',blank=True)
     observations = models.TextField(verbose_name='Trabajo Realizado', max_length=200,blank=False, null=False) 
     dateClosingPlanning = models.DateField(verbose_name='Fecha de Cierre', blank=False, null=True)
