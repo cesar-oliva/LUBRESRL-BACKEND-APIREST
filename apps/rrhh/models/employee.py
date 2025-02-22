@@ -1,7 +1,7 @@
 from django.db import models
 from abstract.models.person import Person
 from django.utils.html import format_html
-from rrhh.models.social_security import SocialSecurity
+from rrhh.models.socialSecurity import SocialSecurity
 
 
 # Create your models here.

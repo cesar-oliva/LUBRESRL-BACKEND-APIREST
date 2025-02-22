@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.models.employment_agreement import EmploymentAgreement
-from rrhh.serializers.employment_agreement import SerializerEmploymentAgreement
+from rrhh.models.employmentAgreement import EmploymentAgreement
+from rrhh.serializers.employmentAgreement import SerializerEmploymentAgreement
 
 # Create your views here.
 class EmploymentAgreementViewSet(viewsets.ModelViewSet):

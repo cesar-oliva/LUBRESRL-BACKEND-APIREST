@@ -122,7 +122,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
         'NAME': BASE_DIR / 'db.sqlite3',
     }
     
-} """
+}  """
 DATABASES = {
     'default': {
         'NAME': os.getenv('DB_NAME'),
@@ -132,7 +132,7 @@ DATABASES = {
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT')
     }
-} 
+ } 
 
 
 # Password validation

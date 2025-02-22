@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rrhh.models.employment_agreement import EmploymentAgreement
+from rrhh.models.employmentAgreement import EmploymentAgreement
 
 class SerializerEmploymentAgreement(serializers.ModelSerializer):
     class Meta:

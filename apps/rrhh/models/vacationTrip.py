@@ -1,0 +1,42 @@
+from datetime import timedelta
+from django.db import models
+from rrhh.models.contract import Contract
+from abstract.models.audit import Audit
+
+
+# Create your models here.
+class VacationTrip(Audit):
+    class Meta:
+        app_label = 'rrhh'
+        verbose_name = 'vacationTrip'
+        verbose_name_plural = 'vacationsTrips'
+        ordering = ['id',]
+
+    def __str__(self):
+        return '{} - {}'.format(self.date_start.strftime("%d/%m/%y"), self.date_end.strftime("%d/%m/%y"))
+    
+    @property
+    def numberOfDaysRequested(self):
+        return (self.date_end - self.date_start).days + 1
+    
+    @property
+    def working_days(self):
+        days = 0
+        for n in range(self.numberOfDaysRequested):
+            if (self.date_start + timedelta(n)).weekday() < 5:
+                days += 1
+        return days
+    
+    STATE_CHOICE = [
+        ('A', 'Approved'), 
+        ('P', 'Pending'), 
+        ('C', 'Canceled')
+        ]
+        
+    period = models.CharField(verbose_name='Periodo', max_length=4,blank=True, null=False)
+    contract= models.ForeignKey(Contract, on_delete=models.CASCADE)
+    date_start = models.DateField(verbose_name='fecha_inicio', blank=False, null=False)
+    date_end = models.DateField(verbose_name='fecha_fin', blank=False, null=False)
+    state =  models.CharField(verbose_name='estado', max_length=1, choices=STATE_CHOICE, default='P', blank=True, null=False)
+
+    

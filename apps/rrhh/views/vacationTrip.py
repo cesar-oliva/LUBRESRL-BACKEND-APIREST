@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.models.vacation_trip import VacationTrip
-from rrhh.serializers.vacation_trip import SerializerVacationTrip
+from rrhh.models.vacationTrip import VacationTrip
+from rrhh.serializers.vacationTrip import SerializerVacationTrip
 
 # Create your views here.
 class VacationTripViewSet(viewsets.ModelViewSet):

@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.models.type_of_contract import TypeOfContract
-from rrhh.serializers.type_of_contract import SerializerTypeOfContract
+from rrhh.models.typeOfContract import TypeOfContract
+from rrhh.serializers.typeOfContract import SerializerTypeOfContract
 
 # Create your views here.
 class TypeOfContractViewSet(viewsets.ModelViewSet):

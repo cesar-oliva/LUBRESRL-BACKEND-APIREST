@@ -2,7 +2,7 @@ from django.urls import path, include
 from rest_framework import routers
 from company.views.department import DepartmentViewSet
 from company.views.workstation import WorkstationViewSet
-from company.views.business_unit import BusinessUnitViewSet
+from company.views.businessUnit import BusinessUnitViewSet
 
 
 router = routers.DefaultRouter()

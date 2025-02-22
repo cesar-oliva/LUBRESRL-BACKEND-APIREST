@@ -25,7 +25,7 @@ class SolutionPlanningInline(StackedInline):
 
 class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAssessmentResource]
-    list_display = ('dateOfDiscovery','company','typeOfRisk','description','riskLevel', 'employee', 'is_Active')  #muestra los campos en admin
+    list_display = ('dateOfDiscovery','company','typeOfRisk','description','riskLevel', 'employee', 'isActive')  #muestra los campos en admin
     
 class ExecutionControlAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ExecutionControlResource]
@@ -33,7 +33,7 @@ class ExecutionControlAdmin(ImportExportModelAdmin, ModelAdmin):
 class RiskAnalysisAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAnalysisResource]
     inlines = [TaskToDoInline]    
-    list_display = ('riskAssessment','dateOfReviewed','methodUsed','potencialImpact','employee','is_Active')  #muestra los campos en admin
+    list_display = ('riskAssessment','dateOfReviewed','methodUsed','potencialImpact','employee','isActive')  #muestra los campos en admin
 
     
 class SolutionPlanningAdmin(ImportExportModelAdmin, ModelAdmin):

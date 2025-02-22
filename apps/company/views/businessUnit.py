@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from company.models.business_unit import BusinessUnit
-from company.serializers.business_unit import SerializerBusinessUnit
+from company.models.businessUnit import BusinessUnit
+from company.serializers.businessUnit import SerializerBusinessUnit
 
 # Create your views here.
 class BusinessUnitViewSet(viewsets.ModelViewSet):

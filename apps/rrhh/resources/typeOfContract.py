@@ -1,5 +1,5 @@
 from import_export import resources
-from rrhh.models.type_of_contract import TypeOfContract
+from rrhh.models.typeOfContract import TypeOfContract
 
 class TypeOfContractResource(resources.ModelResource):
 
