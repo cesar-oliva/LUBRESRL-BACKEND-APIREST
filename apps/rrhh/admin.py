@@ -48,19 +48,25 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('numberFile','cuil','lastName','firstName','typeContract','dateStart','dateEnd','isActive')
+    list_display = ('numberFile','cuil','lastName','firstName','typeContract','employmentAgreement','socialSecurity','antique','dateStart','dateEnd','isActive')
     
     def lastName(self,obj):
         return obj.employee.lastName 
     
+    lastName.short_description = 'apellidos'
+    
     def firstName(self,obj):
         return obj.employee.firstName 
+    
+    firstName.short_description = 'nombres'
     
     def typeContract(self,obj):
         return obj.typeContract.description 
     
     def antique(self,obj):
         return obj.getAntique() 
+    
+    antique.short_description = 'antiguedad'
     
     def cuil(self,obj):
         return obj.employee.cuil 
@@ -70,6 +76,8 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     
     def numberFile(self,obj):
         return str(obj.id).zfill(4)
+
+    numberFile.short_description = 'legajo'
     
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]

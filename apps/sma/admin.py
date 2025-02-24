@@ -1,4 +1,5 @@
 from django.contrib import admin
+import os
 from sma.models.riskAssessment import RiskAssessment
 from sma.models.executionControl import ExecutionControl
 from sma.models.riskAnalysis import RiskAnalysis
@@ -28,10 +29,13 @@ class SolutionPlanningInline(StackedInline):
 class RiskImageInline(StackedInline):
     model = RiskImage
     extra = 1  # Esto define cuántos formularios vacíos se mostrarán por defecto
-
+    
+    
     def imagePreview(self, obj):
+        baseUrl = os.getenv("BASE_URL")
+        
         if obj.riskImage:
-            return mark_safe(f'<img src="http://127.0.0.1:8080{obj.riskImage.url}" width="50" height="50" />')
+            return mark_safe(f'<img src="{baseUrl}{obj.riskImage.url}" width="50" height="50" />')   
         return "No Image"
     imagePreview.allow_tags = True
     imagePreview.short_description = 'Vista previa de evidencia' 
@@ -46,15 +50,17 @@ class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     def imagesPreview(self, obj):
         images = obj.images.all()
         previews = []
+        baseUrl = os.getenv("BASE_URL")
 
         for i in range(0, len(images), 3):
             row_images = images[i:i+3]  # Tomamos tres imágenes por vez
             row_html = '<div class="row mb-3 flex">'  # Usamos la clase row de Bootstrap para la fila
             for image in row_images:
-                # Crear el HTML para cada imagen dentro de una columna col-4 (Bootstrap divide 12 columnas)
-                row_html += f'<div class="col-4"><img src="http://127.0.0.1:8080{image.riskImage.url}" width="50" height="50""/></div>'
+                row_html += f'<div class="col-4"><img src="{baseUrl}{image.riskImage.url}" width="50" height="50"/></div>'
             row_html += '</div>'  # Cerrar el contenedor de la fila
             previews.append(row_html)
+            print(previews)
+            
 
         return mark_safe(" ".join(previews) if previews else "No Images")
     
