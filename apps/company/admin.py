@@ -16,7 +16,7 @@ from unfold.contrib.filters.admin import RangeDateFilter
 
 class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [BusinessUnitResource]
-    list_display = ('code','description','isActive','dateCreation') 
+    list_display = ('description','isActive','dateCreation') 
     #import_form_class = ImportForm
     #export_form_class = ExportForm
     #export_form_class = SelectableFieldsExportForm
@@ -28,7 +28,7 @@ class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
 
 class WorkstationAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [WorkstationResource]
-    list_display = ('code','description','isActive') 
+    list_display = ('description','isActive') 
 
 class CompanyAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [CompanyResource]
@@ -36,7 +36,7 @@ class CompanyAdmin(ImportExportModelAdmin, ModelAdmin):
 
 class DepartmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [DepartmentResource]
-    list_display = ('code','description','isActive') 
+    list_display = ('description','isActive') 
     
 
 admin.site.register(Workstation, WorkstationAdmin)

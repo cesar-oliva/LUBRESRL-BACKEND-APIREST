@@ -25,21 +25,18 @@ class Person(Audit):
     def __str__(self):
         return '{}, {}'.format(self.lastName, self.firstName)
     
-    dni = models.CharField(max_length=8,blank=True, null=False, verbose_name='dni')
-    employeeImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='Foto',blank=True)
-    birthDate = models.DateField() 
-    lastName = models.CharField(max_length=90,blank=False, null=False, verbose_name='last name')
-    firstName = models.CharField(max_length=90,blank=False, null=False, verbose_name='first name')
-    gender = models.ForeignKey(Gender, on_delete=models.CASCADE)
-    phone = models.CharField(max_length=10,blank=True, null=True, verbose_name='phone')
-    email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
-
-     # def get_age(self):
-    #     return  datetime.now().year - self.birth_date.year
+    dni = models.CharField(verbose_name='dni', max_length=8,blank=True, null=False)
+    employeeImage = models.ImageField(verbose_name='foto',upload_to=renameImageWithGuid,blank=True)
+    birthDate = models.DateField(verbose_name='fecha cumpleaños') 
+    lastName = models.CharField(verbose_name='apellidos',max_length=90,blank=False, null=False)
+    firstName = models.CharField(verbose_name='nombres',max_length=90,blank=False, null=False)
+    gender = models.ForeignKey(Gender, on_delete=models.CASCADE,verbose_name='genero')
+    phone = models.CharField(verbose_name='telefono',max_length=10,blank=True, null=True)
+    email = models.CharField(verbose_name='email',max_length=100,blank=True, null=True,default='example@gmail.com')
     
     def getAge(self):
         today = datetime.now()
-        age = today.year - self.birth_date.year
+        age = today.year - self.birthDate.year
         
         # Verificar si ya pasó el cumpleaños este año
         if (today.month, today.day) < (self.birthDate.month, self.birthDate.day):

@@ -1,7 +1,6 @@
 from django.db import models
 from abstract.models.person import Person
 from django.utils.html import format_html
-from rrhh.models.socialSecurity import SocialSecurity
 
 
 # Create your models here.
@@ -17,7 +16,7 @@ class Employee(Person):
         return '{},{}'.format(self.lastName,self.firstName)
     
     cuil = models.CharField(primary_key=True, editable=True, max_length=11,verbose_name='cuil')
-    social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE)
+
 
 
 

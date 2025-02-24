@@ -21,12 +21,12 @@ class RiskAnalysis(Audit):
     def __str__(self):
         return str(self.id)
    
-    riskAssessment = models.ForeignKey(RiskAssessment, on_delete=models.CASCADE, verbose_name='Riesgo',null=True, blank=True)
-    dateOfReviewed = models.DateField(verbose_name='Analizado', blank=False, null=True)
-    identifiedRoot = models.TextField(verbose_name='Causa Raiz', max_length=200,blank=False, null=False)
-    methodUsed = models.CharField(verbose_name='Metodo de Analisis', max_length=50,blank=False, null=False)
-    potencialImpact = models.CharField(verbose_name='Impacto Potencial', max_length=2, choices=IMPACT_CHOICES, default='IB', blank=True, null=False)
-    recommendations = models.TextField(verbose_name='Recomendaciones', max_length=200,blank=True, null=True)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Analista',null=True, blank=False)
-    dateClosingAnalisis = models.DateField(verbose_name='Fecha de Cierre', blank=True, null=True)
+    riskAssessment = models.ForeignKey(RiskAssessment, on_delete=models.CASCADE, verbose_name='riesgo',null=True, blank=True)
+    dateOfReviewed = models.DateField(verbose_name='analizado', blank=False, null=True)
+    identifiedRoot = models.TextField(verbose_name='causa raiz', max_length=200,blank=False, null=False)
+    methodUsed = models.CharField(verbose_name='metodo de analisis', max_length=50,blank=False, null=False)
+    potencialImpact = models.CharField(verbose_name='impacto potencial', max_length=2, choices=IMPACT_CHOICES, default='IB', blank=True, null=False)
+    recommendations = models.TextField(verbose_name='recomendaciones', max_length=200,blank=True, null=True)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='analista',null=True, blank=False)
+    dateClosingAnalisis = models.DateField(verbose_name='cierre', blank=True, null=True)
     

@@ -21,9 +21,9 @@ class SolutionPlanning(Audit):
     def __str__(self):
         return str(self.observations)
      
-    task = models.ForeignKey(TaskToDo, on_delete=models.CASCADE,null=True, blank=True)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable',null=True, blank=True)
+    task = models.ForeignKey(TaskToDo, on_delete=models.CASCADE,verbose_name='tarea', null=True, blank=True)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='responsable',null=True, blank=True)
     #externalResponsibleImplementation = models.ForeignKey(proveedor.Proveedor, on_delete=models.CASCADE,verbose_name='Responsable Externo')
-    taskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='Evidencia',blank=True)
-    observations = models.TextField(verbose_name='Trabajo Realizado', max_length=200,blank=False, null=False) 
-    dateClosingPlanning = models.DateField(verbose_name='Fecha de Cierre', blank=False, null=True)
+    taskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='evidencia',blank=True)
+    observations = models.TextField(verbose_name='trabajo realizado', max_length=200,blank=False, null=False) 
+    dateClosingPlanning = models.DateField(verbose_name='cierre', blank=False, null=True)

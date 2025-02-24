@@ -13,10 +13,10 @@ class SocialSecurity(Audit):
     def __str__(self):
         return '{} - {}'.format(self.code,self.description)
     
-    code = models.CharField(primary_key=True, editable=True, max_length=6, null=False, verbose_name='code')
-    description = models.CharField(max_length=200,blank=False, null=False, verbose_name='socialSecurity')
-    acronym = models.CharField(max_length=20,blank=False, null=False, verbose_name='acronym')
-    phone = models.CharField(max_length=15,blank=True, null=True, verbose_name='phone')
-    email = models.CharField(max_length=100,blank=True, null=True, verbose_name='email',default='example@gmail.com')
+    code = models.CharField(primary_key=True, editable=True, max_length=6, null=False, verbose_name='codigo')
+    description = models.CharField(verbose_name='obra social',max_length=200,blank=False, null=False)
+    acronym = models.CharField(verbose_name='acronimo',max_length=20,blank=False, null=False, )
+    phone = models.CharField(verbose_name='telefono', max_length=15,blank=True, null=True)
+    email = models.CharField(verbose_name='email',max_length=100,blank=True, null=True,default='example@gmail.com')
 
 

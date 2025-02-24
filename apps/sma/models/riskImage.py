@@ -20,9 +20,9 @@ class RiskImage(Audit):
         return f"{self.id}"
 
     riskAssessment = models.ForeignKey(RiskAssessment, related_name='images', on_delete=models.CASCADE)
-    riskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='Evidencia',blank=True)
+    riskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='evidencia',blank=True)
                 
-    def get_filename(self):
+    def getFilename(self):
         return os.path.basename(self.riskImage.name)
 
-    get_filename.short_description = 'image' # Esto le pone un nombre más legible en el admin
+    getFilename.short_description = 'image' # Esto le pone un nombre más legible en el admin

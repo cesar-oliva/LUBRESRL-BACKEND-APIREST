@@ -13,9 +13,9 @@ class Company(Audit):
     def __str__(self):
         return f"{self.name}"
     
-    cuit = models.CharField(primary_key=True, editable=True, max_length=11)
-    name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
-    street = models.CharField(max_length=40,blank=False, null=False, verbose_name='Street')
-    number = models.IntegerField(default=0,blank=True, null=True, verbose_name='Number')
-    town = models.ForeignKey(Town, on_delete=models.CASCADE, blank=True, null=True)
+    cuit = models.CharField(primary_key=True,verbose_name='cuit', editable=True, max_length=11)
+    name = models.CharField(max_length=190,blank=False, null=False, verbose_name='nombre')
+    street = models.CharField(max_length=40,blank=False, null=False, verbose_name='dirección')
+    number = models.IntegerField(default=0,blank=True, null=True, verbose_name='número')
+    town = models.ForeignKey(Town, on_delete=models.CASCADE, verbose_name='localidad',blank=True, null=True)
 

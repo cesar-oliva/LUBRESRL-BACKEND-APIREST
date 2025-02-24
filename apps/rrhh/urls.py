@@ -11,12 +11,12 @@ from rrhh.views.dashboard import DashboardViewSet
 
 
 router = routers.DefaultRouter()
-router.register(r'Employees',EmployeeViewSet)
-router.register(r'Contracts',ContractViewSet)
-router.register(r'TypeOfContracts',TypeOfContractViewSet)
-router.register(r'SocialSecuritys',SocialSecurityViewSet)
-router.register(r'EmploymentAgreements',EmploymentAgreementViewSet)
-router.register(r'VacationTrips',VacationTripViewSet)
+router.register(r'employees',EmployeeViewSet)
+router.register(r'contracts',ContractViewSet)
+router.register(r'typeOfContracts',TypeOfContractViewSet)
+router.register(r'socialSecuritys',SocialSecurityViewSet)
+router.register(r'employmentAgreements',EmploymentAgreementViewSet)
+router.register(r'vacationTrips',VacationTripViewSet)
 """ router.register(r'Dashboards', DashboardViewSet, basename='dashboard') """
 
 urlpatterns =[

@@ -14,8 +14,7 @@ class Trainer(Person):
         cadena = (self.id)
         return str(cadena)
     
-
-
+    profession= models.CharField(verbose_name='Profesión', max_length=50)
    
     
     

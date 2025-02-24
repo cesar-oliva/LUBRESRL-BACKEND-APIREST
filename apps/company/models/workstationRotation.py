@@ -17,9 +17,9 @@ class WorkstationRotation(Audit):
         cadena = (self.id)
         return cadena
     
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE)
-    department = models.ForeignKey(Department, on_delete=models.CASCADE,null=True, blank=True)
-    workstation = models.ForeignKey(Workstation, on_delete=models.CASCADE)
-    business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE)
-    date_start = models.DateField(blank=False, null=False)
-    date_end = models.DateField(blank=False, null=False)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado')
+    department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='area',null=True, blank=True)
+    workstation = models.ForeignKey(Workstation, on_delete=models.CASCADE,verbose_name='puesto')
+    business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE,verbose_name='unidad de negocio')
+    dateStart = models.DateField(verbose_name='inicio',blank=False, null=False)
+    dateEnd = models.DateField(verbose_name='fin',blank=False, null=False)

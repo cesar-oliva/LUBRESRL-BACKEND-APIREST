@@ -29,21 +29,21 @@ class RiskImageInline(StackedInline):
     model = RiskImage
     extra = 1  # Esto define cuántos formularios vacíos se mostrarán por defecto
 
-    def image_preview(self, obj):
+    def imagePreview(self, obj):
         if obj.riskImage:
             return mark_safe(f'<img src="http://127.0.0.1:8080{obj.riskImage.url}" width="50" height="50" />')
         return "No Image"
-    image_preview.allow_tags = True
-    image_preview.short_description = 'Vista previa de evidencia' 
+    imagePreview.allow_tags = True
+    imagePreview.short_description = 'Vista previa de evidencia' 
 
-    list_display = ('image_preview',)
+    list_display = ('imagePreview',)
 
 class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAssessmentResource]
     list_display = ('dateOfDiscovery','company','typeOfRisk','description','riskLevel','employee','isActive')  #muestra los campos en admin
     inlines = [RiskImageInline]
 
-    def images_preview(self, obj):
+    def imagesPreview(self, obj):
         images = obj.images.all()
         previews = []
 
@@ -58,9 +58,9 @@ class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
 
         return mark_safe(" ".join(previews) if previews else "No Images")
     
-    images_preview.short_description = 'Imágenes'
+    imagesPreview.short_description = 'Imágenes'
 
-    list_display += ('images_preview',)
+    list_display += ('imagesPreview',)
 
 class ExecutionControlAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ExecutionControlResource]

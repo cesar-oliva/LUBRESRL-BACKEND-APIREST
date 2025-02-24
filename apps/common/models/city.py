@@ -13,7 +13,7 @@ class City(Audit):
     def __str__(self):
         return self.description
     
-    state = models.ForeignKey(State, on_delete=models.CASCADE, blank=True, null=True)
+    state = models.ForeignKey(State, on_delete=models.CASCADE, verbose_name='provincia', blank=True, null=True)
     description = models.CharField(verbose_name='departamento',max_length=40, blank=False, null=False)
    
 

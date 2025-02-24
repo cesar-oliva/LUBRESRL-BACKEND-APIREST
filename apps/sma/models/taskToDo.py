@@ -17,8 +17,8 @@ class TaskToDo(Audit):
     
     status= [('F', 'Finalizada'),('E', 'En curso'), ('P', 'Pendiente')]
     
-    riskAnalysis = models.ForeignKey(RiskAnalysis, on_delete=models.CASCADE, verbose_name='Riesgo')
-    description = models.CharField(verbose_name='Descripción', max_length=100,blank=False, null=False)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable de la tarea', blank=False, null=False)
-    statusTask = models.CharField(verbose_name='Estado', max_length=1, choices=status, default='P', blank=False, null=False)
+    riskAnalysis = models.ForeignKey(RiskAnalysis, on_delete=models.CASCADE, verbose_name='riesgo')
+    description = models.CharField(verbose_name='descripción', max_length=100,blank=False, null=False)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='responsable de la tarea', blank=False, null=False)
+    statusTask = models.CharField(verbose_name='estado', max_length=1, choices=status, default='P', blank=False, null=False)
     

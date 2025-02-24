@@ -16,10 +16,9 @@ class Department(Audit):
         cadena = (self.description)
         return cadena
     
-    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='department')
-    business_unit = models.ManyToManyField(BusinessUnit, through='WorkstationRotation', blank=True)
-    workstation = models.ManyToManyField(Workstation, through='WorkstationRotation', blank=True)
-    employee = models.ManyToManyField(Employee, through='WorkstationRotation', blank=True)
+    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='area')
+    business_unit = models.ManyToManyField(BusinessUnit, verbose_name='unidad de negocio',through='WorkstationRotation', blank=True)
+    workstation = models.ManyToManyField(Workstation, verbose_name='puesto',through='WorkstationRotation', blank=True)
+    employee = models.ManyToManyField(Employee,verbose_name='empleado', through='WorkstationRotation', blank=True)
 
     

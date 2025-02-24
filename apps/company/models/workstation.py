@@ -13,8 +13,7 @@ class Workstation(Audit):
         cadena = (self.description)
         return cadena
     
-    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='workstation')
+    description = models.CharField(max_length=50,blank=False, null=False, verbose_name='puesto')
 
 
     

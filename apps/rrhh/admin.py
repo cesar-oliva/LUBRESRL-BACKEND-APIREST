@@ -29,7 +29,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     search_fields = ('dni','cuil','lastName','firstName') #campos para realizar busqueda
     list_filter = ('lastName','dni','isActive',) # agregar filtro
     date_hierarchy = 'dateCreation' #agrega un estilo de filtrado tipo breakcump
-    #exclude = ['birth_date'] #excluye el dato
+    #exclude = ['birthDate'] #excluye el dato
     ordering = ('cuil',) #ordena por un criterio
     #list_editable = ('dni',)
     list_per_page = 10 #paginacion
@@ -44,29 +44,29 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     status.short_description = 'Status'
 
     def age(self,obj):
-        return obj.set_age() 
+        return obj.setAge() 
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
     list_display = ('numberFile','cuil','lastName','firstName','typeContract','dateStart','dateEnd','isActive')
     
     def lastName(self,obj):
-        return obj.employee.last_name 
+        return obj.employee.lastName 
     
     def firstName(self,obj):
-        return obj.employee.first_name 
+        return obj.employee.firstName 
     
     def typeContract(self,obj):
         return obj.typeContract.description 
     
     def antique(self,obj):
-        return obj.get_antique() 
+        return obj.getAntique() 
     
     def cuil(self,obj):
         return obj.employee.cuil 
     
     def age(self,obj):
-        return obj.employee.set_age() 
+        return obj.employee.setAge() 
     
     def numberFile(self,obj):
         return str(obj.id).zfill(4)

@@ -24,9 +24,9 @@ class ExecutionControl(Audit):
     def __str__(self):
         return str(self.id)
      
-    riskAssessment = models.ForeignKey(RiskAssessment, on_delete=models.CASCADE, verbose_name='Riesgo', null=True, blank=True)
-    dateOfControl = models.DateField(verbose_name='Fecha de Control', blank=False, null=True)
-    effectivenessOfAction = models.CharField(verbose_name='Efectividad de Acción', max_length=1, choices=ACTION_CHOICES, default='A', blank=True, null=False)
-    residualRiskLevel = models.CharField(verbose_name='Riesgo Residual', max_length=1, choices=RESIDUAL_CHOICES, default='B', blank=True, null=False)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Responsable', null=True, blank=True)
-    dateClosingControl = models.DateField(verbose_name='Fecha de Cierre', blank=False, null=True)
+    riskAssessment = models.ForeignKey(RiskAssessment, on_delete=models.CASCADE, verbose_name='riesgo', null=True, blank=True)
+    dateOfControl = models.DateField(verbose_name='fecha de control', blank=False, null=True)
+    effectivenessOfAction = models.CharField(verbose_name='efectividad de acción', max_length=1, choices=ACTION_CHOICES, default='A', blank=True, null=False)
+    residualRiskLevel = models.CharField(verbose_name='riesgo residual', max_length=1, choices=RESIDUAL_CHOICES, default='B', blank=True, null=False)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='responsable', null=True, blank=True)
+    dateClosingControl = models.DateField(verbose_name='cierre', blank=False, null=True)

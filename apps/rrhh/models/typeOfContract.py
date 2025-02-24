@@ -13,5 +13,5 @@ class TypeOfContract(Audit):
     def __str__(self):
         return f"{self.code} - {self.description}"
     
-    code = models.CharField(max_length=5,blank=False, null=False, verbose_name='code')
-    description = models.CharField(max_length=150,blank=False, null=False, verbose_name='type contract')
+    code = models.CharField(verbose_name='codigo',max_length=5,blank=False, null=False)
+    description = models.CharField(verbose_name='tipo de contrato',max_length=150,blank=False, null=False)

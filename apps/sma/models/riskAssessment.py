@@ -34,17 +34,17 @@ class RiskAssessment(Audit):
         return str(self.description)
 
     company = models.ForeignKey(Company, on_delete=models.CASCADE,null=True, blank=False)
-    dateOfDiscovery = models.DateField(verbose_name='Fecha', blank=False, null=True)
-    description = models.TextField(verbose_name='Descripción', max_length=200, blank=False, null=False)
-    typeOfRisk = models.CharField(verbose_name='Tipo de Riesgo', max_length=2, choices=RISK_CHOICES, default='CI', blank=True, null=False)
-    riskLevel = models.CharField(verbose_name='Nivel de Riesgo', max_length=1, choices=LEVEL_CHOICES, default='B', blank=True, null=False)
-    department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='Area Afectada', null=True, blank=False)
-    origin = models.CharField(verbose_name='Origen', max_length=2, choices=AUDIT_CHOICES, default='AI', blank=False, null=False)
-    observations = models.TextField(verbose_name='Observaciones', max_length=200, blank=False, null=False)
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='Auditor', null=True, blank=False)
-    externalAuditor = models.CharField(verbose_name='Institución Externa', max_length=200, blank=True, null=True)
-    auditor = models.CharField(verbose_name='Auditor', max_length=80, blank=True, null=False)
-    dateClosingRisk= models.DateField(verbose_name='Fecha de Cierre', blank=True, null=True)
+    dateOfDiscovery = models.DateField(verbose_name='fecha', blank=False, null=True)
+    description = models.TextField(verbose_name='descripción', max_length=200, blank=False, null=False)
+    typeOfRisk = models.CharField(verbose_name='tipo de riesgo', max_length=2, choices=RISK_CHOICES, default='CI', blank=True, null=False)
+    riskLevel = models.CharField(verbose_name='nivel de riesgo', max_length=1, choices=LEVEL_CHOICES, default='B', blank=True, null=False)
+    department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='area afectada', null=True, blank=False)
+    origin = models.CharField(verbose_name='origen', max_length=2, choices=AUDIT_CHOICES, default='AI', blank=False, null=False)
+    observations = models.TextField(verbose_name='observaciones', max_length=200, blank=False, null=False)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='auditor', null=True, blank=False)
+    externalAuditor = models.CharField(verbose_name='institución externa', max_length=200, blank=True, null=True)
+    auditor = models.CharField(verbose_name='auditor', max_length=80, blank=True, null=False)
+    dateClosingRisk= models.DateField(verbose_name='cierre', blank=True, null=True)
 
     def clean(self):
         # Validación para permitir solo uno de los dos campos: 'employee' o 'externalAuditor'

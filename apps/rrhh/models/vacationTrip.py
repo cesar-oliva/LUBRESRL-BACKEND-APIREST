@@ -35,8 +35,8 @@ class VacationTrip(Audit):
         
     period = models.CharField(verbose_name='Periodo', max_length=4,blank=True, null=False)
     contract= models.ForeignKey(Contract, on_delete=models.CASCADE)
-    date_start = models.DateField(verbose_name='fecha_inicio', blank=False, null=False)
-    date_end = models.DateField(verbose_name='fecha_fin', blank=False, null=False)
+    dateStart = models.DateField(verbose_name='inicio', blank=False, null=False)
+    dateEnd = models.DateField(verbose_name='fin', blank=False, null=False)
     state =  models.CharField(verbose_name='estado', max_length=1, choices=STATE_CHOICE, default='P', blank=True, null=False)
 
     

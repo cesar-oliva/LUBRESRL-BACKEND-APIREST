@@ -11,14 +11,14 @@ class SerializerEmployee(serializers.ModelSerializer):
 
     class Meta:
         model = Employee
-        fields = ['dni','full_name','first_name','last_name','birth_date','age','phone','email','cuil','gender','is_Active']
+        fields = ['dni','fullName','firstName','lastName','birthDate','age','phone','email','cuil','gender','isActive']
         depth = 1 # indica que debe mostrar las realaciones
 
-    def get_gender(self, obj):
+    def getGender(self, obj):
         return obj.gender.description  # Accede al campo 'description' del modelo Gender    
     
-    def get_age(self, obj):
-        return obj.get_age()
+    def getAge(self, obj):
+        return obj.getAge()
     
-    def get_full_name(self, obj):
-        return obj.get_full_name()
+    def getFullName(self, obj):
+        return obj.getFullName()
