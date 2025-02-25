@@ -44,7 +44,7 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     status.short_description = 'Status'
 
     def age(self,obj):
-        return obj.setAge() 
+        return obj.set_age() 
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
@@ -64,7 +64,7 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
         return obj.typeContract.description 
     
     def antique(self,obj):
-        return obj.getAntique() 
+        return obj.get_antique() 
     
     antique.short_description = 'antiguedad'
     

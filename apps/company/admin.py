@@ -22,7 +22,7 @@ class BusinessUnitAdmin(ImportExportModelAdmin, ModelAdmin):
     #export_form_class = SelectableFieldsExportForm
     list_filter = [
         'description',
-        ('dateCreation',RangeDateFilter) 
+        ('creation_date',RangeDateFilter) 
                    ]
     list_filter_submit = True
 
