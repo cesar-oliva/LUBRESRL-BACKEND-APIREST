@@ -6,8 +6,8 @@ from abstract.models.audit import Audit
 class SocialSecurity(Audit):
     class Meta:
         app_label = 'rrhh'
-        verbose_name = 'socialSecurity'
-        verbose_name_plural = 'socialSecurityes'
+        verbose_name = 'social_security'
+        verbose_name_plural = 'social_securityes'
         ordering = ['code',]
 
     def __str__(self):

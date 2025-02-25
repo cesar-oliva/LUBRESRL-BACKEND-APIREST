@@ -9,8 +9,8 @@ from abstract.models.audit import Audit
 class WorkstationRotation(Audit):
     class Meta:
         app_label = 'company'
-        verbose_name = 'workstationRotation'
-        verbose_name_plural = 'workstationRotations'
+        verbose_name = 'workstation_rotation'
+        verbose_name_plural = 'workstation_rotations'
         ordering = ['id',]
 
     def __str__(self):

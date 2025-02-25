@@ -14,16 +14,16 @@ from unfold.admin import ModelAdmin
 
 class GenderAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [GenderResource]
-    list_display = ('description','isActive') 
+    list_display = ('description','is_active') 
 
 
 class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [AddressResource]
-    list_display = ('street','number','isActive') 
+    list_display = ('street','number','is_active') 
     
 class AddressAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [AddressResource]
-    list_display = ('street','number','isActive') 
+    list_display = ('street','number','is_active') 
 
 class CountryAdmin(ImportExportModelAdmin, ModelAdmin):
     list_display = ('id','description') # campos que se muestran

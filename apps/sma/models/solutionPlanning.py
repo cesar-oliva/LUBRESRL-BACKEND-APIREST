@@ -9,12 +9,12 @@ import os
 class SolutionPlanning(Audit):
     class Meta:
         app_label = 'sma'
-        verbose_name = 'solutionPlanning'
-        verbose_name_plural = 'solutionPlannings'
+        verbose_name = 'solution_planning'
+        verbose_name_plural = 'solution_plannings'
         ordering = ['id']
     
-    def renameImageWithGuid(instance, filename):
-        ext = filename.split('.')[-1]
+    def rename_image_with_guid(instance, file_name):
+        ext = file_name.split('.')[-1]
         unique_name = f"{uuid.uuid4()}.{ext}"
         return os.path.join('images/sma', unique_name)
 
@@ -24,6 +24,6 @@ class SolutionPlanning(Audit):
     task = models.ForeignKey(TaskToDo, on_delete=models.CASCADE,verbose_name='tarea', null=True, blank=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='responsable',null=True, blank=True)
     #externalResponsibleImplementation = models.ForeignKey(proveedor.Proveedor, on_delete=models.CASCADE,verbose_name='Responsable Externo')
-    taskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='evidencia',blank=True)
+    task_image = models.ImageField(upload_to=rename_image_with_guid,verbose_name='evidencia',blank=True)
     observations = models.TextField(verbose_name='trabajo realizado', max_length=200,blank=False, null=False) 
-    dateClosingPlanning = models.DateField(verbose_name='cierre', blank=False, null=True)
+    closing_planning_date = models.DateField(verbose_name='cierre', blank=False, null=True)

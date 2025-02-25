@@ -13,7 +13,7 @@ class Employee(Person):
         ordering = ['cuil',]
 
     def __str__(self):
-        return '{},{}'.format(self.lastName,self.firstName)
+        return '{}, {}'.format(self.last_name,self.first_name)
     
     cuil = models.CharField(primary_key=True, editable=True, max_length=11,verbose_name='cuil')
 

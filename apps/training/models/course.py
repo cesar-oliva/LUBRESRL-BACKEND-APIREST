@@ -19,14 +19,14 @@ class Course(Audit):
     content = models.TextField(verbose_name='contenido', max_length=80,blank=True, null=False)
     duration = models.DurationField(verbose_name="duración")
     trainer = models.ForeignKey(Trainer, on_delete=models.CASCADE,null=True, blank=True, verbose_name='entrenador')
-    dateStart = models.DateField(blank=False, null=False)
-    dateEnd = models.DateField(blank=True, null=False)
+    start_date = models.DateField(blank=False, null=False)
+    end_date = models.DateField(blank=True, null=False)
    
     def clean(self):
-        self.validateDates()
+        self.validate_dates()
     
-    def validateDates(self):
-        if self.dateStart and self.dateEnd and self.dateEnd < self.dateStart:
+    def validate_dates(self):
+        if self.start_date and self.end_date and self.end_date < self.start_date:
             raise ValidationError("La fecha de finalización no puede ser antes de la fecha de inicio.")
         
         

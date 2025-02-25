@@ -22,25 +22,25 @@ class Contract(Audit):
     
     company = models.ForeignKey(Company, on_delete=models.CASCADE, verbose_name='empresa')
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='empleado')
-    typeContract = models.ForeignKey(TypeOfContract, on_delete=models.CASCADE, verbose_name='tipo de contrato')
-    employmentAgreement = models.ForeignKey(EmploymentAgreement, on_delete=models.CASCADE,verbose_name='convenio de trabajo')
-    socialSecurity= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE,verbose_name='obra social',blank=True, null=True)
-    dateStart = models.DateField(verbose_name='alta',blank=False, null=True)
-    dateEnd = models.DateField(verbose_name='baja',blank=True, null=True)
+    type_contract = models.ForeignKey(TypeOfContract, on_delete=models.CASCADE, verbose_name='tipo de contrato')
+    employment_agreement = models.ForeignKey(EmploymentAgreement, on_delete=models.CASCADE,verbose_name='convenio de trabajo')
+    social_security= models.ForeignKey(SocialSecurity, on_delete=models.CASCADE,verbose_name='obra social',blank=True, null=True)
+    start_date = models.DateField(verbose_name='alta',blank=False, null=True)
+    end_date = models.DateField(verbose_name='baja',blank=True, null=True)
 
-    def getAntique(self):
+    def get_antique(self):
         today = datetime.now()
         
         # Asegurar que las fechas sean de tipo datetime
-        if isinstance(self.dateStart, date) and not isinstance(self.dateStart, datetime):
-            self.dateStart = datetime.combine(self.dateStart, datetime.min.time())
-        if self.dateEnd and isinstance(self.dateEnd, date) and not isinstance(self.dateEnd, datetime):
-            self.dateEnd = datetime.combine(self.dateEnd, datetime.min.time())
+        if isinstance(self.start_date, date) and not isinstance(self.start_date, datetime):
+            self.start_date = datetime.combine(self.start_date, datetime.min.time())
+        if self.end_date and isinstance(self.end_date, date) and not isinstance(self.end_date, datetime):
+            self.end_date = datetime.combine(self.end_date, datetime.min.time())
         
-        if self.dateEnd:
-            antique = self.dateEnd - self.dateStart 
+        if self.end_date:
+            antique = self.end_date - self.start_date 
         else:
-            antique = today - self.dateStart
+            antique = today - self.start_date
             
-        antiqueYears = antique.days / 365.25
-        return int(antiqueYears)
+        antique_years = antique.days / 365.25
+        return int(antique_years)

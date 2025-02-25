@@ -28,12 +28,12 @@ class DashboardViewSet(viewsets.ModelViewSet):
 
         return Response(response_data)
 
-    def get_all_active_employees(self):
+    def getAllActiveEmployees(self):
         # Obtener la cantidad de los empleados activos
         active_employees_count = Employee.objects.filter(is_Active=True).count()
         return active_employees_count
 
-    def get_quantity_by_gender(self):
+    def getQuantityByGender(self):
         # Obtener la cantidad de empleados por género
         male_count = Employee.objects.filter(gender_id=2, is_Active=True).count()
         female_count = Employee.objects.filter(gender_id=1,is_Active=True).count()

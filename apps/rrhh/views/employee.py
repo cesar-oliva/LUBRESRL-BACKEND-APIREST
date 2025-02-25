@@ -32,12 +32,12 @@ class EmployeeViewSet(viewsets.ModelViewSet):
 
     def get_all_active_employees(self):
         # Obtener la cantidad de los empleados activos
-        active_employees_count = Employee.objects.filter(is_Active=True).count()
+        active_employees_count = Employee.objects.filter(is_active=True).count()
         return active_employees_count
 
     def get_quantity_by_gender(self):
         # Obtener la cantidad de empleados por género
-        male_count = Employee.objects.filter(gender_id=2, is_Active=True).count()
-        female_count = Employee.objects.filter(gender_id=1,is_Active=True).count()
+        male_count = Employee.objects.filter(gender_id=2, is_active=True).count()
+        female_count = Employee.objects.filter(gender_id=1,is_active=True).count()
         return {'male': male_count, 'female': female_count}
     

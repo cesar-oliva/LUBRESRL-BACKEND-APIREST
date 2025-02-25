@@ -7,8 +7,8 @@ from sma.models.riskAnalysis import RiskAnalysis
 class TaskToDo(Audit):
     class Meta:
         app_label = 'sma'
-        verbose_name = 'tasktodo'
-        verbose_name_plural = 'taskstodo'
+        verbose_name = 'task_todo'
+        verbose_name_plural = 'tasks_todo'
         ordering = ['id',]
 
     def __str__(self):
@@ -17,8 +17,8 @@ class TaskToDo(Audit):
     
     status= [('F', 'Finalizada'),('E', 'En curso'), ('P', 'Pendiente')]
     
-    riskAnalysis = models.ForeignKey(RiskAnalysis, on_delete=models.CASCADE, verbose_name='riesgo')
+    risk_analysis = models.ForeignKey(RiskAnalysis, on_delete=models.CASCADE, verbose_name='riesgo')
     description = models.CharField(verbose_name='descripción', max_length=100,blank=False, null=False)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='responsable de la tarea', blank=False, null=False)
-    statusTask = models.CharField(verbose_name='estado', max_length=1, choices=status, default='P', blank=False, null=False)
+    status_task = models.CharField(verbose_name='estado', max_length=1, choices=status, default='P', blank=False, null=False)
     

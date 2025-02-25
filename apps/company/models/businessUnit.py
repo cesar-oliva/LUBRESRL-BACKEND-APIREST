@@ -5,8 +5,8 @@ from abstract.models.audit import Audit
 class BusinessUnit(Audit):
     class Meta:
         app_label = 'company'
-        verbose_name = 'businessUnit'
-        verbose_name_plural = 'businessUnits'
+        verbose_name = 'business_unit'
+        verbose_name_plural = 'business_units'
         ordering = ['id',]
 
     def __str__(self):

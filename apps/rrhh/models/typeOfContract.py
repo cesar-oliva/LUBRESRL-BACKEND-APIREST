@@ -6,8 +6,8 @@ from abstract.models.audit import Audit
 class TypeOfContract(Audit):
     class Meta:
         app_label = 'rrhh'
-        verbose_name = 'typeofcontract'
-        verbose_name_plural = 'typeofcontracts'
+        verbose_name = 'type_of_contract'
+        verbose_name_plural = 'type_of_contracts'
         ordering = ['id',]
 
     def __str__(self):

@@ -8,6 +8,6 @@ class Audit(models.Model):
         verbose_name = 'Audit'
         verbose_name_plural = 'Audits'
     
-    dateCreation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    dateUpdated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    isActive = models.BooleanField(default=True)
+    creation_date = models.DateTimeField(auto_now=True) # se registra una sola vez
+    updated_date = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    is_active = models.BooleanField(default=True)

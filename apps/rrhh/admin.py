@@ -20,23 +20,23 @@ from unfold.admin import StackedInline
 class ContractInline(StackedInline):
     model = Contract
     extra = 0
-    list_display = ('company', 'typeContract','employmentAgreement','dateStart','dateEnd')
+    list_display = ('company', 'typeContract','employmentAgreement','start_date','end_date')
       
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     inlines = [ContractInline]
-    list_display = ('cuil','lastName','firstName','phone','age', 'gender','isActive','status')  #muestra los campos en admin
-    search_fields = ('dni','cuil','lastName','firstName') #campos para realizar busqueda
-    list_filter = ('lastName','dni','isActive',) # agregar filtro
-    date_hierarchy = 'dateCreation' #agrega un estilo de filtrado tipo breakcump
+    list_display = ('cuil','last_name','first_name','phone','age', 'gender','is_active','status')  #muestra los campos en admin
+    search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
+    list_filter = ('last_name','dni','is_active',) # agregar filtro
+    date_hierarchy = 'creation_date' #agrega un estilo de filtrado tipo breakcump
     #exclude = ['birthDate'] #excluye el dato
     ordering = ('cuil',) #ordena por un criterio
     #list_editable = ('dni',)
     list_per_page = 10 #paginacion
     list_select_related = True 
     readonly_fields = [
-       'dateCreation',
-       'dateUpdated',
+       'creation_date',
+       'updated_date',
     ]
     def status(self, obj):
         return mark_safe('<b>Success!</b>')
@@ -48,19 +48,19 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
        
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('numberFile','cuil','lastName','firstName','typeContract','employmentAgreement','socialSecurity','antique','dateStart','dateEnd','isActive')
+    list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','social_security','antique','start_date','end_date','is_active')
     
-    def lastName(self,obj):
-        return obj.employee.lastName 
+    def last_name(self,obj):
+        return obj.employee.last_name 
     
-    lastName.short_description = 'apellidos'
+    last_name.short_description = 'apellidos'
     
-    def firstName(self,obj):
-        return obj.employee.firstName 
+    def first_name(self,obj):
+        return obj.employee.first_name 
     
-    firstName.short_description = 'nombres'
+    first_name.short_description = 'nombres'
     
-    def typeContract(self,obj):
+    def type_contract(self,obj):
         return obj.typeContract.description 
     
     def antique(self,obj):
@@ -74,33 +74,33 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     def age(self,obj):
         return obj.employee.setAge() 
     
-    def numberFile(self,obj):
+    def number_file(self,obj):
         return str(obj.id).zfill(4)
 
-    numberFile.short_description = 'legajo'
+    number_file.short_description = 'legajo'
     
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
-    list_display = ('code','description','isActive') 
+    list_display = ('code','description','is_active') 
 
 class SocialSecurityAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SocialSecurityResource]
-    list_display = ('code','description','acronym','phone','email','isActive') 
+    list_display = ('code','description','acronym','phone','email','is_active') 
 
 class EmploymentAgreementAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmploymentAgreementResource]
-    list_display = ('code','description','isActive') 
+    list_display = ('code','description','is_active') 
 
 
 class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationTripResource]
     list_filter = ('period','state',) # agregar filtro
-    search_fields = ('period','contract__employee__firstName', 'contract__employee__lastName') #campos para realizar busqueda
-    readonly_fields = ('numberOfDaysRequested',)
-    list_display = ('period','fullName','numberOfDaysRequested','isActive') 
+    search_fields = ('period','contract__employee__first_name', 'contract__employee__last_name') #campos para realizar busqueda
+    readonly_fields = ('number_of_days_requested',)
+    list_display = ('period','full_name','number_of_days_requested','is_active') 
     
-    def fullName(self,obj):
-        return obj.contract.employee.getFullName()
+    def full_name(self,obj):
+        return obj.contract.employee.get_full_name()
     
 
 

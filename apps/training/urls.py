@@ -4,7 +4,7 @@ from training.views.course import CourseViewSet
 
 
 router = routers.DefaultRouter()
-router.register(r'Course',CourseViewSet)
+router.register(r'course',CourseViewSet)
 #router.register(r'Instructor',InstructorViewSet)
 #router.register(r'Class',ClassViewSet)
 

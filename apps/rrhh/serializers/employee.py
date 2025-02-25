@@ -3,22 +3,20 @@ from rrhh.models.employee import Employee
 from .gender import Gender
 
 class SerializerEmployee(serializers.ModelSerializer):
-    # Definir un campo extra para la edad (age)
     age = serializers.SerializerMethodField()
-    # Usar GenderSerializer para incluir la descripción del género
     gender = serializers.SerializerMethodField()
     full_name = serializers.SerializerMethodField()
 
     class Meta:
         model = Employee
-        fields = ['dni','fullName','firstName','lastName','birthDate','age','phone','email','cuil','gender','isActive']
+        fields = ['dni','full_name','birth_date','age','phone','email','cuil','gender','is_Active']
         depth = 1 # indica que debe mostrar las realaciones
 
-    def getGender(self, obj):
-        return obj.gender.description  # Accede al campo 'description' del modelo Gender    
+    def get_gender(self, obj):
+        return obj.gender.description
     
-    def getAge(self, obj):
-        return obj.getAge()
+    def get_age(self, obj):
+        return obj.getAge() 
     
-    def getFullName(self, obj):
-        return obj.getFullName()
+    def get_full_name(self, obj):
+        return obj.get_full_name()

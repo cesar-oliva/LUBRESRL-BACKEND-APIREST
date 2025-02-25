@@ -5,8 +5,8 @@ from rest_framework import routers
 from common.views.swagger import schema_view
 
 router = routers.DefaultRouter()
-router.register(r'Gender',GenderViewSet)
-router.register(r'Address',AddressViewSet)
+router.register(r'gender',GenderViewSet)
+router.register(r'address',AddressViewSet)
 
 urlpatterns =[
     path('',include(router.urls)),

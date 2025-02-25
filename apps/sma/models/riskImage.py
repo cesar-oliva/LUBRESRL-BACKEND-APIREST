@@ -7,22 +7,22 @@ import os
 class RiskImage(Audit):
     class Meta:
         app_label = 'sma'
-        verbose_name = 'riskAssessment'
-        verbose_name_plural = 'risksAssessments'
+        verbose_name = 'risk_Image'
+        verbose_name_plural = 'risks_Images'
         ordering = ['id']
 
-    def renameImageWithGuid(instance, filename):
-        ext = filename.split('.')[-1]
+    def rename_image_with_guid(instance, file_name):
+        ext = file_name.split('.')[-1]
         unique_name = f"{uuid.uuid4()}.{ext}"
         return os.path.join('images/sma', unique_name)
 
     def __str__(self):
         return f"{self.id}"
 
-    riskAssessment = models.ForeignKey(RiskAssessment, related_name='images', on_delete=models.CASCADE)
-    riskImage = models.ImageField(upload_to=renameImageWithGuid,verbose_name='evidencia',blank=True)
+    risk_assessment = models.ForeignKey(RiskAssessment, related_name='images', on_delete=models.CASCADE)
+    risk_image = models.ImageField(upload_to=rename_image_with_guid,verbose_name='evidencia',blank=True)
                 
-    def getFilename(self):
-        return os.path.basename(self.riskImage.name)
+    def get_file_name(self):
+        return os.path.basename(self.risk_image.name)
 
-    getFilename.short_description = 'image' # Esto le pone un nombre más legible en el admin
+    get_file_name.short_description = 'image' # Esto le pone un nombre más legible en el admin
