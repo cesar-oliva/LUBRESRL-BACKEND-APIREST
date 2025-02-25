@@ -14,12 +14,12 @@ class WorkstationRotation(Audit):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.id)
+        cadena = str(self.id)
         return cadena
     
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado')
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado',null=True, blank=True)
+    business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE,verbose_name='unidad de negocio')
     department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='area',null=True, blank=True)
     workstation = models.ForeignKey(Workstation, on_delete=models.CASCADE,verbose_name='puesto')
-    business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE,verbose_name='unidad de negocio')
     dateStart = models.DateField(verbose_name='inicio',blank=False, null=False)
-    dateEnd = models.DateField(verbose_name='fin',blank=False, null=False)
+    dateEnd = models.DateField(verbose_name='fin',blank=True, null=True)

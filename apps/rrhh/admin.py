@@ -1,5 +1,8 @@
 from django.contrib import admin
+from django.db.models import F, Subquery, OuterRef
+import os
 from django.utils.safestring import mark_safe
+from company.models.workstationRotation import WorkstationRotation
 from rrhh.models.employee import Employee
 from rrhh.models.typeOfContract import TypeOfContract
 from rrhh.models.employmentAgreement import EmploymentAgreement 
@@ -20,17 +23,22 @@ from unfold.admin import StackedInline
 class ContractInline(StackedInline):
     model = Contract
     extra = 0
-    list_display = ('company', 'typeContract','employmentAgreement','start_date','end_date')
-      
+    list_display = ('number_file','company', 'typeContract','employmentAgreement','start_date','end_date')
+
+class WorkstationRotationInlineEmployee(StackedInline):
+    model = WorkstationRotation
+    extra = 0
+    fk_name = 'employee'  # Relacionamos WorkstationRotation con Employee
+
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
-    inlines = [ContractInline]
-    list_display = ('cuil','last_name','first_name','phone','age', 'gender','is_active','status')  #muestra los campos en admin
+    inlines = [ContractInline, WorkstationRotationInlineEmployee]
+    list_display = ('number_file','image_preview','cuil','last_name','first_name','phone','age', 'gender','is_active','status')  #muestra los campos en admin
     search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
     list_filter = ('last_name','dni','is_active',) # agregar filtro
     date_hierarchy = 'creation_date' #agrega un estilo de filtrado tipo breakcump
     #exclude = ['birthDate'] #excluye el dato
-    ordering = ('cuil',) #ordena por un criterio
+    ordering = ('contract__id',) #ordena por un criterio
     #list_editable = ('dni',)
     list_per_page = 10 #paginacion
     list_select_related = True 
@@ -45,10 +53,47 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
 
     def age(self,obj):
         return obj.set_age() 
-       
+    
+    def number_file(self, obj):
+        contract = obj.contract_set.filter(is_active=True).first()
+        if contract:
+            return str(contract.id).zfill(4)
+        return "Sin contrato"
+
+    number_file.short_description = 'Legajo'
+
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        active_contracts = Contract.objects.filter(
+            employee=OuterRef('pk'),
+            is_active=True
+        ).order_by('-start_date')
+        
+        queryset = queryset.annotate(
+            legajo=Subquery(active_contracts.values('id')[:1])  
+        ).filter(
+            contract__is_active=True 
+        ).distinct()
+
+        return queryset
+    
+    
+    def image_preview(self, obj):
+        baseUrl = os.getenv("BASE_URL") 
+        
+        if obj.employee_image:  
+            return mark_safe(f'<img src="{baseUrl}{obj.employee_image.url}" width="50" height="50" />')
+        return "No Image"  
+
+    image_preview.short_description = 'Foto' 
+    image_preview.allow_tags = True  
+    
+           
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
     list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','social_security','antique','start_date','end_date','is_active')
+    
     
     def last_name(self,obj):
         return obj.employee.last_name 

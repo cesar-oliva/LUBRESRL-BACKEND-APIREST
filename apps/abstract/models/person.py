@@ -58,7 +58,9 @@ class Person(Audit):
         return female_count
         
     def set_age(self):
-        if self.get_age() > 60:
-            return  format_html('<span style="color: yelow;">{0}</span>'.format(self.get_age()))
+        if self.get_age() >= 60:
+            return  format_html('<span style="color: red;">{0}</span>'.format(self.get_age()))
+        elif self.get_age() < 30:
+            return format_html('<span style="color: green;">{0}</span>'.format(self.get_age()))
         else:
             return  format_html('<span style="color: orange;">{0}</span>'.format(self.get_age())) 

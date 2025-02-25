@@ -3,7 +3,7 @@ from company.models.workstation import Workstation
 from company.models.department import Department
 from company.models.businessUnit import BusinessUnit
 from company.models.company import Company
-from company.models.workstationRotation import WorkstationRotation
+#from company.models.workstationRotation import WorkstationRotation
 from company.resources.businessUnit import BusinessUnitResource
 from company.resources.department import DepartmentResource
 from company.resources.workstation import WorkstationResource

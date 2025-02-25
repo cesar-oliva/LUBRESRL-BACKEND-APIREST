@@ -30,7 +30,6 @@ class RiskImageInline(StackedInline):
     model = RiskImage
     extra = 1  # Esto define cuántos formularios vacíos se mostrarán por defecto
     
-    
     def image_preview(self, obj):
         baseUrl = os.getenv("BASE_URL")
         
