@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.db.models import F, Subquery, OuterRef
 import os
+from django.utils.translation import gettext_lazy as _
+from django.contrib.admin import SimpleListFilter
 from django.utils.safestring import mark_safe
 from company.models.workstationRotation import WorkstationRotation
 from rrhh.models.employee import Employee
@@ -33,9 +35,9 @@ class WorkstationRotationInlineEmployee(StackedInline):
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     inlines = [ContractInline, WorkstationRotationInlineEmployee]
-    list_display = ('number_file','image_preview','cuil','last_name','first_name','phone','age', 'gender','is_active','status')  #muestra los campos en admin
+    list_display = ('number_file','image_preview','cuil','last_name','first_name','phone','age', 'gender','is_active')  #muestra los campos en admin
     search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
-    list_filter = ('last_name','dni','is_active',) # agregar filtro
+    list_filter = ('is_active',) # agregar filtro
     date_hierarchy = 'creation_date' #agrega un estilo de filtrado tipo breakcump
     #exclude = ['birthDate'] #excluye el dato
     ordering = ('contract__id',) #ordena por un criterio
@@ -55,29 +57,16 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
         return obj.set_age() 
     
     def number_file(self, obj):
-        contract = obj.contract_set.filter(is_active=True).first()
-        if contract:
-            return str(contract.id).zfill(4)
-        return "Sin contrato"
+        contract = obj.contract_set.first()
+        return str(contract.id).zfill(4)
+  
 
     number_file.short_description = 'Legajo'
 
-
-    def get_queryset(self, request):
-        queryset = super().get_queryset(request)
-        active_contracts = Contract.objects.filter(
-            employee=OuterRef('pk'),
-            is_active=True
-        ).order_by('-start_date')
-        
-        queryset = queryset.annotate(
-            legajo=Subquery(active_contracts.values('id')[:1])  
-        ).filter(
-            contract__is_active=True 
-        ).distinct()
-
-        return queryset
-    
+    def get_search_results(self, request, queryset, search_term):
+        if not request.GET.get('is_active') and not request.GET.get('is_active__exact'):
+            queryset = queryset.filter(is_active=True)
+        return super().get_search_results(request, queryset, search_term)
     
     def image_preview(self, obj):
         baseUrl = os.getenv("BASE_URL") 
