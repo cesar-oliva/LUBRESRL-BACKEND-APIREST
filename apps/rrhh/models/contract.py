@@ -28,6 +28,12 @@ class Contract(Audit):
     start_date = models.DateField(verbose_name='alta',blank=False, null=True)
     end_date = models.DateField(verbose_name='baja',blank=True, null=True)
 
+    
+    @property
+    def number_file(self):
+        return str(self.id).zfill(4)
+    
+    @property
     def get_antique(self):
         today = datetime.now()
         

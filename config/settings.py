@@ -167,6 +167,8 @@ USE_I18N = True
 
 USE_TZ = True
 
+#DATE_INPUT_FORMATS = ['%d/%m/%y', '%Y-%m-%d']
+
 SECURE_CROSS_ORIGIN_OPENER_POLICY = None
 
 # Static files (CSS, JavaScript, Images)

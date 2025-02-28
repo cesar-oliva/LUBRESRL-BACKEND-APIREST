@@ -20,98 +20,81 @@ from rrhh.resources.vacationTrip import VacationTripResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from unfold.admin import StackedInline
-# Register your models here.
+from django.conf.locale.es import formats as es_formats
+
+es_formats.DATETIME_FORMAT = "F Y"
 
 class ContractInline(StackedInline):
     model = Contract
     extra = 0
-    list_display = ('number_file','company', 'typeContract','employmentAgreement','start_date','end_date')
+    list_display = ('number_file','company', 'typeContract','employmentAgreement','start_date','end_date','is_active')
 
 class WorkstationRotationInlineEmployee(StackedInline):
     model = WorkstationRotation
     extra = 0
-    fk_name = 'employee'  # Relacionamos WorkstationRotation con Employee
+    fk_name = 'employee'  
 
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [EmployeeResource]
     inlines = [ContractInline, WorkstationRotationInlineEmployee]
-    list_display = ('number_file','image_preview','cuil','last_name','first_name','phone','age', 'gender','is_active')  #muestra los campos en admin
-    search_fields = ('dni','cuil','last_name','first_name') #campos para realizar busqueda
-    list_filter = ('is_active',) # agregar filtro
-    date_hierarchy = 'creation_date' #agrega un estilo de filtrado tipo breakcump
-    #exclude = ['birthDate'] #excluye el dato
-    ordering = ('contract__id',) #ordena por un criterio
-    #list_editable = ('dni',)
-    list_per_page = 10 #paginacion
+    list_display = ('dni','image_preview','last_name','first_name','birthday','gender','phone','age')  #muestra los campos en admin
+    search_fields = ('dni','cuil','last_name','first_name') 
+    list_filter = ('is_active',) 
+    ordering = ('contract__id',) 
+    list_per_page = 10 
     list_select_related = True 
     readonly_fields = [
        'creation_date',
        'updated_date',
     ]
-    def status(self, obj):
-        return mark_safe('<b>Success!</b>')
-
-    status.short_description = 'Status'
-
+    
     def age(self,obj):
         return obj.set_age() 
+    age.short_description = 'edad'
     
-    def number_file(self, obj):
-        contract = obj.contract_set.first()
-        return str(contract.id).zfill(4)
-  
-
-    number_file.short_description = 'Legajo'
-
-    def get_search_results(self, request, queryset, search_term):
-        if not request.GET.get('is_active') and not request.GET.get('is_active__exact'):
-            queryset = queryset.filter(is_active=True)
-        return super().get_search_results(request, queryset, search_term)
+    def birthday(self, obj):
+        return obj.birth_date.strftime('%d/%m/%Y')
+    birthday.short_description = 'nacimiento'
     
     def image_preview(self, obj):
-        baseUrl = os.getenv("BASE_URL") 
-        
-        if obj.employee_image:  
-            return mark_safe(f'<img src="{baseUrl}{obj.employee_image.url}" width="50" height="50" />')
-        return "No Image"  
-
-    image_preview.short_description = 'Foto' 
-    image_preview.allow_tags = True  
+        return obj.image_preview 
+    image_preview.short_description = 'foto'
     
-           
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [ContractResource]
-    list_display = ('number_file','cuil','last_name','first_name','type_contract','employment_agreement','social_security','antique','start_date','end_date','is_active')
+    list_display = ('number_file','company','image_preview','cuil','full_name','age','antique','is_active')
+    search_fields = ('number_file',) #campos para realizar busqueda
+    list_per_page = 10 
+    date_hierarchy = 'start_date' 
     
-    
-    def last_name(self,obj):
-        return obj.employee.last_name 
-    
-    last_name.short_description = 'apellidos'
-    
-    def first_name(self,obj):
-        return obj.employee.first_name 
-    
-    first_name.short_description = 'nombres'
-    
-    def type_contract(self,obj):
-        return obj.typeContract.description 
-    
+    def full_name(self,obj):
+        return obj.employee.get_full_name()   
+    full_name.short_description = 'nombre completo'
+
     def antique(self,obj):
-        return obj.get_antique() 
-    
+        return obj.get_antique 
     antique.short_description = 'antiguedad'
     
     def cuil(self,obj):
         return obj.employee.cuil 
     
     def age(self,obj):
-        return obj.employee.setAge() 
+        return obj.employee.set_age() 
     
     def number_file(self,obj):
-        return str(obj.id).zfill(4)
-
+        return str(obj.number_file)
     number_file.short_description = 'legajo'
+    
+    def image_preview(self, obj):
+        return obj.employee.image_preview  
+    image_preview.short_description = 'Foto' 
+    image_preview.allow_tags = True
+    
+    def get_search_results(self, request, queryset, search_term):
+        is_active = request.GET.get('is_active')
+        if is_active is None:  
+            queryset = queryset.filter(is_active=True)
+        return super().get_search_results(request, queryset, search_term)
     
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]

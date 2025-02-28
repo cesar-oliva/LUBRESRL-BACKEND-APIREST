@@ -25,8 +25,8 @@ class Person(Audit):
         return '{}, {}'.format(self.last_name, self.first_name)
     
     dni = models.CharField(verbose_name='dni', max_length=8,blank=True, null=False)
-    employee_image = models.ImageField(verbose_name='foto',upload_to=rename_image_with_guid,blank=True)
-    birth_date = models.DateField(verbose_name='fecha cumpleaños') 
+    image = models.ImageField(verbose_name='foto',upload_to=rename_image_with_guid,blank=True)
+    birth_date = models.DateField(verbose_name='nacimiento') 
     last_name = models.CharField(verbose_name='apellidos',max_length=90,blank=False, null=False)
     first_name = models.CharField(verbose_name='nombres',max_length=90,blank=False, null=False)
     gender = models.ForeignKey(Gender, on_delete=models.CASCADE,verbose_name='genero')
