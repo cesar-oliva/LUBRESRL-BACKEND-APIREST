@@ -11,10 +11,10 @@ class Trainer(Person):
         ordering = ['id',]
 
     def __str__(self):
-        cadena = (self.id)
-        return str(cadena)
+        return '{}, {}'.format(self.last_name,self.first_name)
     
-    profession= models.CharField(verbose_name='Profesión', max_length=50)
-   
+    profession= models.CharField(verbose_name='profesión', max_length=50)
+    enrollment = models.CharField(verbose_name='matricula', max_length=6,blank=True, null=True)
+    expiration = models.DateField(verbose_name='vencimiento', blank=True, null=True)
     
     

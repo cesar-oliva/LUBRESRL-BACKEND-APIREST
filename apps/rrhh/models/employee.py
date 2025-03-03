@@ -18,7 +18,7 @@ class Employee(Person):
         return '{}, {}'.format(self.last_name,self.first_name)
     
     cuil = models.CharField(primary_key=True, editable=True, max_length=11,verbose_name='cuil')
-
+   
     @property
     def image_preview(self):
         baseUrl = os.getenv("BASE_URL") 

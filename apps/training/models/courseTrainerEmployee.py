@@ -1,0 +1,20 @@
+from django.db import models
+from abstract.models.audit import Audit
+from training.models.courseTrainer import CourseTrainer
+from rrhh.models.employee import Employee
+
+# Create your models here.
+class CourseTrainerEmployee(Audit):
+    class Meta:
+        app_label = 'training'
+        verbose_name = 'course_trainer_employee'
+        verbose_name_plural = 'course_trainer_employees'
+        ordering = ['id',]
+
+    def __str__(self):
+        cadena = (self.id)
+        return str(cadena)
+    
+    course = models.ForeignKey(CourseTrainer, on_delete=models.CASCADE,verbose_name='curso',null=True, blank=True)
+    employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado',null=True, blank=True)
+    evaluation = models.IntegerField(verbose_name='evaluación',blank=True, null=True)
