@@ -33,7 +33,10 @@ class CourseTrainerAdmin(ImportExportModelAdmin, ModelAdmin):
     inlines = [CourseTrainerEmployeeInline]  # Agregar el inline para mostrar empleados
 
 
+class CourseTrainerEmployeeeAdmin(ImportExportModelAdmin, ModelAdmin):
+    resource_classes = [CourseTrainerEmployeeResource]
 
 admin.site.register(Course, CourseAdmin)
 admin.site.register(Trainer, TrainerAdmin)
 admin.site.register(CourseTrainer, CourseTrainerAdmin)
+admin.site.register(CourseTrainerEmployee, CourseTrainerEmployeeeAdmin)
