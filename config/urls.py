@@ -22,14 +22,15 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
 )
+from django.shortcuts import redirect
 
 urlpatterns = [
+    path('', lambda request: redirect('/admin/rrhh')),
     path('admin/', admin.site.urls),
     path('setting/',include('common.urls')),
     path('company/',include('company.urls')),
     path('rrhh/',include('rrhh.urls')),
     path('sma/',include('sma.urls')),
-    #path('company/rrhh/',include('rrhh.urls')),
     path('training/',include('training.urls')),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),

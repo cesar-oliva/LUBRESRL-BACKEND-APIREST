@@ -14,7 +14,7 @@ class CourseTrainer(Audit):
     def __str__(self):
         return '{}- {}'.format(self.performed_date,self.course)
     
-    period = models.CharField(verbose_name='periodo', max_length=4,blank=True, null=False)
+    period = models.CharField(verbose_name='año', max_length=4,blank=True, null=False)
     course = models.ForeignKey(Course, on_delete=models.CASCADE,verbose_name='curso',null=True, blank=True)
     trainer = models.ForeignKey(Trainer, on_delete=models.CASCADE,null=True, blank=True, verbose_name='entrenador')
     performed_date = models.DateField(verbose_name='realizado',blank=False, null=False)

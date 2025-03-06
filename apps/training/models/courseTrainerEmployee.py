@@ -15,6 +15,6 @@ class CourseTrainerEmployee(Audit):
         cadena = (self.id)
         return str(cadena)
     
-    course = models.ForeignKey(CourseTrainer, on_delete=models.CASCADE,verbose_name='curso',null=True, blank=True)
+    course_trainer = models.ForeignKey(CourseTrainer, on_delete=models.CASCADE,verbose_name='curso',null=True, blank=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado',null=True, blank=True)
     evaluation = models.IntegerField(verbose_name='evaluación',blank=True, null=True)

@@ -1,13 +1,12 @@
+from datetime import timezone
 from django.contrib import admin
 from training.models.course import Course
-from rrhh.models.employee import Employee
+from django.db.models import Avg
 from training.models.trainer import Trainer
 from training.models.courseTrainer import CourseTrainer
 from training.models.courseTrainerEmployee import CourseTrainerEmployee
 from training.resources.course import CourseResource
 from training.resources.trainer import TrainerResource
-from training.resources.courseTrainer import CourseTrainerResource
-from training.resources.courseTrainerEmployee import CourseTrainerEmployeeResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from unfold.admin import StackedInline
@@ -23,20 +22,40 @@ class CourseTrainerEmployeeInline(StackedInline):
 
 class CourseAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [CourseResource]
+    list_display = ('title','content','is_active')
 
 
 class TrainerAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TrainerResource]
+    list_display = ('last_name','first_name','profession','enrollment', 'expiration','is_active')
 
+class CourseTrainerAdmin(ImportExportModelAdmin, admin.ModelAdmin):
+    inlines = [CourseTrainerEmployeeInline]  
+    list_display = ('period', 'performed_date', 'course', 'trainer', 'start_time', 'end_time', 'average_evaluation', 'employee_count', 'is_active')
 
-class CourseTrainerAdmin(ImportExportModelAdmin, ModelAdmin):
-    inlines = [CourseTrainerEmployeeInline]  # Agregar el inline para mostrar empleados
+    def average_evaluation(self, obj):
+        # Obtener el promedio de las evaluaciones de los empleados asociados a este CourseTrainer
+        evaluations = CourseTrainerEmployee.objects.filter(course_trainer=obj)
 
+        if evaluations.exists():
+            # Calculamos el promedio de las evaluaciones
+            return evaluations.aggregate(Avg('evaluation'))['evaluation__avg']
+        return 'No evaluado'  # Si no hay evaluaciones, mostramos el mensaje
+    average_evaluation.short_description = 'eval. promedio'
+    
+    def employee_count(self, obj):
+        # Contar el número de empleados asociados con este CourseTrainer
+        return CourseTrainerEmployee.objects.filter(course_trainer=obj).count()
+    employee_count.short_description = '# asistentes'
+    
+    def is_active(self, obj):
+        # Puedes agregar una lógica para determinar si el CourseTrainer está activo
+        # Por ejemplo, si el `performed_date` es en el pasado y la fecha de cierre aún no ha llegado.
+        return obj.performed_date >= timezone.now().date()  # Lógica de ejemplo
+    is_active.boolean = True  # Esto hace que se muestre como un icono de activado/desactiv
 
-class CourseTrainerEmployeeeAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [CourseTrainerEmployeeResource]
 
 admin.site.register(Course, CourseAdmin)
 admin.site.register(Trainer, TrainerAdmin)
 admin.site.register(CourseTrainer, CourseTrainerAdmin)
-admin.site.register(CourseTrainerEmployee, CourseTrainerEmployeeeAdmin)
+
