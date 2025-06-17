@@ -5,17 +5,17 @@ from datetime import datetime, date
 # ========== Mixins reutilizables por campo ==========
 class ImagePreviewMixin:
     def image_preview(self, obj):
-        return obj.employee.get_image_preview
+        return obj.get_image_preview
     image_preview.short_description = 'Foto'
 
 class AgeMixin:
     def age(self, obj):
-        return obj.employee.set_age()
+        return obj.set_age()
     age.short_description = "Edad"
     
 class FullNameMixin:
     def full_name(self, obj):
-        return obj.employee.get_full_name()
+        return obj.get_full_name()
     full_name.short_description = "Nombre completo"
 
 class ColoredAgeDisplayMixin:

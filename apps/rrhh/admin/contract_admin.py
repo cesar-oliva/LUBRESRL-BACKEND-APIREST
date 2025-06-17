@@ -14,9 +14,17 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, Pers
     date_hierarchy = 'start_date' 
     list_filter = (IsActiveFilter,) 
     
-def get_queryset(self, request):
-        qs = super().get_queryset(request)
-        if 'is_active' not in request.GET:
-            return qs.filter(is_active=True)
-        return qs
+    def get_queryset(self, request):
+            qs = super().get_queryset(request)
+            if 'is_active' not in request.GET:
+                return qs.filter(is_active=True)
+            return qs
+        
+    def full_name(self, obj):
+        return obj.employee.get_full_name()
+    full_name.short_description = "Nombre completo"
+    
+    def image_preview(self, obj):
+        return obj.employee.get_image_preview
+    image_preview.short_description = 'Foto'
     

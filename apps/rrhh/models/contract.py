@@ -42,5 +42,7 @@ class Contract(Audit):
     def get_vacation_days(self):
         vacation_days = StandardVacationCalculator()
         return vacation_days.calculate(self.start_date)
+
+
     
     
