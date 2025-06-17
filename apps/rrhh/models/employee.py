@@ -1,6 +1,6 @@
 from django.db import models
 from apps.abstract.models.person import Person
-from apps.rrhh.utils.image_helpers import get_image_preview
+from apps.rrhh.utils.imageHelpers import get_image_preview
 
 
 # Create your models here.

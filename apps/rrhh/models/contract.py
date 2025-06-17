@@ -5,8 +5,7 @@ from rrhh.models.employmentAgreement import EmploymentAgreement
 from rrhh.models.socialSecurity import SocialSecurity
 from abstract.models.audit import Audit
 from company.models.company import Company
-from rrhh.services.antique_calculator import StandardAntiqueCalculator
-from rrhh.services.vacation_calculator import StandardVacationCalculator
+from rrhh.services.antiqueCalculator import StandardAntiqueCalculator
 
 
 # Create your models here.
@@ -29,6 +28,13 @@ class Contract(Audit):
     start_date = models.DateField(verbose_name='alta',blank=False, null=True)
     end_date = models.DateField(verbose_name='baja',blank=True, null=True)
 
+    def save(self, *args, **kwargs):
+        if self.end_date is not None:
+            self.is_active = False
+        else:
+            self.is_active = True
+        super().save(*args, **kwargs)
+    
     @property
     def get_number_file(self):
         return str(self.id).zfill(4)
@@ -38,10 +44,7 @@ class Contract(Audit):
         antique = StandardAntiqueCalculator()
         return antique.calculate(self.start_date, self.end_date)
     
-    @property
-    def get_vacation_days(self):
-        vacation_days = StandardVacationCalculator()
-        return vacation_days.calculate(self.start_date)
+
 
 
     
