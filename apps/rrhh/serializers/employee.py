@@ -6,10 +6,11 @@ class SerializerEmployee(serializers.ModelSerializer):
     age = serializers.SerializerMethodField()
     gender = serializers.SerializerMethodField()
     full_name = serializers.SerializerMethodField()
+    id = serializers.CharField(source='dni')  # mapear 'id' a 'cuil'
 
     class Meta:
         model = Employee
-        fields = ['dni','full_name','birth_date','age','phone','email','cuil','gender','is_active']
+        fields = ['id','image','full_name','birth_date','age','phone','email','cuil','gender','is_active']
         depth = 1 # indica que debe mostrar las realaciones
 
     def get_gender(self, obj):

@@ -3,9 +3,10 @@ from rrhh.models.employee import Employee
 from rrhh.models.typeOfContract import TypeOfContract
 from rrhh.models.employmentAgreement import EmploymentAgreement
 from rrhh.models.socialSecurity import SocialSecurity
-from datetime import datetime, date
 from abstract.models.audit import Audit
 from company.models.company import Company
+from rrhh.services.antique_calculator import StandardAntiqueCalculator
+from rrhh.services.vacation_calculator import StandardVacationCalculator
 
 
 # Create your models here.
@@ -28,25 +29,18 @@ class Contract(Audit):
     start_date = models.DateField(verbose_name='alta',blank=False, null=True)
     end_date = models.DateField(verbose_name='baja',blank=True, null=True)
 
-    
     @property
-    def number_file(self):
+    def get_number_file(self):
         return str(self.id).zfill(4)
     
     @property
     def get_antique(self):
-        today = datetime.now()
-        
-        # Asegurar que las fechas sean de tipo datetime
-        if isinstance(self.start_date, date) and not isinstance(self.start_date, datetime):
-            self.start_date = datetime.combine(self.start_date, datetime.min.time())
-        if self.end_date and isinstance(self.end_date, date) and not isinstance(self.end_date, datetime):
-            self.end_date = datetime.combine(self.end_date, datetime.min.time())
-        
-        if self.end_date:
-            antique = self.end_date - self.start_date 
-        else:
-            antique = today - self.start_date
-            
-        antique_years = antique.days / 365.25
-        return int(antique_years)
+        antique = StandardAntiqueCalculator()
+        return antique.calculate(self.start_date, self.end_date)
+    
+    @property
+    def get_vacation_days(self):
+        vacation_days = StandardVacationCalculator()
+        return vacation_days.calculate(self.start_date)
+    
+    

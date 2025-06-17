@@ -1,5 +1,6 @@
 from django.contrib.messages import constants as messages
 import os, sys, dotenv
+from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -37,35 +38,44 @@ DEBUG = True
 
 ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 
-# Application definition
-
-INSTALLED_APPS = [
-    "unfold",  # before django.contrib.admin
-    "unfold.contrib.filters",  # optional, if special filters are needed
-    "unfold.contrib.inlines",  # optional, if special inlines are needed
-    "unfold.contrib.import_export",  # optional, if django-import-export package is used
-    "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
+# Aplicaciones de Django predeterminadas
+DJANGO_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+]
+
+# Aplicaciones de terceros
+THIRD_PARTY_APPS = [
+    "unfold",  # before django.contrib.admin
+    "unfold.contrib.filters",  # optional, if special filters are needed
+    "unfold.contrib.inlines",  # optional, if special inlines are needed
+    "unfold.contrib.import_export",  # optional, if django-import-export package is used
+    "unfold.contrib.guardian",  # optional, if django-guardian package is used
+    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
     'rest_framework',
-    #'aloe_django',
-    #'django_nose',
     'behave_django',
     'rest_framework_simplejwt',
     'import_export',
     'drf_yasg',
-    'easyaudit',
+    'easyaudit',  
+    'corsheaders',  
+]
+
+# Aplicaciones propias del proyecto
+LOCAL_APPS = [
     'common',
     'company',
     'rrhh',
     'training',
     'sma',
 ]
+
+# Combinar todas las aplicaciones
+INSTALLED_APPS = THIRD_PARTY_APPS + DJANGO_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -88,11 +98,19 @@ ROOT_URLCONF = 'config.urls'
 
 CORS_ORIGIN_ALLOW_ALL = False
 
-CORS_ORIGIN_WHITELIST = (
+CORS_ALLOWED_ORIGINS = (
     'http://localhost:3000',
-    'http://192.168.1.150:3000',
-    'http://192.168.100.48:3000',
+    'http://192.168.20.253:3000',
+    'http://192.168.20.253:5173',
 )
+
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    'X-Total-Count',
+]
+
+CORS_EXPOSE_HEADERS = [
+    'X-Total-Count',
+]
 
 TEMPLATES = [
     {

@@ -1,43 +1,39 @@
 from rest_framework import viewsets
+from rest_framework.response import Response
+from django.db.models import Count
+from rest_framework.pagination import LimitOffsetPagination
+from rest_framework.decorators import action
 from rrhh.models.employee import Employee
 from rrhh.serializers.employee import SerializerEmployee
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
 
-# Create your views here.
 class EmployeeViewSet(viewsets.ModelViewSet):
-    # permission_classes = [IsAuthenticated]
     queryset = Employee.objects.all()
     serializer_class = SerializerEmployee
-    
+    pagination_class = LimitOffsetPagination  # 👈 Habilita paginación
+
     def list(self, request, *args, **kwargs):
-    # Obtener todos los empleados de la base de datos
-        employees = self.get_queryset()
+        queryset = self.get_queryset()
+        page = self.paginate_queryset(queryset)
 
-        # Serializar los empleados
-        serializer = self.get_serializer(employees, many=True)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            response = self.get_paginated_response(serializer.data)
+        else:
+            serializer = self.get_serializer(queryset, many=True)
+            response = Response(serializer.data)
 
-        # Datos adicionales
-        all_active_employees = self.get_all_active_employees()
-        quantity_by_gender = self.get_quantity_by_gender()
+        # Agregar siempre el header, incluso si no hay paginación
+        response['X-Total-Count'] = queryset.count()
+        response['Access-Control-Expose-Headers'] = 'X-Total-Count'
 
-        # Agregar la información adicional al final de la respuesta
-        response_data = serializer.data
-        # response_data.append({
-        #     'all_active_employees': all_active_employees,
-        #     'quantity_by_gender': quantity_by_gender
-        # })
+        return response
 
-        return Response(response_data)
-
+    # Métodos auxiliares si los usas luego
     def get_all_active_employees(self):
-        # Obtener la cantidad de los empleados activos
-        active_employees_count = Employee.objects.filter(is_active=True).count()
-        return active_employees_count
+        return Employee.objects.filter(is_active=True).count()
 
     def get_quantity_by_gender(self):
-        # Obtener la cantidad de empleados por género
-        male_count = Employee.objects.filter(gender_id=2, is_active=True).count()
-        female_count = Employee.objects.filter(gender_id=1,is_active=True).count()
-        return {'male': male_count, 'female': female_count}
-    
+        return {
+            'male': Employee.objects.filter(gender_id=2, is_active=True).count(),
+            'female': Employee.objects.filter(gender_id=1, is_active=True).count()
+        }
