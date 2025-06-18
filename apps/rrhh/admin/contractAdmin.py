@@ -11,6 +11,7 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, Pers
     list_display = ('number_file','company','image_preview','cuil','full_name','employment_agreement','antique','is_active')
     search_fields = ('number_file',) 
     list_per_page = 10 
+    ordering = ('id',)
     date_hierarchy = 'start_date' 
     list_filter = (IsActiveFilter,) 
         

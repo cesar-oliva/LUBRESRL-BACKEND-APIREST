@@ -62,7 +62,7 @@ THIRD_PARTY_APPS = [
     'import_export',
     'drf_yasg',
     'easyaudit',  
-    'corsheaders',  
+    'corsheaders', 
 ]
 
 # Aplicaciones propias del proyecto
@@ -111,6 +111,7 @@ CORS_ALLOW_HEADERS = list(default_headers) + [
 CORS_EXPOSE_HEADERS = [
     'X-Total-Count',
 ]
+
 
 TEMPLATES = [
     {

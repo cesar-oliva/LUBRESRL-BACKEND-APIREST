@@ -1,4 +1,5 @@
 from django.db import models
+from datetime import date
 from rrhh.models.employee import Employee
 from rrhh.models.typeOfContract import TypeOfContract
 from rrhh.models.employmentAgreement import EmploymentAgreement
@@ -29,7 +30,7 @@ class Contract(Audit):
     end_date = models.DateField(verbose_name='baja',blank=True, null=True)
 
     def save(self, *args, **kwargs):
-        if self.end_date is not None:
+        if self.end_date and self.end_date <= date.today():
             self.is_active = False
         else:
             self.is_active = True
