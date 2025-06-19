@@ -1,0 +1,31 @@
+from rrhh.models.vacationSummary import VacationSummary
+
+class VacationSummaryRepository:
+    
+    @staticmethod
+    def get_all():
+        return VacationSummary.objects.all()
+    
+    @staticmethod
+    def get_active_contracts():
+        return VacationSummary.contract.objects.filter(is_active=True)
+
+    @staticmethod
+    def update_or_create_summary(employee, period, total_days):
+        return VacationSummary.objects.update_or_create(
+            employee=employee,
+            period=period,
+            defaults={
+                'total_vacation_days': total_days
+            }
+        )
+
+    @staticmethod
+    def get_approved_trips(vacation_summary):
+        return vacation_summary.trips.filter(state='A')
+
+    @staticmethod
+    def get_pending_trips(vacation_summary):
+        return vacation_summary.trips.filter(state='P')
+
+

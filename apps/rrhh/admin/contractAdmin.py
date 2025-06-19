@@ -2,26 +2,32 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from rrhh.resources.contract import ContractResource
-from rrhh.admin.mixins import (ContractAdminMixin, PersonAdminMixin)
-from rrhh.utils.simpleListFilter import IsActiveFilter
+from rrhh.admin.mixinsAdmin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
+from rrhh.utils.simpleListFilterUtil import IsActiveFilter
+from rrhh.services.contractService import ContractService
+
 
 
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin):
     resource_classes = [ContractResource]
-    list_display = ('number_file','company','image_preview','cuil','full_name','employment_agreement','antique','is_active')
-    search_fields = ('number_file',) 
+    list_display = ('number_file','company','type_contract','image_preview','cuil','full_name','employment_agreement','antique','is_active')
+    search_fields = ('employee__first_name','employee__last_name','employee__cuil',) 
     list_per_page = 10 
     ordering = ('id',)
     date_hierarchy = 'start_date' 
-    list_filter = (IsActiveFilter,) 
+    list_filter = (IsActiveFilter,'employment_agreement',) 
         
     def full_name(self, obj):
         return obj.employee.get_full_name()
     full_name.short_description = "Nombre completo"
     
-    def image_preview(self, obj):
-        return obj.employee.get_image_preview
-    image_preview.short_description = 'Foto'
+    def number_file(self, obj):
+        return obj.get_number_file
+    number_file.short_description = "Legajo"
+        
+    def antique(self, obj):
+        return ContractService.get_antique(obj)
+    antique.short_description = 'Antiguedad'
     
     
     

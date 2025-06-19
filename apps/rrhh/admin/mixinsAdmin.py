@@ -1,11 +1,20 @@
 from django.utils.html import format_html
 from datetime import datetime, date
+from rrhh.utils.imageHelpersUtil import ImagePreview
+
 
 
 # ========== Mixins reutilizables por campo ==========
 class ImagePreviewMixin:
     def image_preview(self, obj):
-        return obj.get_image_preview
+        image = None
+        if hasattr(obj, "image"):
+            image = obj.image
+        elif hasattr(obj, "employee") and hasattr(obj.employee, "image"):
+            image = obj.employee.image
+
+        return ImagePreview.get_image_preview(image)
+
     image_preview.short_description = 'Foto'
 
 class AgeMixin:

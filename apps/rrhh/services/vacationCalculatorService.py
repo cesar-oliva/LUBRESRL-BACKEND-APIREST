@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from datetime import datetime, date, time
-from apps.rrhh.services.antiqueCalculator import StandardAntiqueCalculator
+from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 class VacationCalculator(ABC):
 

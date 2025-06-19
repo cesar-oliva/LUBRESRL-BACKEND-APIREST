@@ -6,7 +6,7 @@ from rrhh.models.employmentAgreement import EmploymentAgreement
 from rrhh.models.socialSecurity import SocialSecurity
 from abstract.models.audit import Audit
 from company.models.company import Company
-from rrhh.services.antiqueCalculator import StandardAntiqueCalculator
+from rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 
 # Create your models here.
@@ -39,12 +39,6 @@ class Contract(Audit):
     @property
     def get_number_file(self):
         return str(self.id).zfill(4)
-    
-    @property
-    def get_antique(self):
-        antique = StandardAntiqueCalculator()
-        return antique.calculate(self.start_date, self.end_date)
-    
 
 
 

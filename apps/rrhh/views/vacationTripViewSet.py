@@ -1,8 +1,9 @@
 from rest_framework import viewsets
-from rrhh.models.vacationTrip import VacationTrip
 from rrhh.serializers.vacationTrip import SerializerVacationTrip
+from rrhh.services.vacationTripService import VacationTripService
 
-# Create your views here.
 class VacationTripViewSet(viewsets.ModelViewSet):
-    queryset =VacationTrip.objects.all()
     serializer_class = SerializerVacationTrip
+
+    def get_queryset(self):
+        return VacationTripService.get_all_vacation_trips()

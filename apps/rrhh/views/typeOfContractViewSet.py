@@ -1,8 +1,9 @@
 from rest_framework import viewsets
-from rrhh.models.typeOfContract import TypeOfContract
 from rrhh.serializers.typeOfContract import SerializerTypeOfContract
+from rrhh.services.typeOfContractService import TypeOfContractService
 
-# Create your views here.
 class TypeOfContractViewSet(viewsets.ModelViewSet):
-    queryset = TypeOfContract.objects.all()
     serializer_class = SerializerTypeOfContract
+
+    def get_queryset(self):
+        return TypeOfContractService.get_all_types()

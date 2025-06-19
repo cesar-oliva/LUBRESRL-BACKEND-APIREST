@@ -16,3 +16,4 @@ class IsActiveFilter(SimpleListFilter):
         elif self.value() == '0':
             return queryset.filter(is_active=False)
         return queryset  
+    

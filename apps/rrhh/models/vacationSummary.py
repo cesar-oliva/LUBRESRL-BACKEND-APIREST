@@ -1,8 +1,7 @@
 from django.db import models
 from rrhh.models.contract import Contract
 from abstract.models.audit import Audit
-from rrhh.services.vacationSummaryService import calculate_total_requested_days_html, calculate_remaining_days
-
+""" from rrhh.services.vacationSummaryService import VacationSummaryService """
 
 class VacationSummary(Audit):
 
@@ -19,10 +18,4 @@ class VacationSummary(Audit):
     contract= models.ForeignKey(Contract, on_delete=models.CASCADE, verbose_name="Contrato")
     total_vacation_days = models.IntegerField(default=0, verbose_name="Días Otorgados")
 
-    @property
-    def total_requested_days(self):
-        return calculate_total_requested_days_html(self)
-
-    @property
-    def remaining_days(self):
-        return calculate_remaining_days(self)    
+    

@@ -4,7 +4,7 @@ from unfold.admin import ModelAdmin, StackedInline
 from company.models.workstationRotation import WorkstationRotation
 from rrhh.models.contract import Contract
 from rrhh.resources.employee import EmployeeResource
-from rrhh.admin.mixins import (PersonAdminMixin)
+from rrhh.admin.mixinsAdmin import (PersonAdminMixin,ImagePreviewMixin)
 
 class ContractInline(StackedInline):
     model = Contract

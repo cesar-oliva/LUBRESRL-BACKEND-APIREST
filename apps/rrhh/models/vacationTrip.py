@@ -1,7 +1,6 @@
 from django.db import models
 from abstract.models.audit import Audit
 from rrhh.models.vacationSummary import VacationSummary 
-from rrhh.services.vacationTripService import vacation_days_remaining, get_vacation_days, number_of_days_requested, working_days
 from django.core.exceptions import ValidationError
 
 # Create your models here.
@@ -29,24 +28,4 @@ class VacationTrip(Audit):
     def clean(self):
         if self.start_date and self.end_date and self.start_date > self.end_date:
             raise ValidationError("La fecha de inicio no puede ser posterior a la fecha de fin.")
-    
-    @property
-    def number_of_days_requested(self):
-        return number_of_days_requested(self.start_date, self.end_date)
-    
-    @property
-    def working_days(self):
-        return working_days(self.start_date, self.end_date)
-    
-    @property
-    def get_vacation_days(self):
-       return get_vacation_days(self.start_date, self.end_date)
-        
-    @property
-    def vacation_days_remaining(self):
-        return vacation_days_remaining(self.vacation_summary)
-    
-
-
-
 
