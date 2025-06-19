@@ -1,7 +1,7 @@
 from django.db import models
 from company.models.businessUnit import BusinessUnit
 from company.models.workstation import Workstation
-from rrhh.models.employee import Employee
+from rrhh.models.contract import Contract
 from abstract.models.audit import Audit
 
 # Create your models here.
@@ -19,6 +19,6 @@ class Department(Audit):
     description = models.CharField(max_length=50,blank=False, null=False, verbose_name='area')
     business_unit = models.ManyToManyField(BusinessUnit, verbose_name='unidad de negocio',through='WorkstationRotation', blank=True)
     workstation = models.ManyToManyField(Workstation, verbose_name='puesto',through='WorkstationRotation', blank=True)
-    employee = models.ManyToManyField(Employee,verbose_name='empleado', through='WorkstationRotation', blank=True)
+    contract = models.ManyToManyField(Contract,verbose_name='contrato', through='WorkstationRotation', blank=True)
 
     

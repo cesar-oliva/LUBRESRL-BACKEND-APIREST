@@ -1,15 +1,20 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
-from unfold.admin import ModelAdmin
+from unfold.admin import ModelAdmin, StackedInline
+from company.models.workstationRotation import WorkstationRotation
 from rrhh.resources.contract import ContractResource
 from rrhh.admin.mixinsAdmin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
 from rrhh.utils.simpleListFilterUtil import IsActiveFilter
 from rrhh.services.contractService import ContractService
 
-
+class WorkstationRotationInlineContract(StackedInline):
+    model = WorkstationRotation
+    extra = 0
+    fk_name = 'contract'
 
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin):
     resource_classes = [ContractResource]
+    inlines = [WorkstationRotationInlineContract]
     list_display = ('number_file','company','type_contract','image_preview','cuil','full_name','employment_agreement','antique','is_active')
     search_fields = ('employee__first_name','employee__last_name','employee__cuil',) 
     list_per_page = 10 

@@ -1,7 +1,7 @@
 from django.db import models
 from company.models.businessUnit import BusinessUnit
 from company.models.workstation import Workstation
-from rrhh.models.employee import Employee
+from rrhh.models.contract import Contract
 from company.models.department import Department
 from abstract.models.audit import Audit
 
@@ -17,7 +17,7 @@ class WorkstationRotation(Audit):
         cadena = str(self.id)
         return cadena
     
-    employee = models.ForeignKey(Employee, on_delete=models.CASCADE,verbose_name='empleado',null=True, blank=True)
+    contract= models.ForeignKey(Contract, on_delete=models.CASCADE,verbose_name='contrato',null=True, blank=True)
     business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE,verbose_name='unidad de negocio')
     department = models.ForeignKey(Department, on_delete=models.CASCADE,verbose_name='area',null=True, blank=True)
     workstation = models.ForeignKey(Workstation, on_delete=models.CASCADE,verbose_name='puesto')
