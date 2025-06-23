@@ -5,7 +5,7 @@ from rrhh.models.typeOfContract import TypeOfContract
 from rrhh.models.employmentAgreement import EmploymentAgreement
 from rrhh.models.socialSecurity import SocialSecurity
 from abstract.models.audit import Audit
-from company.models.company import Company
+from enterprise.models.enterprise import Enterprise
 from rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 
@@ -21,7 +21,7 @@ class Contract(Audit):
         cadena = (self.id)
         return str(cadena)
     
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, verbose_name='empresa',blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprise, on_delete=models.CASCADE, verbose_name='empresa',blank=True, null=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='empleado',blank=True, null=True)
     type_contract = models.ForeignKey(TypeOfContract, on_delete=models.CASCADE, verbose_name='tipo de contrato')
     employment_agreement = models.ForeignKey(EmploymentAgreement, on_delete=models.CASCADE,verbose_name='convenio de trabajo')

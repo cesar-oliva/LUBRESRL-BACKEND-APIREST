@@ -1,8 +1,8 @@
 from django.db import models
 from datetime import date
 from abstract.models.audit import Audit
-from company.models.company import Company
-from company.models.department import Department
+from enterprise.models.enterprise import Enterprise
+from enterprise.models.department import Department
 from rrhh.models.employee import Employee
 from django.core.exceptions import ValidationError
 
@@ -33,7 +33,7 @@ class RiskAssessment(Audit):
     def __str__(self):
         return str(self.description)
 
-    company = models.ForeignKey(Company, on_delete=models.CASCADE,null=True, blank=False)
+    enterprise = models.ForeignKey(Enterprise, on_delete=models.CASCADE,null=True, blank=False)
     date_of_discovery = models.DateField(verbose_name='fecha', blank=False, null=True)
     description = models.TextField(verbose_name='descripción', max_length=200, blank=False, null=False)
     type_of_risk = models.CharField(verbose_name='tipo de riesgo', max_length=2, choices=RISK_CHOICES, default='CI', blank=True, null=False)

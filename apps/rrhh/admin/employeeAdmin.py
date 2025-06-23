@@ -15,5 +15,3 @@ class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin, PersonAdminMixin):
     list_select_related = True
     readonly_fields = ('creation_date', 'updated_date')
 
-   
-

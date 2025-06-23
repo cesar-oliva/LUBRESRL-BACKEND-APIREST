@@ -68,7 +68,8 @@ THIRD_PARTY_APPS = [
 # Aplicaciones propias del proyecto
 LOCAL_APPS = [
     'common',
-    'company',
+    'tenant',
+    'enterprise',
     'rrhh',
     'training',
     'sma',
@@ -88,6 +89,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
+    'tenant.middlewares.tenant_middleware.TenantMiddleware',
+    'tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
 ]
 
 TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
@@ -135,14 +138,9 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
-
-""" DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
     
-}  """
+DATABASE_ROUTERS = ['tenant.routers.db_router.TenantRouter']
+
 DATABASES = {
     'default': {
         'NAME': os.getenv('DB_NAME'),

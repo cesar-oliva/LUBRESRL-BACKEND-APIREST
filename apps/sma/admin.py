@@ -43,7 +43,7 @@ class RiskImageInline(StackedInline):
 
 class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAssessmentResource]
-    list_display = ('date_of_discovery','company','type_of_risk','description','risk_level','employee','is_active')  #muestra los campos en admin
+    list_display = ('date_of_discovery','enterprise','type_of_risk','description','risk_level','employee','is_active')  #muestra los campos en admin
     inlines = [RiskImageInline]
 
     def images_preview(self, obj):
