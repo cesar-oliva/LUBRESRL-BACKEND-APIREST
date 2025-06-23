@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from sma.models.solutionPlanning import SolutionPlanning
-from sma.serializers.solutionPlanning import SerializerSolutionPlanning
+from apps.sma.models.solutionPlanning import SolutionPlanning
+from apps.sma.serializers.solutionPlanning import SerializerSolutionPlanning
 
 # Create your views here.
 class SolutionPlanningViewSet(viewsets.ModelViewSet):

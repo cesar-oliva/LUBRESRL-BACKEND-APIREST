@@ -1,5 +1,5 @@
 from import_export import resources
-from enterprise.models.workstation import Workstation
+from apps.enterprise.models.workstation import Workstation
 
 class WorkstationResource(resources.ModelResource):
 

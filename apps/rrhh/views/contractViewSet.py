@@ -4,8 +4,8 @@ from rest_framework.decorators import action
 from datetime import datetime
 from rest_framework import status
 from rest_framework.pagination import LimitOffsetPagination
-from rrhh.serializers.contract import SerializerContract
-from rrhh.services.contractService import ContractService
+from apps.rrhh.serializers.contract import SerializerContract
+from apps.rrhh.services.contractService import ContractService
 
 class ContractViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerContract

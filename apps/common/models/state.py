@@ -1,6 +1,6 @@
 from django.db import models
-from common.models.country import Country
-from abstract.models.audit import Audit
+from apps.common.models.country import Country
+from apps.abstract.models.audit import Audit
 
 # Create your models here.
 class State(Audit):

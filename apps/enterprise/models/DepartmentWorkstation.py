@@ -1,6 +1,6 @@
 from django.db import models
-from enterprise.models.department import Department
-from enterprise.models.workstation import Workstation
+from apps.enterprise.models.department import Department
+from apps.enterprise.models.workstation import Workstation
 
 # Tabla intermedia entre Department y Workstation
 class DepartmentWorkstation(models.Model):

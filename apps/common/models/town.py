@@ -1,7 +1,7 @@
 from django.db import models
-from common.models.city import City
-from common.models.zipCode import ZipCode
-from abstract.models.audit import Audit
+from apps.common.models.city import City
+from apps.common.models.zipCode import ZipCode
+from apps.abstract.models.audit import Audit
 
 # Create your models here.
 class Town(Audit):

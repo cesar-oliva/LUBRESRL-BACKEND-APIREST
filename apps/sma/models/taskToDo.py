@@ -1,7 +1,7 @@
 from django.db import models
-from abstract.models.audit import Audit
-from rrhh.models.employee import Employee
-from sma.models.riskAnalysis import RiskAnalysis
+from apps.abstract.models.audit import Audit
+from apps.rrhh.models.employee import Employee
+from apps.sma.models.riskAnalysis import RiskAnalysis
 
 # Create your models here.
 class TaskToDo(Audit):

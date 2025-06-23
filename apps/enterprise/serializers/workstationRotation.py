@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from enterprise.models.workstationRotation import WorkstationRotation
+from apps.enterprise.models.workstationRotation import WorkstationRotation
 
 class SerializerWorkstationRotation(serializers.ModelSerializer):
     class Meta:

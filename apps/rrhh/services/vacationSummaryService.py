@@ -1,7 +1,7 @@
 from datetime import date
-from rrhh.models.contract import Contract
-from rrhh.services.vacationCalculatorService import StandardVacationCalculator
-from rrhh.repositories.vacationSummaryRepository import VacationSummaryRepository
+from apps.rrhh.models.contract import Contract
+from apps.rrhh.services.vacationCalculatorService import StandardVacationCalculator
+from apps.rrhh.repositories.vacationSummaryRepository import VacationSummaryRepository
 from django.utils.html import format_html
 
 class VacationSummaryService:

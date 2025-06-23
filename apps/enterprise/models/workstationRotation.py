@@ -1,9 +1,9 @@
 from django.db import models
-from enterprise.models.businessUnit import BusinessUnit
-from enterprise.models.workstation import Workstation
-from rrhh.models.contract import Contract
-from enterprise.models.department import Department
-from abstract.models.audit import Audit
+from apps.enterprise.models.businessUnit import BusinessUnit
+from apps.enterprise.models.workstation import Workstation
+from apps.rrhh.models.contract import Contract
+from apps.enterprise.models.department import Department
+from apps.abstract.models.audit import Audit
 
 # Create your models here.
 class WorkstationRotation(Audit):

@@ -1,8 +1,8 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from rrhh.resources.employee import EmployeeResource
-from rrhh.admin.mixinsAdmin import (PersonAdminMixin)
+from apps.rrhh.resources.employee import EmployeeResource
+from apps.rrhh.admin.mixinsAdmin import (PersonAdminMixin)
 
 
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin, PersonAdminMixin):

@@ -1,6 +1,6 @@
 from django.utils.html import format_html
 from datetime import datetime, date
-from rrhh.utils.imageHelpersUtil import ImagePreview
+from apps.rrhh.utils.imageHelpersUtil import ImagePreview
 
 
 

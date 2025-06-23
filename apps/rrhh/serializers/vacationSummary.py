@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from rrhh.models.vacationSummary import VacationSummary
-from rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.models.vacationSummary import VacationSummary
+from apps.rrhh.services.vacationSummaryService import VacationSummaryService
 
 class SerializerVacationSummary(serializers.ModelSerializer):
     total_requested_days_aproved_value = serializers.SerializerMethodField()

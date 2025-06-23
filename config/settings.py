@@ -67,12 +67,12 @@ THIRD_PARTY_APPS = [
 
 # Aplicaciones propias del proyecto
 LOCAL_APPS = [
-    'common',
-    'tenant',
-    'enterprise',
-    'rrhh',
-    'training',
-    'sma',
+    'apps.common',
+    'apps.tenant',
+    'apps.enterprise',
+    'apps.rrhh',
+    'apps.training',
+    'apps.sma',
 ]
 
 # Combinar todas las aplicaciones
@@ -89,9 +89,15 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
-    'tenant.middlewares.tenant_middleware.TenantMiddleware',
-    'tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
+    'apps.tenant.middlewares.tenant_middleware.TenantMiddleware',
+    'apps.tenant.middlewares.tenant_login_redirect.TenantLoginRedirectMiddleware',
+    'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
 ]
+
+AUTHENTICATION_BACKENDS = [
+    'apps.tenant.backends.tenant_auth.TenantAuthBackend',  
+    'django.contrib.auth.backends.ModelBackend',  #
+    ]
 
 TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
 GHERKIN_TEST_CLASS = 'aloe_django.TestCase'
@@ -139,7 +145,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
     
-DATABASE_ROUTERS = ['tenant.routers.db_router.TenantRouter']
+DATABASE_ROUTERS = ['apps.tenant.routers.db_router.TenantRouter']
 
 DATABASES = {
     'default': {

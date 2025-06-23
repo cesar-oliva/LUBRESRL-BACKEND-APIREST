@@ -1,7 +1,7 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from rrhh.resources.socialSecurity import SocialSecurityResource
+from apps.rrhh.resources.socialSecurity import SocialSecurityResource
 
 class SocialSecurityAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SocialSecurityResource]

@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from common.models.gender import Gender
+from apps.common.models.gender import Gender
 
 class Command(BaseCommand):
     help = 'Cargar datos de semilla al iniciar el servidor'

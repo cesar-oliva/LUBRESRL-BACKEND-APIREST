@@ -1,4 +1,4 @@
-from rrhh.models.vacationTrip import VacationTrip
+from apps.rrhh.models.vacationTrip import VacationTrip
 
 class VacationTripRepository:
 

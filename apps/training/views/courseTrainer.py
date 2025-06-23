@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from training.models.courseTrainer import CourseTrainer  
-from training.serializers.courseTrainer import SerializerCourseTrainer
+from apps.training.models.courseTrainer import CourseTrainer  
+from apps.training.serializers.courseTrainer import SerializerCourseTrainer
 
 # Create your views here.
 class CourseTrainerViewSet(viewsets.ModelViewSet):

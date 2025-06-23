@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from enterprise.models.department import Department
+from apps.enterprise.models.department import Department
 
 class SerializerDepartment(serializers.ModelSerializer):
     class Meta:

@@ -1,5 +1,5 @@
 from import_export import resources
-from tenant.models.tenant_model import Tenant
+from apps.tenant.models.tenant_model import Tenant
 
 class TenantResource(resources.ModelResource):
 

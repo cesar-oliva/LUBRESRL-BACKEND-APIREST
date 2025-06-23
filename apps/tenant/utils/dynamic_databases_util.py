@@ -1,5 +1,5 @@
 from django.conf import settings
-from tenant.models.tenant_model import Tenant
+from apps.tenant.models.tenant_model import Tenant
 import logging
 from django.db import connections
 

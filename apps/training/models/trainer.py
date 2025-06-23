@@ -1,5 +1,5 @@
 from django.db import models
-from abstract.models.person import Person
+from apps.abstract.models.person import Person
 
 
 # Create your models here.

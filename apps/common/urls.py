@@ -1,8 +1,8 @@
 from django.urls import path, include
-from common.views.gender import GenderViewSet
-from common.views.address import AddressViewSet
+from apps.common.views.gender import GenderViewSet
+from apps.common.views.address import AddressViewSet
 from rest_framework import routers
-from common.views.swagger import schema_view
+from apps.common.views.swagger import schema_view
 
 router = routers.DefaultRouter()
 router.register(r'gender',GenderViewSet)

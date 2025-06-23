@@ -1,9 +1,9 @@
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline
-from rrhh.resources.vacationSummary import VacationSummaryResource
-from rrhh.models.vacationTrip import VacationTrip
-from rrhh.services.vacationSummaryService import VacationSummaryService
-from rrhh.services.vacationTripService import VacationTripService
+from apps.rrhh.resources.vacationSummary import VacationSummaryResource
+from apps.rrhh.models.vacationTrip import VacationTrip
+from apps.rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.services.vacationTripService import VacationTripService
 
 class VacationTripInline(StackedInline):
     model = VacationTrip

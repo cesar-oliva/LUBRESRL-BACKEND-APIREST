@@ -1,1 +1,1 @@
-from rrhh.admin import *
+from apps.rrhh.admin import *

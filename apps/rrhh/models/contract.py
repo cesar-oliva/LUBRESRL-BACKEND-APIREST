@@ -1,12 +1,12 @@
 from django.db import models
 from datetime import date
-from rrhh.models.employee import Employee
-from rrhh.models.typeOfContract import TypeOfContract
-from rrhh.models.employmentAgreement import EmploymentAgreement
-from rrhh.models.socialSecurity import SocialSecurity
-from abstract.models.audit import Audit
-from enterprise.models.enterprise import Enterprise
-from rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
+from apps.rrhh.models.employee import Employee
+from apps.rrhh.models.typeOfContract import TypeOfContract
+from apps.rrhh.models.employmentAgreement import EmploymentAgreement
+from apps.rrhh.models.socialSecurity import SocialSecurity
+from apps.abstract.models.audit import Audit
+from apps.enterprise.models.enterprise import Enterprise
+from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 
 # Create your models here.

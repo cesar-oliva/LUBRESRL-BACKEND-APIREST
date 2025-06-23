@@ -1,5 +1,5 @@
 from import_export import resources
-from training.models.trainer import Trainer
+from apps.training.models.trainer import Trainer
 
 class TrainerResource(resources.ModelResource):
 

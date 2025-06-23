@@ -1,4 +1,4 @@
-from rrhh.models.socialSecurity import SocialSecurity
+from apps.rrhh.models.socialSecurity import SocialSecurity
 
 class SocialSecurityRepository:
 

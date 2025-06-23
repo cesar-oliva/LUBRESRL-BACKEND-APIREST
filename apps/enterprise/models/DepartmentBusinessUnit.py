@@ -1,6 +1,6 @@
 from django.db import models
-from enterprise.models.department import Department
-from enterprise.models.businessUnit import BusinessUnit
+from apps.enterprise.models.department import Department
+from apps.enterprise.models.businessUnit import BusinessUnit
 
 # Tabla intermedia entre Department y BusinessUnit
 class DepartmentBusinessUnit(models.Model):

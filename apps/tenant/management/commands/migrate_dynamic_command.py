@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.core.management import call_command
-from tenant.utils.dynamic_databases_util import loadDynamicDatabases
+from apps.tenant.utils.dynamic_databases_util import loadDynamicDatabases
 from django.db import connections
 import logging
 

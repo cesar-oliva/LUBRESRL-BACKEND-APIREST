@@ -7,10 +7,9 @@ def main():
     try:
         from django.core.management import execute_from_command_line
         import django
-        django.setup()  # ✅ Inicializa el sistema de apps
+        django.setup() 
 
-        # ✅ Ahora es seguro importar y usar modelos
-        from tenant.utils.dynamic_databases_util import loadDynamicDatabases
+        from apps.tenant.utils.dynamic_databases_util import loadDynamicDatabases
         loadDynamicDatabases()
 
     except ImportError as exc:

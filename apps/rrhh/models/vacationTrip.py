@@ -1,9 +1,9 @@
 from django.db import models
-from abstract.models.audit import Audit
-from rrhh.models.vacationSummary import VacationSummary 
+from apps.abstract.models.audit import Audit
+from apps.rrhh.models.vacationSummary import VacationSummary 
 from django.core.exceptions import ValidationError
 
-# Create your models here.
+
 class VacationTrip(Audit):
     class Meta:
         app_label = 'rrhh'

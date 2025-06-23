@@ -1,19 +1,19 @@
 from django.contrib import admin
-from rrhh.models.employee import Employee
-from rrhh.models.contract import Contract
-from rrhh.models.typeOfContract import TypeOfContract
-from rrhh.models.socialSecurity import SocialSecurity
-from rrhh.models.employmentAgreement import EmploymentAgreement
-from rrhh.models.vacationSummary import VacationSummary
-from rrhh.models.vacationTrip import VacationTrip
+from apps.rrhh.models.employee import Employee
+from apps.rrhh.models.contract import Contract
+from apps.rrhh.models.typeOfContract import TypeOfContract
+from apps.rrhh.models.socialSecurity import SocialSecurity
+from apps.rrhh.models.employmentAgreement import EmploymentAgreement
+from apps.rrhh.models.vacationSummary import VacationSummary
+from apps.rrhh.models.vacationTrip import VacationTrip
 
-from rrhh.admin.employeeAdmin import EmployeeAdmin
-from rrhh.admin.contractAdmin import ContractAdmin
-from rrhh.admin.typeOfContractAdmin import TypeOfContractAdmin
-from rrhh.admin.employmentAgreementAdmin import EmploymentAgreementAdmin
-from rrhh.admin.socialSecurityAdmin import SocialSecurityAdmin
-from rrhh.admin.vacationSummaryAdmin import VacationSummaryAdmin
-from rrhh.admin.vacationTripAdmin import VacationTripAdmin
+from apps.rrhh.admin.employeeAdmin import EmployeeAdmin
+from apps.rrhh.admin.contractAdmin import ContractAdmin
+from apps.rrhh.admin.typeOfContractAdmin import TypeOfContractAdmin
+from apps.rrhh.admin.employmentAgreementAdmin import EmploymentAgreementAdmin
+from apps.rrhh.admin.socialSecurityAdmin import SocialSecurityAdmin
+from apps.rrhh.admin.vacationSummaryAdmin import VacationSummaryAdmin
+from apps.rrhh.admin.vacationTripAdmin import VacationTripAdmin
 
 def safe_register(model, admin_class):
     try:

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from enterprise.models.workstation import Workstation
+from apps.enterprise.models.workstation import Workstation
 
 class SerializerWorkstation(serializers.ModelSerializer):
     class Meta:

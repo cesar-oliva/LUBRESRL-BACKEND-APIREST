@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from common.models.address import Address
-from common.serializers.address import SerializerAddress
+from apps.common.models.address import Address
+from apps.common.serializers.address import SerializerAddress
 
 # Create your views here.
 class AddressViewSet(viewsets.ModelViewSet):

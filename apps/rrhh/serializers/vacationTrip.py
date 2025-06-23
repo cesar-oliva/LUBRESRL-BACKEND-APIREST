@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from rrhh.models.vacationTrip import VacationTrip
-from rrhh.services.vacationTripService import VacationTripService
+from apps.rrhh.models.vacationTrip import VacationTrip
+from apps.rrhh.services.vacationTripService import VacationTripService
 
 class SerializerVacationTrip(serializers.ModelSerializer):
     days_requested = serializers.SerializerMethodField()

@@ -1,6 +1,6 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.taskToDo import TaskToDo
+from apps.sma.models.taskToDo import TaskToDo
 
 class SerializerTaskToDo(serializers.ModelSerializer):
     

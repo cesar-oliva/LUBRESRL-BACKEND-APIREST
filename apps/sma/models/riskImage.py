@@ -1,6 +1,6 @@
 from django.db import models
-from sma.models.riskAssessment import RiskAssessment
-from abstract.models.audit import Audit
+from apps.sma.models.riskAssessment import RiskAssessment
+from apps.abstract.models.audit import Audit
 import uuid
 import os
 

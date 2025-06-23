@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
-from rrhh.models.employee import Employee
-from rrhh.models.social_security import SocialSecurity
+from apps.rrhh.models.employee import Employee
+from apps.rrhh.models.socialSecurity import SocialSecurity
 
 class Command(BaseCommand):
     help = 'Cargar datos de semilla al iniciar el servidor'

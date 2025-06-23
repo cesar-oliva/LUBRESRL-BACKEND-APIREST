@@ -1,5 +1,5 @@
 from import_export import resources
-from rrhh.models.employmentAgreement import EmploymentAgreement
+from apps.rrhh.models.employmentAgreement import EmploymentAgreement
 
 class EmploymentAgreementResource(resources.ModelResource):
 

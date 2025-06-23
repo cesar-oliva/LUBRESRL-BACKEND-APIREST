@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from rrhh.models.typeOfContract import TypeOfContract
+from apps.rrhh.models.typeOfContract import TypeOfContract
 
 class SerializerTypeOfContract(serializers.ModelSerializer):
     class Meta:

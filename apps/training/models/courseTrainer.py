@@ -1,7 +1,7 @@
 from django.db import models
-from abstract.models.audit import Audit
-from training.models.trainer import Trainer
-from training.models.course import Course
+from apps.abstract.models.audit import Audit
+from apps.training.models.trainer import Trainer
+from apps.training.models.course import Course
 
 # Create your models here.
 class CourseTrainer(Audit):

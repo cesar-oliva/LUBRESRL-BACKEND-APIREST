@@ -1,6 +1,6 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.riskAssessment import RiskAssessment
+from apps.sma.models.riskAssessment import RiskAssessment
 
 class SerializerRiskAssessment(serializers.ModelSerializer):
     

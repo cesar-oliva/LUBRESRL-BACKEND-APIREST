@@ -1,6 +1,6 @@
 from django.db import models
-from abstract.models.audit import Audit
-from training.models.trainer import Trainer
+from apps.abstract.models.audit import Audit
+from apps.training.models.trainer import Trainer
 from django.core.exceptions import ValidationError
 
 

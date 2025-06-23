@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from sma.models.riskAssessment import RiskAssessment
-from sma.serializers.riskAssessment import SerializerRiskAssessment
+from apps.sma.models.riskAssessment import RiskAssessment
+from apps.sma.serializers.riskAssessment import SerializerRiskAssessment
 
 # Create your views here.
 class RiskAssessmentViewSet(viewsets.ModelViewSet):

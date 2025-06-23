@@ -1,4 +1,4 @@
-from rrhh.models.employee import Employee
+from apps.rrhh.models.employee import Employee
 from django.db.models import QuerySet
 
 class EmployeeRepository:

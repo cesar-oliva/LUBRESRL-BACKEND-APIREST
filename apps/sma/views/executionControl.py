@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from sma.models.executionControl import ExecutionControl
-from sma.serializers.executionControl import SerializerExecutionControl
+from apps.sma.models.executionControl import ExecutionControl
+from apps.sma.serializers.executionControl import SerializerExecutionControl
 
 # Create your views here.
 class ExecutionControlViewSet(viewsets.ModelViewSet):

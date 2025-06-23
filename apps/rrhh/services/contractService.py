@@ -1,5 +1,5 @@
-from rrhh.repositories.contractRepository import ContractRepository
-from rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
+from apps.rrhh.repositories.contractRepository import ContractRepository
+from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 class ContractService:
 

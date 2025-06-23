@@ -1,7 +1,7 @@
 from django.db import models
-from rrhh.models.contract import Contract
-from abstract.models.audit import Audit
-""" from rrhh.services.vacationSummaryService import VacationSummaryService """
+from apps.rrhh.models.contract import Contract
+from apps.abstract.models.audit import Audit
+
 
 class VacationSummary(Audit):
 
@@ -12,7 +12,7 @@ class VacationSummary(Audit):
         unique_together = ('contract', 'period')  # Para que no haya duplicados por año
 
     def __str__(self):
-        return f"{self.contract} - {self.period} - Pendientes: {self.remaining_days}"
+        return f"{self.contract} - {self.period} "
     
     period = models.CharField(max_length=4, verbose_name="Período (Año)", help_text="Ej: 2024")
     contract= models.ForeignKey(Contract, on_delete=models.CASCADE, verbose_name="Contrato")

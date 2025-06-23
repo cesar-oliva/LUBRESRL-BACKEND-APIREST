@@ -1,5 +1,5 @@
 from import_export import resources
-from enterprise.models.businessUnit import BusinessUnit
+from apps.enterprise.models.businessUnit import BusinessUnit
 
 class BusinessUnitResource(resources.ModelResource):
 

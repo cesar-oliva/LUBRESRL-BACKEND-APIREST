@@ -1,5 +1,5 @@
 from import_export import resources
-from sma.models.taskToDo import TaskToDo
+from apps.sma.models.taskToDo import TaskToDo
 
 class TaskToDoResource(resources.ModelResource):
 

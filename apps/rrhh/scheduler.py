@@ -1,5 +1,5 @@
 from apscheduler.schedulers.background import BackgroundScheduler
-from rrhh.task import task_basic
+from apps.rrhh.task import task_basic
 
 def init_scheduler():
     scheduler = BackgroundScheduler()

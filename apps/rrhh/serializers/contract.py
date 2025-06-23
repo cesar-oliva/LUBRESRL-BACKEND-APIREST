@@ -1,6 +1,6 @@
 from datetime import datetime
 from rest_framework import serializers
-from rrhh.models.contract import Contract
+from apps.rrhh.models.contract import Contract
 
 class SerializerContract(serializers.ModelSerializer):
     

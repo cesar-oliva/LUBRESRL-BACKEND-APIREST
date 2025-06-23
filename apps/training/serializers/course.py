@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from training.models.course import Course
+from apps.training.models.course import Course
 
 class SerializerCourse(serializers.ModelSerializer):
     class Meta:

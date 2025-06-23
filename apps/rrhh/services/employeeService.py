@@ -1,4 +1,4 @@
-from rrhh.repositories.employeeRepository import EmployeeRepository
+from apps.rrhh.repositories.employeeRepository import EmployeeRepository
 
 class EmployeeService:
 

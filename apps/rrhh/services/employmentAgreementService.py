@@ -1,4 +1,4 @@
-from rrhh.repositories.employmentAgreementRepository import EmploymentAgreementRepository
+from apps.rrhh.repositories.employmentAgreementRepository import EmploymentAgreementRepository
 
 class EmploymentAgreementService:
 

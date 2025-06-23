@@ -1,6 +1,6 @@
 from rest_framework import serializers
-from rrhh.models.employee import Employee
-from .gender import Gender
+from apps.rrhh.models.employee import Employee
+from apps.common.models.gender import Gender
 
 class SerializerEmployee(serializers.ModelSerializer):
     age = serializers.SerializerMethodField()

@@ -1,4 +1,4 @@
-from rrhh.models.typeOfContract import TypeOfContract
+from apps.rrhh.models.typeOfContract import TypeOfContract
 
 class TypeOfContractRepository:
 

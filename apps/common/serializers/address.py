@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from common.models.address import Address
+from apps.common.models.address import Address
 
 class SerializerAddress(serializers.ModelSerializer):
     class Meta:

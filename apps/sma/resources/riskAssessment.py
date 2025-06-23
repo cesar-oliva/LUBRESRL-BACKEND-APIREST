@@ -1,5 +1,5 @@
 from import_export import resources
-from sma.models.riskAssessment import RiskAssessment
+from apps.sma.models.riskAssessment import RiskAssessment
 
 class RiskAssessmentResource(resources.ModelResource):
 

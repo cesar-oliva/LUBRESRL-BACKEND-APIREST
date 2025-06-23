@@ -1,5 +1,5 @@
 from import_export import resources
-from rrhh.models.contract import Contract
+from apps.rrhh.models.contract import Contract
 
 class ContractResource(resources.ModelResource):
 

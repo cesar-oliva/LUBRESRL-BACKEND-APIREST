@@ -1,6 +1,6 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.solutionPlanning import SolutionPlanning
+from apps.sma.models.solutionPlanning import SolutionPlanning
 
 class SerializerSolutionPlanning(serializers.ModelSerializer):
     

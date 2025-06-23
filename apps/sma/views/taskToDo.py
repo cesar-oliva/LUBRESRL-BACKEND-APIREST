@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from sma.models.taskToDo import TaskToDo
-from sma.serializers.taskToDo import SerializerTaskToDo
+from apps.sma.models.taskToDo import TaskToDo
+from apps.sma.serializers.taskToDo import SerializerTaskToDo
 
 # Create your views here.
 class TaskToDoViewSet(viewsets.ModelViewSet):

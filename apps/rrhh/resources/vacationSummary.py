@@ -1,5 +1,5 @@
 from import_export import resources
-from rrhh.models.vacationSummary import VacationSummary
+from apps.rrhh.models.vacationSummary import VacationSummary
 
 class VacationSummaryResource(resources.ModelResource):
 

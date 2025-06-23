@@ -1,6 +1,6 @@
 from datetime import datetime
 from rest_framework import serializers
-from sma.models.executionControl import ExecutionControl
+from apps.sma.models.executionControl import ExecutionControl
 
 class SerializerExecutionControl(serializers.ModelSerializer):
     

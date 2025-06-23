@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from enterprise.models.businessUnit import BusinessUnit
+from apps.enterprise.models.businessUnit import BusinessUnit
 
 class SerializerBusinessUnit(serializers.ModelSerializer):
     class Meta:

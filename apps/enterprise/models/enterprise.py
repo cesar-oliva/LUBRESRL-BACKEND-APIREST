@@ -1,6 +1,6 @@
 from django.db import models
-from common.models.town import Town
-from abstract.models.audit import Audit
+from apps.common.models.town import Town
+from apps.abstract.models.audit import Audit
 
 # Create your models here.
 class Enterprise(Audit):

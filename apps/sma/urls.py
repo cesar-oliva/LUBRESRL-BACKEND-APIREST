@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework import routers
-from sma.views.riskAssessment import RiskAssessmentViewSet
+from apps.sma.views.riskAssessment import RiskAssessmentViewSet
 
 
 router = routers.DefaultRouter()

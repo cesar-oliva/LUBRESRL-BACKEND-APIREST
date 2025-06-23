@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from training.models.trainer import Trainer  
-from training.serializers.trainer import SerializerTrainer
+from apps.training.models.trainer import Trainer  
+from apps.training.serializers.trainer import SerializerTrainer
 
 # Create your views here.
 class TrainerViewSet(viewsets.ModelViewSet):

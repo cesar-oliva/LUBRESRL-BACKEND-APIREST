@@ -1,6 +1,6 @@
 import threading
-from tenant.models.tenant_model import Tenant
-from tenant.middlewares.db_selector_middleware import get_current_db
+from apps.tenant.utils.tenant_context import get_current_tenant, set_current_tenant
+from apps.tenant.models.tenant_model import Tenant
 
 _thread_locals = threading.local()
 
@@ -26,15 +26,15 @@ def load_tenant_dbs():
 
 class TenantRouter:
     def db_for_read(self, model, **hints):
-        tenant_db = get_current_db()
-        tenant_dbs = load_tenant_dbs() 
-        if tenant_db in tenant_dbs:  # o los que tengas
+        tenant_db = get_current_tenant()
+        tenant_dbs = load_tenant_dbs()
+        if tenant_db in tenant_dbs:
             return tenant_db
         return 'default'
 
     def db_for_write(self, model, **hints):
-        tenant_db = get_current_db()
-        tenant_dbs = load_tenant_dbs() 
+        tenant_db = get_current_tenant()
+        tenant_dbs = load_tenant_dbs()
         if tenant_db in tenant_dbs:
             return tenant_db
         return 'default'

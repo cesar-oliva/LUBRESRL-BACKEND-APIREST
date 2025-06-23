@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from common.models.gender import Gender
+from apps.common.models.gender import Gender
 
 class SerializerGender(serializers.ModelSerializer):
 

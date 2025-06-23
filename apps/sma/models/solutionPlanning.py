@@ -1,8 +1,8 @@
 from django.db import models
-from abstract.models.audit import Audit
-from sma.models.taskToDo import TaskToDo
-from sma.models.riskAnalysis import RiskAnalysis
-from rrhh.models.employee import Employee
+from apps.abstract.models.audit import Audit
+from apps.sma.models.taskToDo import TaskToDo
+from apps.sma.models.riskAnalysis import RiskAnalysis
+from apps.rrhh.models.employee import Employee
 import uuid
 import os
 

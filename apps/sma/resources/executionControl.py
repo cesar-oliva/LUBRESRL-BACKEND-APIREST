@@ -1,5 +1,5 @@
 from import_export import resources
-from sma.models.executionControl import ExecutionControl
+from apps.sma.models.executionControl import ExecutionControl
 
 class ExecutionControlResource(resources.ModelResource):
 

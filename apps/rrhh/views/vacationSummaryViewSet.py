@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.services.vacationSummaryService import VacationSummaryService
-from rrhh.serializers.vacationSummary import SerializerVacationSummary
+from apps.rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.serializers.vacationSummary import SerializerVacationSummary
 
 # Create your views here.
 class VacationSummaryViewSet(viewsets.ModelViewSet):

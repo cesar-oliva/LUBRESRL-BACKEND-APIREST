@@ -1,9 +1,9 @@
 from django.db import models
 from datetime import date
-from abstract.models.audit import Audit
-from enterprise.models.enterprise import Enterprise
-from enterprise.models.department import Department
-from rrhh.models.employee import Employee
+from apps.abstract.models.audit import Audit
+from apps.enterprise.models.enterprise import Enterprise
+from apps.enterprise.models.department import Department
+from apps.rrhh.models.employee import Employee
 from django.core.exceptions import ValidationError
 
 class RiskAssessment(Audit):

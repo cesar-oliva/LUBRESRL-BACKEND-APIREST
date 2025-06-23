@@ -1,4 +1,4 @@
-from abstract.models.person import Person
+from apps.abstract.models.person import Person
 from django.db.models import Count
 
 class PersonRepository:

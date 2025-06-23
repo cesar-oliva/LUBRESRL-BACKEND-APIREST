@@ -2,8 +2,8 @@ from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.decorators import action
 from rest_framework.pagination import LimitOffsetPagination
-from rrhh.services.employeeService import EmployeeService
-from rrhh.serializers.employee import SerializerEmployee
+from apps.rrhh.services.employeeService import EmployeeService
+from apps.rrhh.serializers.employee import SerializerEmployee
 
 class EmployeeViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerEmployee

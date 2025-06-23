@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from rrhh.serializers.vacationTrip import SerializerVacationTrip
-from rrhh.services.vacationTripService import VacationTripService
+from apps.rrhh.serializers.vacationTrip import SerializerVacationTrip
+from apps.rrhh.services.vacationTripService import VacationTripService
 
 class VacationTripViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerVacationTrip

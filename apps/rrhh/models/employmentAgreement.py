@@ -1,5 +1,5 @@
 from django.db import models
-from abstract.models.audit import Audit
+from apps.abstract.models.audit import Audit
 
 # Create your models here.
 class EmploymentAgreement(Audit):

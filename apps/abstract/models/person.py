@@ -1,8 +1,8 @@
 from django.db import models
-from common.models.gender import Gender
-from abstract.models.audit import Audit
-from abstract.services.person_service import PersonService
-from abstract.utils.rename_image_with_guid import Rename_image_with_guid
+from apps.common.models.gender import Gender
+from apps.abstract.models.audit import Audit
+from apps.abstract.services.person_service import PersonService
+from apps.abstract.utils.rename_image_with_guid import Rename_image_with_guid
 
 
 # Create your models here.
