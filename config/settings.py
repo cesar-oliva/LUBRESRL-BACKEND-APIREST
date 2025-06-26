@@ -38,6 +38,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 
+LOGIN_URL = '/<tenant>/admin/login/'
+SESSION_COOKIE_PATH = '/'
+
 # Aplicaciones de Django predeterminadas
 DJANGO_APPS = [
     'django.contrib.admin',
@@ -79,20 +82,44 @@ LOCAL_APPS = [
 INSTALLED_APPS = THIRD_PARTY_APPS + DJANGO_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
+    # 🔧 CORS puede quedarse arriba si no afecta lógica de tenant
     'corsheaders.middleware.CorsMiddleware',
+    
+    # 🔐 Seguridad
     'django.middleware.security.SecurityMiddleware',
+
+    # 🏢 Detectar tenant lo antes posible
+    #'apps.tenant.middlewares.tenant_middleware.TenantMiddleware',
+
+    # 🧭 Seleccionar DB basada en el tenant detectado
+    #'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
+
+    # 📦 Ahora sí sesiones, autenticación, auditoría
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    # 🕵️ EasyAudit al final (opcional)
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
-    'apps.tenant.middlewares.tenant_middleware.TenantMiddleware',
-    'apps.tenant.middlewares.tenant_login_redirect.TenantLoginRedirectMiddleware',
-    'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
 ]
+
+LOGGING = {
+    'version': 1,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+        'django.db.backends': {
+            'level': 'DEBUG',
+            'handlers': ['console'],
+        },
+    },
+}
 
 AUTHENTICATION_BACKENDS = [
     'apps.tenant.backends.tenant_auth.TenantAuthBackend',  

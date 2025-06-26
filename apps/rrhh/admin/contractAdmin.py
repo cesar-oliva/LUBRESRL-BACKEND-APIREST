@@ -6,12 +6,15 @@ from apps.rrhh.resources.contract import ContractResource
 from apps.rrhh.admin.mixinsAdmin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
 from apps.rrhh.utils.simpleListFilterUtil import IsActiveFilter
 from apps.rrhh.services.contractService import ContractService
+from apps.tenant.admin.admin_sites import tenant_admin_site
+from apps.rrhh.models.contract import Contract
 
 class WorkstationRotationInlineContract(StackedInline):
     model = WorkstationRotation
     extra = 0
     fk_name = 'contract'
 
+@admin.register(Contract, site=tenant_admin_site)
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin):
     resource_classes = [ContractResource]
     inlines = [WorkstationRotationInlineContract]
@@ -34,5 +37,5 @@ class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, Pers
         return ContractService.get_antique(obj)
     antique.short_description = 'Antiguedad'
     
-    
+
     

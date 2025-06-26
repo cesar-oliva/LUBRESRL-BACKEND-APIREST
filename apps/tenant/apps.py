@@ -6,4 +6,5 @@ class TenantConfig(AppConfig):
     name = 'apps.tenant'
 
     def ready(self):
-        import apps.tenant.signals
+        from apps.tenant.utils.dynamic_databases_util import loadDynamicDatabases
+        loadDynamicDatabases()

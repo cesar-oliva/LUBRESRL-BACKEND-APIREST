@@ -1,4 +1,4 @@
-from threading import local
+""" from threading import local
 
 _thread_locals = local()
 
@@ -10,18 +10,13 @@ class DatabaseSelectorMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        path_parts = request.path.strip('/').split('/')
-        tenant_db = path_parts[0] if path_parts else 'default'
-
-        # Asigna al hilo
+        tenant_db = getattr(request, 'tenant_db', 'default')
         _thread_locals.tenant_db = tenant_db
-        # También al request (IMPORTANTE)
-        request.tenant_db = tenant_db
-
-        print(f"[TENANT] Tenant activo: {tenant_db} (URL: {request.path})")
+        print(f"[DBSELECTOR] Tenant activo: {tenant_db} (URL: {request.path})")
 
         response = self.get_response(request)
+        print(f"[DBSELECTOR] Respuesta enviada {_thread_locals.tenant_db}")
 
         # Limpieza
         _thread_locals.tenant_db = None
-        return response
+        return response """
