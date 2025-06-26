@@ -10,7 +10,8 @@ logger = logging.getLogger(__name__)
 def loadDynamicDatabases():
     try:
         for tenant in Tenant.objects.using('default').all():
-            alias = tenant.database_name
+            alias = tenant.db_alias
+            print(f"[DYNAMIC] Procesando tenant: {tenant.pk} - Alias: {alias}")
             if not alias or not tenant.db_name:
                 logger.warning(f"Tenant {tenant.pk} tiene datos incompletos, se omite.")
                 continue
@@ -31,8 +32,8 @@ def loadDynamicDatabases():
                     'ATOMIC_REQUESTS': False,
                     'AUTOCOMMIT': True,
                 }
-                logger.info(f"DB dinámica cargada para tenant: {alias}")
+                logger.info(f"[DYNAMIC] DB dinámica cargada para tenant: {alias}")
             else:
-                logger.debug(f"DB {alias} ya existe en conexiones dinámicas, se omite.")
+                logger.debug(f"[DYNAMIC] DB {alias} ya existe en conexiones dinámicas, se omite.")
     except Exception as e:
-        logger.error("Error al cargar bases de datos dinámicas", exc_info=e)
+        logger.error("[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e)

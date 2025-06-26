@@ -87,13 +87,7 @@ MIDDLEWARE = [
     
     # 🔐 Seguridad
     'django.middleware.security.SecurityMiddleware',
-
-    # 🏢 Detectar tenant lo antes posible
-    #'apps.tenant.middlewares.tenant_middleware.TenantMiddleware',
-
-    # 🧭 Seleccionar DB basada en el tenant detectado
-    #'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
-
+    
     # 📦 Ahora sí sesiones, autenticación, auditoría
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -105,7 +99,7 @@ MIDDLEWARE = [
     # 🕵️ EasyAudit al final (opcional)
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
 ]
-
+""" 
 LOGGING = {
     'version': 1,
     'handlers': {
@@ -124,7 +118,7 @@ LOGGING = {
 AUTHENTICATION_BACKENDS = [
     'apps.tenant.backends.tenant_auth.TenantAuthBackend',  
     'django.contrib.auth.backends.ModelBackend',  #
-    ]
+    ] """
 
 TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
 GHERKIN_TEST_CLASS = 'aloe_django.TestCase'

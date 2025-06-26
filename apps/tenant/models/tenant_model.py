@@ -10,6 +10,7 @@ class TenantQuerySet(models.QuerySet):
 
 class Tenant(Audit):
     class Meta:
+        
         app_label = 'tenant'
         verbose_name = 'tenant'
         verbose_name_plural = 'Companies'
@@ -20,8 +21,7 @@ class Tenant(Audit):
 
     cuit = models.CharField(primary_key=True, verbose_name='cuit', editable=True, max_length=11)
     name = models.CharField(max_length=190, blank=False, null=False, verbose_name='nombre')
-    slug = models.SlugField(unique=True, null=True, blank=True)
-    database_name = models.CharField(max_length=100, unique=True, null=True, blank=True)
+    db_alias = models.CharField(max_length=100, unique=True, null=True, blank=True)
     db_name = models.CharField(max_length=100, null=True, blank=True) 
     db_user = models.CharField(max_length=100, null=True, blank=True)
     encrypted_password = models.CharField(max_length=500, null=True, blank=True)

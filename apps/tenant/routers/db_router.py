@@ -7,7 +7,7 @@ def load_tenant_dbs():
     global _tenant_dbs_cache
     if _tenant_dbs_cache is None:
         try:
-            _tenant_dbs_cache = list(Tenant.objects.values_list('database_name', flat=True))
+            _tenant_dbs_cache = list(Tenant.objects.values_list('db_alias', flat=True))
         except Exception:
             _tenant_dbs_cache = []
     return _tenant_dbs_cache

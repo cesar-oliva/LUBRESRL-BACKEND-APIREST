@@ -9,7 +9,6 @@ def tenant_admin_dispatcher(request, tenant, path=''):
     if not path:
         if not request.user.is_authenticated:
             return HttpResponseRedirect(f'/{tenant}/admin/login/?next=/{tenant}/admin/')
-        #return HttpResponse(f"Admin root para tenant: {tenant}")
         return HttpResponseRedirect(f'/{tenant}/admin/rrhh/') 
 
     request.path_info = '/' + path.lstrip('/')
@@ -23,4 +22,4 @@ def tenant_admin_dispatcher(request, tenant, path=''):
         import traceback
         tb = traceback.format_exc()
         print(f"[admin_dispatcher] Error en tenant_admin_dispatcher:\n{tb}")
-        return HttpResponse(f"[admin_dispatcher] Error en tenant_admin_dispatcher:\n{tb}", content_type='text/plain', status=500)
+        return HttpResponse(f"[admin_dispatcher] Error en tenant_admin_dispatcher:\n{tb}", content_type='text/plain', status=500) 
