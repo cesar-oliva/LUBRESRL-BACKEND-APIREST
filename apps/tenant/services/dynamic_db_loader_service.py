@@ -1,22 +1,22 @@
-from django.conf import settings
-from apps.tenant.models.tenant_model import Tenant
 import logging
+from django.core.cache import cache
 from django.db import connections
+from apps.tenant.models.tenant_model import Tenant
 
 logger = logging.getLogger(__name__)
 
+def loadDynamicDatabases(force_reload=False):
+    if cache.get("dynamic_dbs_loaded") and not force_reload:
+        logger.debug("[DYNAMIC] DBs ya cargadas, se omite recarga.")
+        return
 
-
-def loadDynamicDatabases():
     try:
         for tenant in Tenant.objects.using('default').all():
             alias = tenant.db_alias
-            print(f"[DYNAMIC] Procesando tenant: {tenant.pk} - Alias: {alias}")
             if not alias or not tenant.db_name:
                 logger.warning(f"Tenant {tenant.pk} tiene datos incompletos, se omite.")
                 continue
 
-            # Sólo añadir si no existe para evitar sobreescribir
             if alias not in connections.databases:
                 connections.databases[alias] = {
                     'ENGINE': 'django.db.backends.mysql',
@@ -34,6 +34,8 @@ def loadDynamicDatabases():
                 }
                 logger.info(f"[DYNAMIC] DB dinámica cargada para tenant: {alias}")
             else:
-                logger.debug(f"[DYNAMIC] DB {alias} ya existe en conexiones dinámicas, se omite.")
+                logger.debug(f"[DYNAMIC] DB {alias} ya existe, se omite.")
+
+        cache.set("dynamic_dbs_loaded", True, timeout=300)
     except Exception as e:
         logger.error("[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e)

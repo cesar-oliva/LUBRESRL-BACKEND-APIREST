@@ -36,7 +36,7 @@ SECRET_KEY = 'django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.localhost','lubresrl.localhost',]
 
 LOGIN_URL = '/<tenant>/admin/login/'
 SESSION_COOKIE_PATH = '/'
@@ -53,12 +53,12 @@ DJANGO_APPS = [
 
 # Aplicaciones de terceros
 THIRD_PARTY_APPS = [
-    "unfold",  # before django.contrib.admin
-    "unfold.contrib.filters",  # optional, if special filters are needed
-    "unfold.contrib.inlines",  # optional, if special inlines are needed
-    "unfold.contrib.import_export",  # optional, if django-import-export package is used
-    "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
+    # "unfold",  # before django.contrib.admin
+    # "unfold.contrib.filters",  # optional, if special filters are needed
+    # "unfold.contrib.inlines",  # optional, if special inlines are needed
+    # "unfold.contrib.import_export",  # optional, if django-import-export package is used
+    # "unfold.contrib.guardian",  # optional, if django-guardian package is used
+    # "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
     'rest_framework',
     'behave_django',
     'rest_framework_simplejwt',
@@ -87,7 +87,12 @@ MIDDLEWARE = [
     
     # 🔐 Seguridad
     'django.middleware.security.SecurityMiddleware',
-    
+
+       # 🏢 Detectar tenant lo antes posible
+    'apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware',
+    'apps.tenant.middlewares.tenant_admin_current_app_middleware.TenantAdminCurrentAppMiddleware',
+    #'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
+   
     # 📦 Ahora sí sesiones, autenticación, auditoría
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -99,22 +104,34 @@ MIDDLEWARE = [
     # 🕵️ EasyAudit al final (opcional)
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
 ]
-""" 
+
 LOGGING = {
     'version': 1,
+    'disable_existing_loggers': False,
     'handlers': {
         'console': {
             'class': 'logging.StreamHandler',
         },
     },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
     'loggers': {
-        'django.db.backends': {
-            'level': 'DEBUG',
+        'django': {
             'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'apps.tenant': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+            'propagate': False,
         },
     },
 }
 
+""" 
 AUTHENTICATION_BACKENDS = [
     'apps.tenant.backends.tenant_auth.TenantAuthBackend',  
     'django.contrib.auth.backends.ModelBackend',  #
@@ -257,53 +274,53 @@ SWAGGER_SETTINGS = {
 }
 
 
-UNFOLD = {
-    "SITE_TITLE": "LUBRE-SRL",
-    "SITE_HEADER": "Appears in sidebar at the top",
-    "SITE_URL": "/",
-    "SITE_ICON": {
-        "light": lambda request: static("icon-light.svg"),  # light mode
-        "dark": lambda request: static("icon-dark.svg"),  # dark mode
-    },
-    #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
-    "SITE_LOGO": {
-        "light": lambda request: static("logo-light.svg"),  # light mode
-        "dark": lambda request: static("logo-dark.svg"),  # dark mode
-    },
-    "SITE_SYMBOL": "speed",  # symbol from icon set
-    "SITE_FAVICONS": [
-        {
-            "rel": "icon",
-            "sizes": "32x32",
-            "type": "image/svg+xml",
-            "href": lambda request: static("favicon.svg"),
-        },
-    ],
-}
+# """ UNFOLD = {
+#     "SITE_TITLE": "PANEL ADMIN",
+#     "SITE_HEADER": "Appears in sidebar at the top",
+#     "SITE_URL": "/",
+#     "SITE_ICON": {
+#         "light": lambda request: static("icon-light.svg"),  # light mode
+#         "dark": lambda request: static("icon-dark.svg"),  # dark mode
+#     },
+#     #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
+#     "SITE_LOGO": {
+#         "light": lambda request: static("logo-light.svg"),  # light mode
+#         "dark": lambda request: static("logo-dark.svg"),  # dark mode
+#     },
+#     "SITE_SYMBOL": "speed",  # symbol from icon set
+#     "SITE_FAVICONS": [
+#         {
+#             "rel": "icon",
+#             "sizes": "32x32",
+#             "type": "image/svg+xml",
+#             "href": lambda request: static("favicon.svg"),
+#         },
+#     ],
+# }
 
-def dashboard_callback(request, context):
-    """
-    Callback to prepare custom variables for index template which is used as dashboard
-    template. It can be overridden in application by creating custom admin/index.html.
-    """
-    context.update(
-        {
-            "sample": "example",  # this will be injected into templates/admin/index.html
-        }
-    )
-    return context
-
-
-def environment_callback(request):
-    """
-    Callback has to return a list of two values represeting text value and the color
-    type of the label displayed in top right corner.
-    """
-    return ["Production", "danger"] # info, danger, warning, success
+# def dashboard_callback(request, context):
+#     """
+#     Callback to prepare custom variables for index template which is used as dashboard
+#     template. It can be overridden in application by creating custom admin/index.html.
+#     """
+#     context.update(
+#         {
+#             "sample": "example",  # this will be injected into templates/admin/index.html
+#         }
+#     )
+#     return context
 
 
-def badge_callback(request):
-    return 3
+# def environment_callback(request):
+#     """
+#     Callback has to return a list of two values represeting text value and the color
+#     type of the label displayed in top right corner.
+#     """
+#     return ["Production", "danger"] # info, danger, warning, success
 
-def permission_callback(request):
-    return request.user.has_perm("api.change_model")
+
+# def badge_callback(request):
+#     return 3
+
+# def permission_callback(request):
+#     return request.user.has_perm("api.change_model") """

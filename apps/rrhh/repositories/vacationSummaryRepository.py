@@ -1,18 +1,19 @@
 from apps.rrhh.models.vacationSummary import VacationSummary
+from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 class VacationSummaryRepository:
     
     @staticmethod
     def get_all():
-        return VacationSummary.objects.all()
+        return VacationSummary.objects.using(getCurrentTenant()).all()
     
     @staticmethod
     def get_active_contracts():
-        return VacationSummary.contract.objects.filter(is_active=True)
+        return VacationSummary.contract.objects.using(getCurrentTenant()).filter(is_active=True)
 
     @staticmethod
     def update_or_create_summary(employee, period, total_days):
-        return VacationSummary.objects.update_or_create(
+        return VacationSummary.objects.using(getCurrentTenant()).update_or_create(
             employee=employee,
             period=period,
             defaults={

@@ -1,5 +1,6 @@
 import os
 import sys
+import logging
 
 def main():
     """Run administrative tasks."""
@@ -9,7 +10,8 @@ def main():
         import django
         django.setup() 
 
-        from apps.tenant.utils.dynamic_databases_util import loadDynamicDatabases
+        # ✅ Cargar bases de datos dinámicas una vez que Django está listo
+        from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
         loadDynamicDatabases()
 
     except ImportError as exc:

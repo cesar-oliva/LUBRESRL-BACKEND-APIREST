@@ -1,11 +1,10 @@
 from django.db import models
 from apps.abstract.models.audit import Audit
-from apps.tenant.utils.crypto_util import encrypt_value, decrypt_value  
-from apps.tenant.utils.tenant_context import get_current_tenant, set_current_tenant
+from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 class TenantQuerySet(models.QuerySet):
     def for_current_tenant(self):
-        tenant = get_current_tenant()
+        tenant = getCurrentTenant()
         return self.filter(tenant_db=tenant)
 
 class Tenant(Audit):
