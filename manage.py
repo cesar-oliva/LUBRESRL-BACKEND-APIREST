@@ -9,10 +9,11 @@ def main():
         from django.core.management import execute_from_command_line
         import django
         django.setup() 
-
-        # ✅ Cargar bases de datos dinámicas una vez que Django está listo
-        from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
-        loadDynamicDatabases()
+        
+         # Solo ejecuta loadDynamicDatabases si el comando es 'runserver'
+        if len(sys.argv) > 1 and sys.argv[1] == 'runserver':
+            from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+            loadDynamicDatabases()
 
     except ImportError as exc:
         raise ImportError(

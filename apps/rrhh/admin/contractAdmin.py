@@ -17,7 +17,7 @@ class WorkstationRotationInlineContract(StackedInline):
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin):
     resource_classes = [ContractResource]
     inlines = [WorkstationRotationInlineContract]
-    list_display = ('number_file','enterprise','type_contract','image_preview','cuil','full_name','employment_agreement','antique','is_active')
+    list_display = ('number_file','type_contract','image_preview','cuil','full_name','employment_agreement','antique','is_active')
     search_fields = ('employee__first_name','employee__last_name','employee__cuil',) 
     list_per_page = 10 
     ordering = ('id',)

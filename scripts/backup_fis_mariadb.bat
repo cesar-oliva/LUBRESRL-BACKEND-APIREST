@@ -7,22 +7,12 @@ set MYSQL_PASSWORD=Lubresrl
 
 set NETWORK_DIR=\\192.168.1.254\archivos\coliva\Backups\Backup_MariaDb
 set LOCAL_DIR=C:\Backup-Projects
-set LOG_DIR=%NETWORK_DIR%\logs
 set TEMP_DIR=C:\BackupTemp
+set LOG_DIR=%NETWORK_DIR%\logs
 
-REM === Obtener fecha y hora ===
-for /f "tokens=1-3 delims=/" %%a in ("%date%") do (
-    set YYYY=%%c
-    set MM=%%a
-    set DD=%%b
-)
+REM === Obtener fecha y hora (formato robusto con PowerShell) ===
+for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmm"') do set TIMESTAMP=%%i
 
-for /f "tokens=1-2 delims=:" %%a in ("%time%") do (
-    set HH=%%a
-    set MIN=%%b
-)
-
-set TIMESTAMP=%YYYY%%MM%%DD%_%HH%%MIN%
 set TEMP_BACKUP_PATH=%TEMP_DIR%\backup_%TIMESTAMP%
 set LOG_FILE=%LOG_DIR%\backup_%TIMESTAMP%.log
 set NETWORK_ZIP_PATH=%NETWORK_DIR%\backup_%TIMESTAMP%.zip
@@ -36,7 +26,13 @@ if not exist "%TEMP_DIR%" mkdir "%TEMP_DIR%"
 
 REM === Eliminar archivos .zip antiguos (más de 7 días) ===
 echo Limpiando respaldos viejos >> "%LOG_FILE%"
-forfiles /p "%NETWORK_DIR%" /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo de red: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
+
+REM === Mapear unidad de red temporal para forfiles ===
+net use Z: "%NETWORK_DIR%" >nul 2>&1
+
+forfiles /p Z:\ /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo de red: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
+net use Z: /delete >nul 2>&1
+
 forfiles /p "%LOCAL_DIR%" /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo local: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
 
 REM === Backup físico con mariadb-backup ===
@@ -47,20 +43,28 @@ echo Iniciando backup físico en %TEMP_BACKUP_PATH% >> "%LOG_FILE%"
   --user=%MYSQL_USER% ^
   --password=%MYSQL_PASSWORD% >> "%LOG_FILE%" 2>&1
 
-if %ERRORLEVEL% NEQ 0 (
+if !ERRORLEVEL! NEQ 0 (
     echo ERROR: Backup físico falló. Revisa el log en %LOG_FILE%
 ) else (
     echo Backup físico completado exitosamente >> "%LOG_FILE%"
 
-    REM Comprimir para red
+    REM === Comprimir para red ===
     powershell -Command "Compress-Archive -Path '%TEMP_BACKUP_PATH%\*' -DestinationPath '%NETWORK_ZIP_PATH%'" >> "%LOG_FILE%" 2>&1
-    echo Backup físico comprimido en red: %NETWORK_ZIP_PATH% >> "%LOG_FILE%"
+    if exist "%NETWORK_ZIP_PATH%" (
+        echo Backup físico comprimido en red: %NETWORK_ZIP_PATH% >> "%LOG_FILE%"
+    ) else (
+        echo ERROR: Falló la compresión en red >> "%LOG_FILE%"
+    )
 
-    REM Comprimir para local
+    REM === Comprimir para local ===
     powershell -Command "Compress-Archive -Path '%TEMP_BACKUP_PATH%\*' -DestinationPath '%LOCAL_ZIP_PATH%'" >> "%LOG_FILE%" 2>&1
-    echo Backup físico comprimido local: %LOCAL_ZIP_PATH% >> "%LOG_FILE%"
+    if exist "%LOCAL_ZIP_PATH%" (
+        echo Backup físico comprimido local: %LOCAL_ZIP_PATH% >> "%LOG_FILE%"
+    ) else (
+        echo ERROR: Falló la compresión local >> "%LOG_FILE%"
+    )
 
-    REM Limpiar temporales
+    REM === Limpiar temporales ===
     rmdir /S /Q "%TEMP_BACKUP_PATH%"
 )
 

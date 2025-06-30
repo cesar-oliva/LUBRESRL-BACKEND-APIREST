@@ -69,8 +69,8 @@ THIRD_PARTY_APPS = [
 
 # Aplicaciones propias del proyecto
 LOCAL_APPS = [
-    'apps.common',
     'apps.tenant',
+    'apps.common',
     'apps.enterprise',
     'apps.rrhh',
     'apps.training',

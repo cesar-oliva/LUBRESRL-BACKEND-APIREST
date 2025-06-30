@@ -3,6 +3,16 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+APPS_ON_DEFAULT = [
+    'auth', 'contenttypes', 'sessions', 'admin',
+    'tenant', 'easyaudit'
+]
+
+APPS_ON_TENANTS = [
+    'auth', 'contenttypes', 'sessions', 'admin',
+    'common', 'enterprise', 'rrhh',
+    'sma', 'training', 'easyaudit'
+]
 
 class TenantRouter:
     def db_for_read(self, model, **hints):
@@ -27,14 +37,7 @@ class TenantRouter:
         
         # Migraciones solo en la base de datos correspondiente
         if db == 'default':
-            return app_label in [
-                'auth', 'contenttypes', 'sessions', 'admin',
-                'abstract', 'tenant', 'easyaudit'
-            ]
+            return app_label in APPS_ON_DEFAULT
         else:
             # En otras bases de datos (tenants)
-            return app_label in [
-                'auth', 'contenttypes', 'sessions', 'admin',
-                'common', 'abstract', 'rrhh', 'enterprise',
-                'sma', 'training', 'easyaudit'
-            ]
+            return app_label in APPS_ON_TENANTS

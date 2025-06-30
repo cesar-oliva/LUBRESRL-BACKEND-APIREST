@@ -21,7 +21,6 @@ class Contract(Audit):
         cadena = (self.id)
         return str(cadena)
     
-    enterprise = models.ForeignKey(Enterprise, on_delete=models.CASCADE, verbose_name='empresa',blank=True, null=True)
     employee = models.ForeignKey(Employee, on_delete=models.CASCADE, verbose_name='empleado',blank=True, null=True)
     type_contract = models.ForeignKey(TypeOfContract, on_delete=models.CASCADE, verbose_name='tipo de contrato')
     employment_agreement = models.ForeignKey(EmploymentAgreement, on_delete=models.CASCADE,verbose_name='convenio de trabajo')

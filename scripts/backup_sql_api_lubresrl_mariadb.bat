@@ -11,19 +11,9 @@ set LOCAL_DIR=C:\Backup-Projects
 set LOG_DIR=%NETWORK_DIR%\logs
 set TEMP_DIR=C:\BackupTemp
 
-REM === Fecha y hora ===
-for /f "tokens=1-3 delims=/" %%a in ("%date%") do (
-    set YYYY=%%c
-    set MM=%%a
-    set DD=%%b
-)
+REM === Obtener fecha/hora con PowerShell para evitar errores de formato ===
+for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmm"') do set TIMESTAMP=%%i
 
-for /f "tokens=1-2 delims=:" %%a in ("%time%") do (
-    set HH=%%a
-    set MIN=%%b
-)
-
-set TIMESTAMP=%YYYY%%MM%%DD%_%HH%%MIN%
 set DUMP_DIR=%TEMP_DIR%\sql_%DATABASE_NAME%_%TIMESTAMP%
 set LOG_FILE=%LOG_DIR%\dump_%DATABASE_NAME%_%TIMESTAMP%.log
 set NETWORK_ZIP=%NETWORK_DIR%\dump_%DATABASE_NAME%_%TIMESTAMP%.zip
@@ -37,7 +27,13 @@ if not exist "%TEMP_DIR%" mkdir "%TEMP_DIR%"
 
 REM === Eliminar respaldos antiguos (.zip > 7 días) ===
 echo Limpiando respaldos antiguos... >> "%LOG_FILE%"
-forfiles /p "%NETWORK_DIR%" /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo de red: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
+
+REM --- Mapear unidad de red para poder usar forfiles ---
+net use Z: "%NETWORK_DIR%" >nul 2>&1
+
+forfiles /p Z:\ /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo de red: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
+net use Z: /delete >nul 2>&1
+
 forfiles /p "%LOCAL_DIR%" /m "*.zip" /d -7 /c "cmd /c echo Eliminando archivo local: @file && del /f /q @path" >> "%LOG_FILE%" 2>&1
 
 REM === Iniciar el dump ===

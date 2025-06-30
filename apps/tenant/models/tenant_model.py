@@ -12,14 +12,14 @@ class Tenant(Audit):
         
         app_label = 'tenant'
         verbose_name = 'tenant'
-        verbose_name_plural = 'Companies'
+        verbose_name_plural = 'tenants'
         ordering = ['cuit',]
 
     def __str__(self):
-        return f"{self.name}"
+        return f"{self.company}"
 
     cuit = models.CharField(primary_key=True, verbose_name='cuit', editable=True, max_length=11)
-    name = models.CharField(max_length=190, blank=False, null=False, verbose_name='nombre')
+    company = models.CharField(max_length=190, blank=False, null=False, verbose_name='compania')
     db_alias = models.CharField(max_length=100, unique=True, null=True, blank=True)
     db_name = models.CharField(max_length=100, null=True, blank=True) 
     db_user = models.CharField(max_length=100, null=True, blank=True)

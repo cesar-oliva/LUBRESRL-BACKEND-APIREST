@@ -1,4 +1,5 @@
 import logging
+import sys
 from django.core.cache import cache
 from django.db import connections
 from apps.tenant.models.tenant_model import Tenant
@@ -6,6 +7,11 @@ from apps.tenant.models.tenant_model import Tenant
 logger = logging.getLogger(__name__)
 
 def loadDynamicDatabases(force_reload=False):
+    # Evitar ejecutar si estamos haciendo makemigrations o migrate
+    if any(cmd in sys.argv for cmd in ['makemigrations', 'migrate']):
+        logger.debug("[DYNAMIC] Evitando carga dinámica en migraciones.")
+        return
+    
     if cache.get("dynamic_dbs_loaded") and not force_reload:
         logger.debug("[DYNAMIC] DBs ya cargadas, se omite recarga.")
         return
@@ -38,4 +44,4 @@ def loadDynamicDatabases(force_reload=False):
 
         cache.set("dynamic_dbs_loaded", True, timeout=300)
     except Exception as e:
-        logger.error("[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e)
+        logger.error("[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e) 
