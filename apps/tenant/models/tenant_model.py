@@ -1,5 +1,5 @@
 from django.db import models
-from apps.abstract.models.audit import Audit
+from apps.abstract.models.audit_model import Audit
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 class TenantQuerySet(models.QuerySet):

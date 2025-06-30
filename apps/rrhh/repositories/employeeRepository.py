@@ -1,4 +1,4 @@
-from apps.rrhh.models.employee import Employee
+from apps.rrhh.models.employee_model import Employee
 from django.db.models import QuerySet
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 

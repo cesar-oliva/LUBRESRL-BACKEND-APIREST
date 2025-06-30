@@ -1,5 +1,5 @@
 from datetime import date
-from apps.rrhh.models.contract import Contract
+from apps.rrhh.models.contract_model import Contract
 from apps.rrhh.services.vacationCalculatorService import StandardVacationCalculator
 from apps.rrhh.repositories.vacationSummaryRepository import VacationSummaryRepository
 from django.utils.html import format_html

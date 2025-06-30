@@ -1,6 +1,6 @@
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from apps.rrhh.resources.vacationTrip import VacationTripResource
+from apps.rrhh.resources.vacation_trip_resource import VacationTripResource
 
 
 class VacationTripAdmin(ImportExportModelAdmin, ModelAdmin):

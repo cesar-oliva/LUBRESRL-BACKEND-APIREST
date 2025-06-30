@@ -1,4 +1,4 @@
-from apps.rrhh.models.employmentAgreement import EmploymentAgreement
+from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
 from django.db.models import Count
 from datetime import date
 from apps.tenant.utils.tenant_context_util import getCurrentTenant

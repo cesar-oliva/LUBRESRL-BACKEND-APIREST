@@ -1,13 +1,13 @@
 from django.urls import path, include
 from rest_framework import routers
-from apps.rrhh.views.employeeViewSet import EmployeeViewSet
-from apps.rrhh.views.contractViewSet import ContractViewSet
-from apps.rrhh.views.typeOfContractViewSet import TypeOfContractViewSet
-from apps.rrhh.views.socialSecurityViewSet import SocialSecurityViewSet
-from apps.rrhh.views.employmentAgreementViewSet import EmploymentAgreementViewSet
-from apps.rrhh.views.vacationTripViewSet import VacationTripViewSet
-from apps.rrhh.views.vacationSummaryViewSet import VacationSummaryViewSet
-from apps.rrhh.views.dashboardViewSet import DashboardViewSet
+from apps.rrhh.views.employee_view_set_view import EmployeeViewSet
+from apps.rrhh.views.contract_view_set_view import ContractViewSet
+from apps.rrhh.views.type_of_contract_view_set_view import TypeOfContractViewSet
+from apps.rrhh.views.social_security_view_set_view import SocialSecurityViewSet
+from apps.rrhh.views.employment_agreement_view_set_view import EmploymentAgreementViewSet
+from apps.rrhh.views.vacation_trip_view_set_view import VacationTripViewSet
+from apps.rrhh.views.vacation_summary_view_set_view import VacationSummaryViewSet
+from apps.rrhh.views.dashboard_view_set_view import DashboardViewSet
 
 
 

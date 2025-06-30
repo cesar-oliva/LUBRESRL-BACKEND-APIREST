@@ -1,9 +1,9 @@
 from django.urls import path, include
 from rest_framework import routers
-from apps.enterprise.views.department import DepartmentViewSet
-from apps.enterprise.views.workstation import WorkstationViewSet
-from apps.enterprise.views.workstationRotation import WorkstationRotationViewSet
-from apps.enterprise.views.businessUnit import BusinessUnitViewSet
+from apps.enterprise.views.department_view import DepartmentViewSet
+from apps.enterprise.views.workstation_view import WorkstationViewSet
+from apps.enterprise.views.workstation_rotation_view import WorkstationRotationViewSet
+from apps.enterprise.views.business_unit_view import BusinessUnitViewSet
 
 
 router = routers.DefaultRouter()

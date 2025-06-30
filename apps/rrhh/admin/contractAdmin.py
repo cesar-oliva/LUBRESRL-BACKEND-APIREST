@@ -1,12 +1,12 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline
-from apps.enterprise.models.workstationRotation import WorkstationRotation
-from apps.rrhh.resources.contract import ContractResource
+from apps.enterprise.models.workstation_rotation_model import WorkstationRotation
+from apps.rrhh.resources.contract_resource import ContractResource
 from apps.rrhh.admin.mixinsAdmin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
 from apps.rrhh.utils.simpleListFilterUtil import IsActiveFilter
 from apps.rrhh.services.contractService import ContractService
-from apps.rrhh.models.contract import Contract
+from apps.rrhh.models.contract_model import Contract
 
 class WorkstationRotationInlineContract(StackedInline):
     model = WorkstationRotation

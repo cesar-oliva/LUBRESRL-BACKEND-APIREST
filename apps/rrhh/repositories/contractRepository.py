@@ -1,4 +1,4 @@
-from apps.rrhh.models.contract import Contract
+from apps.rrhh.models.contract_model import Contract
 from django.db import models
 from django.utils import timezone
 from datetime import date

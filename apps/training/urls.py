@@ -1,9 +1,9 @@
 from django.urls import path, include
 from rest_framework import routers
-from apps.training.views.course import CourseViewSet
-from apps.training.views.trainer import TrainerViewSet
-from apps.training.views.courseTrainer import CourseTrainerViewSet
-from apps.training.views.courseTrainerEmployee import CourseTrainerEmployeeViewSet
+from apps.training.views.course_view import CourseViewSet
+from apps.training.views.trainer_view import TrainerViewSet
+from apps.training.views.course_trainer_view import CourseTrainerViewSet
+from apps.training.views.course_trainer_employee_view import CourseTrainerEmployeeViewSet
 
 router = routers.DefaultRouter()
 router.register(r'course',CourseViewSet)

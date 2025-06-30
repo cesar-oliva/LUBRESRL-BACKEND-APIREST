@@ -1,4 +1,4 @@
-from apps.rrhh.models.vacationSummary import VacationSummary
+from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 class VacationSummaryRepository:
