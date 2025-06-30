@@ -1,5 +1,6 @@
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 import logging
+
 logger = logging.getLogger(__name__)
 
 
@@ -14,19 +15,26 @@ class TenantRouter:
         logger.debug(f"[Router] db_for_write: tenant_db={tenant_db} model={model.__name__}")
         return tenant_db
 
-    def allow_relation(self, db_obj1, db_obj2, **hints):
-        if db_obj1._state.db and db_obj2._state.db:
-            return db_obj1._state.db == db_obj2._state.db
-        logger.debug(f"[Router] allow_relation: db_obj1={db_obj1} db_obj2={db_obj2}")
-        return None
+    def allow_relation(self, obj1, obj2, **hints):
+        db1 = obj1._state.db
+        db2 = obj2._state.db
+        allow = db1 == db2
+        logger.debug(f"[Router] allow_relation: {db1} <-> {db2} => {allow}")
+        return allow
 
     def allow_migrate(self, db, app_label, model_name=None, **hints):
-        tenant_db = getCurrentTenant()
-        logger.debug(f"[Router] allow_migrate: db={db} app_label={app_label}")
+        logger.debug(f"[Router] allow_migrate: db={db}, app_label={app_label}, model={model_name}")
+        
+        # Migraciones solo en la base de datos correspondiente
         if db == 'default':
-            return app_label in ['auth', 'contenttypes', 'sessions', 'admin', 'abstract', 'tenant', 'easyaudit']
+            return app_label in [
+                'auth', 'contenttypes', 'sessions', 'admin',
+                'abstract', 'tenant', 'easyaudit'
+            ]
         else:
-            return app_label in ['auth', 'contenttypes', 'sessions', 'admin', 'common', 'abstract', 'rrhh', 'enterprise', 'sma', 'training', 'easyaudit']
-        return False 
-
-
+            # En otras bases de datos (tenants)
+            return app_label in [
+                'auth', 'contenttypes', 'sessions', 'admin',
+                'common', 'abstract', 'rrhh', 'enterprise',
+                'sma', 'training', 'easyaudit'
+            ]

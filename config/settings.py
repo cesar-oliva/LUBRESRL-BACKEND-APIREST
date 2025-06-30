@@ -36,9 +36,8 @@ SECRET_KEY = 'django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.localhost','lubresrl.localhost',]
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','192.168.20.253','intrasrl.localhost','lubresrl.localhost']
 
-LOGIN_URL = '/<tenant>/admin/login/'
 SESSION_COOKIE_PATH = '/'
 
 # Aplicaciones de Django predeterminadas
@@ -90,7 +89,7 @@ MIDDLEWARE = [
 
        # 🏢 Detectar tenant lo antes posible
     'apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware',
-    'apps.tenant.middlewares.tenant_admin_current_app_middleware.TenantAdminCurrentAppMiddleware',
+    #'apps.tenant.middlewares.tenant_admin_current_app_middleware.TenantAdminCurrentAppMiddleware',
     #'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
    
     # 📦 Ahora sí sesiones, autenticación, auditoría
