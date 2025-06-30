@@ -1,8 +1,11 @@
-from django.contrib.auth.models import User, Group
-from django.contrib.auth.admin import UserAdmin, GroupAdmin
-from apps.tenant.admin.admin_sites import tenant_admin_site
-from apps.rrhh.admin.employeeAdmin import EmployeeAdmin
+from django.contrib import admin
+from apps.tenant.models.tenant_model import Tenant
+from apps.tenant.admin.tenant_admin import TenantAdmin 
 
+def safe_register(model, admin_class):
+    try:
+        admin.site.register(model, admin_class)
+    except admin.sites.AlreadyRegistered:
+        pass
 
-
-# Registra también tus modelos de las apps de tenant (rrhh, sma, etc.)
+safe_register(Tenant, TenantAdmin)

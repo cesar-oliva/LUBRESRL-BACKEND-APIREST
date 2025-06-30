@@ -36,7 +36,7 @@ SECRET_KEY = 'django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','192.168.20.253','intrasrl.localhost','lubresrl.localhost']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.localhost','lubresrl.localhost']
 
 SESSION_COOKIE_PATH = '/'
 
@@ -52,12 +52,12 @@ DJANGO_APPS = [
 
 # Aplicaciones de terceros
 THIRD_PARTY_APPS = [
-    # "unfold",  # before django.contrib.admin
-    # "unfold.contrib.filters",  # optional, if special filters are needed
-    # "unfold.contrib.inlines",  # optional, if special inlines are needed
-    # "unfold.contrib.import_export",  # optional, if django-import-export package is used
-    # "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    # "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
+    "unfold",  # before django.contrib.admin
+    "unfold.contrib.filters",  # optional, if special filters are needed
+    "unfold.contrib.inlines",  # optional, if special inlines are needed
+    "unfold.contrib.import_export",  # optional, if django-import-export package is used
+    "unfold.contrib.guardian",  # optional, if django-guardian package is used
+    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
     'rest_framework',
     'behave_django',
     'rest_framework_simplejwt',
@@ -89,8 +89,6 @@ MIDDLEWARE = [
 
        # 🏢 Detectar tenant lo antes posible
     'apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware',
-    #'apps.tenant.middlewares.tenant_admin_current_app_middleware.TenantAdminCurrentAppMiddleware',
-    #'apps.tenant.middlewares.db_selector_middleware.DatabaseSelectorMiddleware',
    
     # 📦 Ahora sí sesiones, autenticación, auditoría
     'django.contrib.sessions.middleware.SessionMiddleware',
