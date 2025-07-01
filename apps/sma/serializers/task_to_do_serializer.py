@@ -6,7 +6,7 @@ class SerializerTaskToDo(serializers.ModelSerializer):
     
     class Meta:
         model = TaskToDo
-        fields = ['']
+        fields = '__all__'
         depth = 2 # indica que debe mostrar las relaciones
         
     

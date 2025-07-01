@@ -6,7 +6,7 @@ class SerializerExecutionControl(serializers.ModelSerializer):
     
     class Meta:
         model = ExecutionControl
-        fields = ['']
+        fields = '__all__'
         depth = 2 # indica que debe mostrar las relaciones
         
     

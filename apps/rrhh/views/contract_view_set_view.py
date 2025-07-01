@@ -72,8 +72,8 @@ class ContractViewSet(viewsets.ModelViewSet):
         data = ContractService.get_contract_count_by_status()
         return Response(data)
     
-    """ http://192.168.20.253:8084/api/rrhh/contracts/active_contracts/
-        http://192.168.20.253:8084/api/rrhh/contracts/by_type/?type_id=1 
-        http://192.168.20.253:8084/api/rrhh/contracts/active_between/?start=2024-01-01&end=2024-12-31
-        http://192.168.20.253:8084/api/rrhh/contracts/count_by_status/
+    """ http://lubresrl.localhost/:8084/api/rrhh/contracts/active_contracts/
+        http://lubresrl.localhost/:8084/api/rrhh/contracts/by_type/?type_id=1 
+        http://lubresrl.localhost/:8084/api/rrhh/contracts/active_between/?start=2024-01-01&end=2024-12-31
+        http://lubresrl.localhost/:8084/api/rrhh/contracts/count_by_status/
     """

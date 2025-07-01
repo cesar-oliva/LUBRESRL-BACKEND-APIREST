@@ -23,4 +23,5 @@ router.register(r'vacationSummary', VacationSummaryViewSet, basename='vacation-s
 
 urlpatterns =[
     path('',include(router.urls))
+    
 ]

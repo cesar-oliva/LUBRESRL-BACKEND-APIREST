@@ -6,7 +6,7 @@ class SerializerContract(serializers.ModelSerializer):
     
     class Meta:
         model = Contract
-        fields = ['company','employee','type_contract','employment_agreement','social_security','start_date','end_date','is_active']
+        fields = ['employee','type_contract','employment_agreement','social_security','start_date','end_date','is_active']
         depth = 3 # indica que debe mostrar las relaciones
         
     
