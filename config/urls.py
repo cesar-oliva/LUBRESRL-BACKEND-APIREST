@@ -10,7 +10,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 schema_view = get_schema_view(
    openapi.Info(
-      title="Lubresrl API",
+      title="SARHA API",
       default_version='v1',
       description="Documentación de la API de RRHH y contratos",
       terms_of_service="https://www.lubresrl.com/terms/",
@@ -25,6 +25,7 @@ schema_view = get_schema_view(
 urlpatterns = [
     path('', lambda request: redirect('/admin/', permanent=False)),
     path('admin/', admin.site.urls),
+    path('', include('apps.sma.urls')),
     # Api
     path('api/setting/', include('common.urls')),
     path('api/tenant/', include('tenant.urls')),

@@ -13,7 +13,7 @@ class WorkstationRotationInlineContract(StackedInline):
     extra = 0
     fk_name = 'contract'
 
-#@admin.register(Contract, site=tenant_admin_site)
+
 class ContractAdmin(ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin):
     resource_classes = [ContractResource]
     inlines = [WorkstationRotationInlineContract]

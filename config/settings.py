@@ -36,7 +36,7 @@ SECRET_KEY = 'django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.localhost','lubresrl.localhost']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.local','lubresrl.local','::1']
 
 SESSION_COOKIE_PATH = '/'
 
