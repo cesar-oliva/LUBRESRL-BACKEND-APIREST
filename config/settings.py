@@ -65,6 +65,7 @@ THIRD_PARTY_APPS = [
     'drf_yasg',
     'easyaudit',  
     'corsheaders', 
+    'django_static_fontawesome',
 ]
 
 # Aplicaciones propias del proyecto
@@ -232,7 +233,7 @@ SECURE_CROSS_ORIGIN_OPENER_POLICY = None
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR,"static"),
 ]
@@ -271,29 +272,32 @@ SWAGGER_SETTINGS = {
 }
 
 
-# """ UNFOLD = {
-#     "SITE_TITLE": "PANEL ADMIN",
-#     "SITE_HEADER": "Appears in sidebar at the top",
-#     "SITE_URL": "/",
-#     "SITE_ICON": {
-#         "light": lambda request: static("icon-light.svg"),  # light mode
-#         "dark": lambda request: static("icon-dark.svg"),  # dark mode
-#     },
-#     #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
-#     "SITE_LOGO": {
-#         "light": lambda request: static("logo-light.svg"),  # light mode
-#         "dark": lambda request: static("logo-dark.svg"),  # dark mode
-#     },
-#     "SITE_SYMBOL": "speed",  # symbol from icon set
-#     "SITE_FAVICONS": [
-#         {
-#             "rel": "icon",
-#             "sizes": "32x32",
-#             "type": "image/svg+xml",
-#             "href": lambda request: static("favicon.svg"),
-#         },
-#     ],
-# }
+UNFOLD = {
+    "SITE_TITLE": "PANEL ADMIN",
+    "SITE_HEADER": "Appears in sidebar at the top",
+    "SITE_URL": "/",
+    "SITE_ICON": {
+        "light": lambda request: static("icon-light.svg"),  # light mode
+        "dark": lambda request: static("icon-dark.svg"),  # dark mode
+    },
+    #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
+    "SITE_LOGO": {
+        "light": lambda request: static("logo-light.svg"),  # light mode
+        "dark": lambda request: static("logo-dark.svg"),  # dark mode
+    },
+    "SITE_SYMBOL": "speed",  # symbol from icon set
+    "SITE_FAVICONS": [
+        {
+            "rel": "icon",
+            "sizes": "32x32",
+            "type": "image/svg+xml",
+            "href": lambda request: static("favicon.svg"),
+        },
+    ],
+    "INCLUDE_CDN_CSS": [
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",  # o el que prefieras
+    ]
+}
 
 # def dashboard_callback(request, context):
 #     """

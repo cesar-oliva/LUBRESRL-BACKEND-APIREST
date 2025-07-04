@@ -7,8 +7,8 @@ from django.db import models
 class ExecutionControl(Audit):
     class Meta:
         app_label = 'sma'
-        verbose_name = 'execution_control'
-        verbose_name_plural = 'execution_controls'
+        verbose_name = 'execution control'
+        verbose_name_plural = 'execution controls'
         ordering = ['id']
     
     RESIDUAL_CHOICES = [

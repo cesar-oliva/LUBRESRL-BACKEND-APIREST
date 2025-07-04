@@ -15,10 +15,11 @@ class Requirement(Audit):
         return f"{self.code or '---'} - {self.description[:50]}"
 
     def is_from_iso(self):
-        return self.source and self.source.name == "ISO 45001"
+        return self.source.name
+        #return self.source and self.source.name == "ISO 45001"
     
     category = models.ForeignKey(RequirementCategory, on_delete=models.SET_NULL, null=True)
-    code = models.CharField(max_length=50, blank=True)  # Ej: "6.1.2"
+    code = models.CharField(max_length=50, blank=True)  
     description = models.TextField()
     source = models.ForeignKey(
         RequirementSource,

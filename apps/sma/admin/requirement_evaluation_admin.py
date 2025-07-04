@@ -2,10 +2,11 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from apps.sma.models.requirement_evaluation_model import RequirementEvaluation
-
+from apps.sma.resources.requirement_evaluation_resource import RequirementEvaluationResource
 
 @admin.register(RequirementEvaluation)
 class RequirementEvaluationAdmin(ImportExportModelAdmin, ModelAdmin):
+    resource_classes = [RequirementEvaluationResource]
     list_display = (
         'id',
         'requirement',
