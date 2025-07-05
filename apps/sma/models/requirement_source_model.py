@@ -1,7 +1,7 @@
 from django.db import models
 from apps.abstract.models.audit_model import Audit
 from apps.sma.models.authority_model import Authority
-from apps.sma.utils.file_upload import rename_pdf_with_guid
+from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from django.core.exceptions import ValidationError
 
 
@@ -18,7 +18,12 @@ class RequirementSource(Audit):
     name = models.CharField(max_length=100, unique=True)  
     description = models.TextField(blank=True)
     authority = models.ForeignKey(Authority, on_delete=models.CASCADE, null=True, related_name='sources')
-    pdf_file = models.FileField(upload_to=rename_pdf_with_guid, null=True, blank=True)
+    pdf_file = models.FileField(verbose_name='foto',
+                            upload_to=MediaPathBuilder(
+                            base_folder="documents",
+                            app_name="sma",
+                            allowed_extensions=["pdf"]
+                        ),null=True,blank=True)
 
     def clean(self):
         super().clean()

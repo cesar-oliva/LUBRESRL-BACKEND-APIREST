@@ -1,6 +1,6 @@
 from django.utils.html import format_html
 from datetime import datetime, date
-from apps.rrhh.utils.imageHelpersUtil import ImagePreview
+from apps.common.utils.image_preview_builder_util import ImagePreviewBuilder
 
 
 
@@ -12,8 +12,10 @@ class ImagePreviewMixin:
             image = obj.image
         elif hasattr(obj, "employee") and hasattr(obj.employee, "image"):
             image = obj.employee.image
-
-        return ImagePreview.get_image_preview(image)
+            
+        preview = ImagePreviewBuilder(width=80, height=80, alt_text="Foto de empleado")
+        return preview(image)
+    
 
     image_preview.short_description = 'Foto'
 
