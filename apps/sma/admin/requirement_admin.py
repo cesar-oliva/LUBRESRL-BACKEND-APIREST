@@ -10,20 +10,15 @@ from apps.sma.models.requirement_category_model import RequirementCategory
 class RequirementEvaluationInline(admin.TabularInline):
     model = RequirementEvaluation
     extra = 0
-    fields = ('compliance', 'justification', 'evaluation_date')
+    fields = ('process_area', 'evaluation_date')
     readonly_fields = ('creation_date', 'updated_date')
     show_change_link = True
-
+    
 
 @admin.register(Requirement)
 class RequirementAdmin(ImportExportModelAdmin, ModelAdmin):
-    list_display = ('id', 'name', 'responsible', 'area', 'is_active')
-    list_filter = ('is_active', 'area', 'responsible')
-    search_fields = ('name', 'requirement_category__name')
+    list_display = ('id', 'category', 'source','code', 'description', 'is_active')
+    list_filter = ('is_active', 'category', 'source')
+    search_fields = ('source',)
     inlines = [RequirementEvaluationInline]
 
-
-@admin.register(RequirementCategory)
-class RequirementCategoryAdmin(ImportExportModelAdmin, ModelAdmin):
-    list_display = ('id', 'name', 'standard')
-    search_fields = ('name',)

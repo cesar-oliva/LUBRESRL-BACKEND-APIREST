@@ -19,7 +19,7 @@ class Requirement(Audit):
         #return self.source and self.source.name == "ISO 45001"
     
     category = models.ForeignKey(RequirementCategory, on_delete=models.SET_NULL, null=True)
-    code = models.CharField(max_length=50, blank=True)  
+    code = models.CharField(max_length=200, blank=True)  
     description = models.TextField()
     source = models.ForeignKey(
         RequirementSource,
