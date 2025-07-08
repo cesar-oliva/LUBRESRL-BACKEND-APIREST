@@ -3,14 +3,15 @@ from apps.abstract.models.audit_model import Audit
 
 from django.db import models
 
-class Authority(models.Model):
-    
-    class JurisdictionLevel(models.TextChoices):
+
+class JurisdictionLevel(models.TextChoices):
         NATIONAL = 'national', 'Nacional'
         PROVINCIAL = 'provincial', 'Provincial'
         MUNICIPAL = 'municipal', 'Municipal'
         INTERNATIONAL = 'international', 'Internacional'
-   
+        
+class Authority(Audit):
+    
     class Meta:
         verbose_name = "Authority"
         verbose_name_plural = "Authorities"

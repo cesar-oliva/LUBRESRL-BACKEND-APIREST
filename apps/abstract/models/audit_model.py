@@ -5,9 +5,9 @@ class Audit(models.Model):
     class Meta:
         abstract = True
         app_label = 'abstract'
-        verbose_name = 'Audit'
-        verbose_name_plural = 'Audits'
+        verbose_name = 'audit'
+        verbose_name_plural = 'audits'
     
-    creation_date = models.DateTimeField(auto_now=True) # se registra una sola vez
-    updated_date = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    creation_date = models.DateTimeField(auto_now_add=True)  # ✅ se setea una sola vez al crear
+    updated_date = models.DateTimeField(auto_now=True)       # ✅ se actualiza cada vez que se guarda
     is_active = models.BooleanField(default=True)

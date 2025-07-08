@@ -12,8 +12,8 @@ class Person(Audit):
     class Meta:
         abstract = True
         app_label = 'abstract'
-        verbose_name = 'Person'
-        verbose_name_plural = 'Peoples'
+        verbose_name = 'person'
+        verbose_name_plural = 'peoples'
         ordering = ['dni',]
 
     def __str__(self):

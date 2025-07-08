@@ -2,7 +2,7 @@ from datetime import datetime
 from rest_framework import serializers
 from apps.sma.models.task_to_do_model import TaskToDo
 
-class SerializerTaskToDo(serializers.ModelSerializer):
+class TaskToDoSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = TaskToDo

@@ -18,7 +18,7 @@ class RequirementSource(Audit):
     name = models.CharField(max_length=100, unique=True)  
     description = models.TextField(blank=True)
     authority = models.ForeignKey(Authority, on_delete=models.CASCADE, null=True, related_name='sources')
-    pdf_file = models.FileField(verbose_name='foto',
+    pdf_file = models.FileField(verbose_name='fuente',
                             upload_to=MediaPathBuilder(
                             base_folder="documents",
                             app_name="sma",
