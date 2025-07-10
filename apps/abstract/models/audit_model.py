@@ -11,3 +11,7 @@ class Audit(models.Model):
     creation_date = models.DateTimeField(auto_now_add=True)  # ✅ se setea una sola vez al crear
     updated_date = models.DateTimeField(auto_now=True)       # ✅ se actualiza cada vez que se guarda
     is_active = models.BooleanField(default=True)
+    
+def delete(self, *args, **kwargs):
+        self.is_active = False
+        self.save()

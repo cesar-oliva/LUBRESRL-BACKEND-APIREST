@@ -2,6 +2,9 @@ from django.db import models
 from apps.enterprise.models.department_model import Department
 from apps.enterprise.models.department_business_unit_model import DepartmentBusinessUnit
 from apps.abstract.models.audit_model import Audit
+from datetime import date
+
+HYDRAULIC_VALID_YEARS = 1  # Puedes cambiar este valor según la norma
 
 class FireExtinguisherStatus(models.TextChoices):
     TO_UPDATE = 'TO_UPDATE', 'To Update' #actualizar
@@ -15,7 +18,7 @@ class FireExtinguisher(Audit):
         return f"{self.kind} - {self.serial_number} at {self.location}"
 
     class Meta:
-        ordering = ['expiration_date']
+        ordering = ['serial_number']
         
     kind = models.CharField(verbose_name='clase',max_length=20)  
     serial_number = models.CharField(verbose_name='serie',max_length=50)
@@ -28,11 +31,36 @@ class FireExtinguisher(Audit):
         verbose_name='Unidad/Departamento'
     )
     location = models.CharField(verbose_name='ubicación',max_length=100)  
-    hydraulic_test_date = models.DateField(verbose_name='Prueba Hidraulica')
-    expiration_date = models.DateField(verbose_name='vencimiento')
-    status = models.CharField(
-        verbose_name='estado',
-        max_length=30,
-        choices=FireExtinguisherStatus.choices,
-        default=FireExtinguisherStatus.TO_UPDATE
-    )
+    hydraulic_test_year = models.PositiveIntegerField(verbose_name='P.H.', null=True, blank=True)
+    
+    @property
+    def latest_inspection(self):
+        return self.inspections.order_by('-expiration_date').first()
+
+    @property
+    def status(self):
+        if not self.is_active:
+            return FireExtinguisherStatus.OUT_OF_SERVICE
+
+        current_year = date.today().year
+
+        if self.hydraulic_test_year:
+            years_since_test = current_year - self.hydraulic_test_year
+
+            if years_since_test > HYDRAULIC_VALID_YEARS:
+                return FireExtinguisherStatus.EXPIRED
+            elif years_since_test == HYDRAULIC_VALID_YEARS:
+                return FireExtinguisherStatus.TO_UPDATE
+
+        # Luego considera la inspección más reciente
+        inspection = self.latest_inspection
+        if inspection and inspection.expiration_date:
+            days_to_expire = (inspection.expiration_date - date.today()).days
+            if days_to_expire < 0:
+                return FireExtinguisherStatus.EXPIRED
+            elif days_to_expire <= 15:
+                return FireExtinguisherStatus.TO_UPDATE
+            else:
+                return FireExtinguisherStatus.VALID
+
+        return FireExtinguisherStatus.VALID

@@ -1,6 +1,7 @@
 from django.db import models
 from apps.abstract.models.audit_model import Audit
 from .fire_extinguisher_model import FireExtinguisher
+from apps.enterprise.models.supplier_model import Supplier
 
 
 class FireExtinguisherInspection(Audit):
@@ -9,15 +10,20 @@ class FireExtinguisherInspection(Audit):
         return f"{self.extinguisher.serial_number} - {self.result}"
 
     class Meta:
-        ordering = ['inspection_date']
+        ordering = ['supply']
         
     extinguisher = models.ForeignKey(
         FireExtinguisher,
         on_delete=models.CASCADE,
         related_name='inspections'
     )
-    inspection_date = models.DateField(verbose_name='reprueba',)
-    notes = models.TextField(verbose_name='detalle',blank=True, null=True)
+    supply = models.ForeignKey(
+        Supplier, 
+        on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name='proveedor'
+    )
+    notes = models.TextField(verbose_name='observaciones', max_length=200, blank=True, null=True)
     result = models.CharField(
         max_length=50,
         choices=[
@@ -25,3 +31,4 @@ class FireExtinguisherInspection(Audit):
             ('Requires Replacement', 'Requires Replacement'),
         ]
     )
+    expiration_date = models.DateField(verbose_name='vencimiento',blank=True, null=True)
