@@ -25,7 +25,7 @@ class VacationTripInline(StackedInline):
 class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationSummaryResource]
     inlines = [VacationTripInline]
-    list_display = ('contract','full_name','period','total_vacation_days','total_requested_days','in_progress_days', 'remaining_days')
+    list_display = ('contract','full_name','period','total_vacation_days','total_aproved_days','in_requests_days', 'remaining_days')
     list_filter = ('period',)
     list_per_page = 10 
     search_fields = ('period','contract__id', 'contract__employee__first_name','contract__employee__last_name',)
@@ -34,22 +34,17 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     def full_name(self, obj):
         return VacationSummaryService.get_employee_full_name(obj)
     full_name.short_description = 'Nombre completo'
-
-    def total_vacation_days(self, obj):
-        return VacationSummaryService.get_total_vacation_days(obj)
-    total_vacation_days.short_description = 'Días Vacaciones'
-
     
-    def total_requested_days(self, obj):
+    def total_aproved_days(self, obj):
         return VacationSummaryService.calculate_total_requested_days_aproved_html(obj)
-    total_requested_days.short_description = 'Días Tomados'
+    total_aproved_days.short_description = 'Días Tomados'
 
     def remaining_days(self, obj):
         return VacationSummaryService.calculate_remaining_days_html(obj)
     remaining_days.short_description = 'Días Pendientes'
     
-    def in_progress_days(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_pendding_html(obj)
-    in_progress_days.short_description = 'Días en curso'
+    def in_requests_days(self, obj):
+        return VacationSummaryService.calculate_total_requested_days_html(obj)
+    in_requests_days.short_description = 'Días Solicitados'
             
     

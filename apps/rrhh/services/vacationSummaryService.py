@@ -1,5 +1,5 @@
 from datetime import date
-from apps.rrhh.models.contract_model import Contract
+from datetime import datetime, timedelta
 from apps.rrhh.services.vacationCalculatorService import StandardVacationCalculator
 from apps.rrhh.repositories.vacationSummaryRepository import VacationSummaryRepository
 from django.utils.html import format_html
@@ -17,10 +17,6 @@ class VacationSummaryService:
         if today < date(year, 10, 1):
             return str(year - 1)
         return str(year)
-    
-    @staticmethod
-    def get_total_vacation_days(vacation_summary):
-        return getattr(vacation_summary, 'get_vacation_days', '-')
 
     @staticmethod
     def get_employee_full_name(vacation_summary):
@@ -44,11 +40,11 @@ class VacationSummaryService:
 
     @staticmethod
     def calculate_total_requested_days_aproved_value(vacation_summary):
-        total_days = 0
-        for trip in VacationSummaryRepository.get_approved_trips(vacation_summary):
-            if trip.start_date and trip.end_date:
-                total_days += (trip.end_date - trip.start_date).days + 1
-        return total_days
+         total_days = 0
+         for trip in VacationSummaryRepository.get_approved_trips(vacation_summary):
+             if trip.start_date and trip.end_date:
+                 total_days += (trip.end_date - trip.start_date).days + 1
+         return total_days
 
     @staticmethod
     def calculate_total_requested_days_aproved_html(vacation_summary):
@@ -56,29 +52,80 @@ class VacationSummaryService:
         return format_html('<span style="color: green;">{}</span>', '-' if total_days == 0 else total_days)
 
     @staticmethod
-    def calculate_total_requested_days_pendding_value(vacation_summary):
+    def calculate_total_requested_days_value(vacation_summary):
         total_days = 0
-        for trip in VacationSummaryRepository.get_pending_trips(vacation_summary):
+        for trip in VacationSummaryRepository.get_requested_trips(vacation_summary):
             if trip.start_date and trip.end_date:
                 total_days += (trip.end_date - trip.start_date).days + 1
         return total_days
 
     @staticmethod
-    def calculate_total_requested_days_pendding_html(vacation_summary):
-        total_days = VacationSummaryService.calculate_total_requested_days_pendding_value(vacation_summary)
+    def calculate_total_requested_days_html(vacation_summary):
+        total_days = VacationSummaryService.calculate_total_requested_days_value(vacation_summary)
         return format_html('<span style="color: yellow;">{}</span>', '-' if total_days == 0 else total_days)
-
-    @staticmethod
-    def calculate_remaining_days_value(vacation_summary):
-        approved = VacationSummaryService.calculate_total_requested_days_aproved_value(vacation_summary)
-        pending = VacationSummaryService.calculate_total_requested_days_pendding_value(vacation_summary)
-        return vacation_summary.total_vacation_days - approved - pending
-
+    
     @staticmethod
     def calculate_remaining_days_html(vacation_summary):
         total_days = VacationSummaryService.calculate_remaining_days_value(vacation_summary)
-        return format_html('<span style="color: red;">{}</span>', '-' if total_days == 0 else total_days)
+        match total_days:
+            case d if d < 0:
+                color = 'gray'
+            case _:
+                color = 'red' 
+        return format_html('<span style="color: {};">{}</span>', color, '-' if total_days == 0 else total_days)
     
-  
+    
+    @staticmethod
+    def calculate_remaining_days_value(vacation_summary):
+        total_vacation_days = 0
+        total_weekdays = 0
+        total_saturdays = 0
 
- 
+        def is_weekday(weekday):
+            return weekday < 5  # Monday to Friday
+
+        def is_saturday(weekday):
+            return weekday == 5
+
+        for trip in VacationSummaryRepository.get_approved_and_pending_trips(vacation_summary):
+            if not trip.start_date or not trip.end_date:
+                continue
+
+            trip_length = (trip.end_date - trip.start_date).days + 1
+            full_weeks = trip_length // 7
+            remaining_days = trip_length % 7
+
+            trip_days_used = full_weeks * 7
+            weekdays = 0
+            saturdays = 0
+
+            for i in range(remaining_days):
+                current_day = trip.start_date + timedelta(days=i)
+                weekday = current_day.weekday()
+
+                if is_weekday(weekday):
+                    trip_days_used += 1
+                    weekdays += 1
+                elif is_saturday(weekday):
+                    trip_days_used += 0.5
+                    saturdays += 0.5
+
+            total_vacation_days += trip_days_used
+            total_weekdays += weekdays
+            total_saturdays += saturdays
+
+            print(f"Trip: {trip.start_date} to {trip.end_date}")
+            print(f"Days requested: {trip_length}")
+            print(f"Weekdays: {weekdays}, Saturdays: {saturdays}, Total used: {trip_days_used}\n")
+
+        laborable_sum = total_weekdays + total_saturdays
+        if 0 < laborable_sum <= 6.5:
+            total_vacation_days += 1.5
+        elif laborable_sum > 6.5:
+            full_blocks = int(laborable_sum // 6.5)
+            remainder = laborable_sum % 6.5
+            total_vacation_days += full_blocks * 1.5
+            if remainder > 0:
+                total_vacation_days += 1.5
+
+        return vacation_summary.total_vacation_days - (int(total_vacation_days) if total_vacation_days % 1 == 0 else total_vacation_days)

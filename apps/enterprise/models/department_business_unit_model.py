@@ -11,4 +11,4 @@ class DepartmentBusinessUnit(models.Model):
         unique_together = ('department', 'business_unit')  # Garantiza que una relación no se repita
 
     def __str__(self):
-        return f'{self.department} - {self.business_unit}'
+        return f'{self.business_unit} - {self.department}'

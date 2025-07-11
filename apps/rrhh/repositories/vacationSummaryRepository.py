@@ -1,5 +1,6 @@
 from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from django.db.models import Q
 
 class VacationSummaryRepository:
     
@@ -26,7 +27,11 @@ class VacationSummaryRepository:
         return vacation_summary.trips.filter(state='A')
 
     @staticmethod
-    def get_pending_trips(vacation_summary):
-        return vacation_summary.trips.filter(state='P')
+    def get_requested_trips(vacation_summary):
+        return vacation_summary.trips.filter(state='R')
+    
+    @staticmethod
+    def get_approved_and_pending_trips(vacation_summary):
+        return vacation_summary.trips.filter(Q(state='A') | Q(state='R'))
 
 

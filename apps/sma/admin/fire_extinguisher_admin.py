@@ -18,12 +18,12 @@ class FireExtinguisherInspectionInline(TabularInline):
 
 @admin.register(FireExtinguisher)
 class FireExtinguisherAdmin(ImportExportModelAdmin, ModelAdmin):
-    list_display = ('serial_number','brand','kind','weight_kg','department_business_unit','hydraulic_test_year','expiration_date','status_colored')
-    list_filter = ('kind', 'serial_number', 'weight_kg')
-    search_fields = ('serial_number',)
+    list_display = ('serial_number','brand','kind','weight_kg','department_business_unit','location','hydraulic_test_year','expiration_date','status_colored')
+    list_filter = ('department_business_unit',)
+    search_fields = ('serial_number','department_business_unit')
     resource_class = FireExtinguisherResource
     inlines = [FireExtinguisherInspectionInline]
-    
+
     @admin.display(description='status')
     def status_colored(self, obj):
         color = {
