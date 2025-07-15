@@ -5,6 +5,7 @@ from apps.sma.models.fire_extinguisher_model import FireExtinguisher, FireExting
 from apps.sma.models.fire_extinguisher_inspection_model import FireExtinguisherInspection
 from apps.sma.resources.fire_extinguisher_resource import  FireExtinguisherResource
 from django.utils.html import format_html
+from django.forms import Textarea
 
 
 
@@ -12,9 +13,15 @@ from django.utils.html import format_html
 class FireExtinguisherInspectionInline(TabularInline):
     model = FireExtinguisherInspection
     extra = 0
-    fields = ('extinguisher','supply', 'result', 'expiration_date')
+    fields = ('extinguisher','supply', 'result', 'expiration_date','notes')
     readonly_fields = ('creation_date', 'updated_date')
     show_change_link = True
+
+    def formfield_for_dbfield(self, db_field, **kwargs):
+        formfield = super().formfield_for_dbfield(db_field, **kwargs)
+        if db_field.name == 'notes':
+            formfield.widget = Textarea(attrs={'rows': 2, 'cols': 40,'style': 'color: black;'})
+        return formfield
 
 @admin.register(FireExtinguisher)
 class FireExtinguisherAdmin(ImportExportModelAdmin, ModelAdmin):
