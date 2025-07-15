@@ -11,7 +11,7 @@ def main():
         django.setup() 
         
          # Solo ejecuta loadDynamicDatabases si el comando es 'runserver'
-        if len(sys.argv) > 1 and sys.argv[1] == 'runserver':
+        if len(sys.argv) > 1 and sys.argv[1] in ['runserver', 'test']:
             from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
             loadDynamicDatabases()
 

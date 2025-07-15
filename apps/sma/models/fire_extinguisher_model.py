@@ -52,7 +52,6 @@ class FireExtinguisher(Audit):
             elif years_since_test == HYDRAULIC_VALID_YEARS:
                 return FireExtinguisherStatus.TO_UPDATE
 
-        # Luego considera la inspección más reciente
         inspection = self.latest_inspection
         if inspection and inspection.expiration_date:
             days_to_expire = (inspection.expiration_date - date.today()).days

@@ -8,7 +8,7 @@ class FireExtinguisherResource(resources.ModelResource):
         inspection = extinguisher.inspections.order_by('-expiration_date').first()
         if inspection and inspection.expiration_date:
             return inspection.expiration_date
-        return ''  # o 'N/A'
+        return '' 
 
     class Meta:
         model = FireExtinguisher

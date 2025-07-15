@@ -4,8 +4,6 @@ from apps.abstract.models.audit_model import Audit
 from apps.abstract.services.person_service import PersonService
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 
-
-
 # Create your models here.
 class Person(Audit):
     

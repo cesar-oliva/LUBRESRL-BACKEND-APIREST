@@ -70,6 +70,8 @@ class VacationSummaryService:
         match total_days:
             case d if d < 0:
                 color = 'gray'
+            case 0:
+                color = 'green'
             case _:
                 color = 'red' 
         return format_html('<span style="color: {};">{}</span>', color, '-' if total_days == 0 else total_days)

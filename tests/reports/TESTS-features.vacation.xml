@@ -1,0 +1,13 @@
+<testsuite name="features.vacation.Calculate remaining vacation days" tests="1" errors="0" failures="0" skipped="1" time="0.0" timestamp="2025-07-14T23:00:30.193068" hostname="SERVERHP"><testcase classname="features.vacation.Calculate remaining vacation days" name="Remaining days are calculated based on approved and pending trips" status="untested" time="0"><skipped /><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Remaining days are calculated based on approved and pending trips
+    Given a VacationSummary with 20 total vacation days ... untested in 0.000s
+    And approved and pending trips ... untested in 0.000s
+    When I calculate the remaining vacation days ... untested in 0.000s
+    Then the result should match the expected calculation logic ... untested in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
