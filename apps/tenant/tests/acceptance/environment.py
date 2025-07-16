@@ -16,6 +16,7 @@ def before_all(context):
         raise Exception("La conexión 'lubresrl' NO está registrada en settings.DATABASES")
 
     print(f"Conexiones de DB cargadas: {list(settings.DATABASES.keys())}")
+    setCurrentTenant('lubresrl') 
 
 def before_scenario(context, scenario):
     pass

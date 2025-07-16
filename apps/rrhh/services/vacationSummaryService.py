@@ -39,16 +39,15 @@ class VacationSummaryService:
             VacationSummaryRepository.update_or_create_summary(employee, period, total_days)
 
     @staticmethod
-    def calculate_total_requested_days_aproved_value(vacation_summary):
-         total_days = 0
-         for trip in VacationSummaryRepository.get_approved_trips(vacation_summary):
-             if trip.start_date and trip.end_date:
-                 total_days += (trip.end_date - trip.start_date).days + 1
-         return total_days
-
+    def calculate_total_days_taken_value(vacation_summary):
+        pending_days = VacationSummaryService.calculate_remaining_days_value(vacation_summary)
+        requested_days = VacationSummaryService.calculate_total_requested_days_value(vacation_summary)
+        granted_days = vacation_summary.total_vacation_days   
+        return (granted_days - pending_days) - requested_days 
+    
     @staticmethod
-    def calculate_total_requested_days_aproved_html(vacation_summary):
-        total_days = VacationSummaryService.calculate_total_requested_days_aproved_value(vacation_summary)
+    def calculate_total_taken_html(vacation_summary):
+        total_days = VacationSummaryService.calculate_total_days_taken_value(vacation_summary)
         return format_html('<span style="color: green;">{}</span>', '-' if total_days == 0 else total_days)
 
     @staticmethod
@@ -116,18 +115,18 @@ class VacationSummaryService:
             total_weekdays += weekdays
             total_saturdays += saturdays
 
-            print(f"Trip: {trip.start_date} to {trip.end_date}")
-            print(f"Days requested: {trip_length}")
-            print(f"Weekdays: {weekdays}, Saturdays: {saturdays}, Total used: {trip_days_used}\n")
-
         laborable_sum = total_weekdays + total_saturdays
-        if 0 < laborable_sum <= 6.5:
+        if 0 < laborable_sum <= 5.5:
             total_vacation_days += 1.5
-        elif laborable_sum > 6.5:
-            full_blocks = int(laborable_sum // 6.5)
-            remainder = laborable_sum % 6.5
+        elif laborable_sum > 5.5:
+            full_blocks = int(laborable_sum // 5.5)
+            remainder = laborable_sum % 5.5
             total_vacation_days += full_blocks * 1.5
             if remainder > 0:
                 total_vacation_days += 1.5
+        
+            print(f"Trip: {trip.start_date} to {trip.end_date}")
+            print(f"Days requested: {trip_length}")
+            print(f"Weekdays: {weekdays}, Saturdays: {saturdays}, Total used: {trip_days_used}\n")
 
         return vacation_summary.total_vacation_days - (int(total_vacation_days) if total_vacation_days % 1 == 0 else total_vacation_days)

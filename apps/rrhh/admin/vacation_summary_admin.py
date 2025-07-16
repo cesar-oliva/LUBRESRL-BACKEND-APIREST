@@ -36,15 +36,16 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     full_name.short_description = 'Nombre completo'
     
     def total_aproved_days(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_aproved_html(obj)
+        return VacationSummaryService.calculate_total_taken_html(obj)
     total_aproved_days.short_description = 'Días Tomados'
+
+    def in_requests_days(self, obj):
+        return VacationSummaryService.calculate_total_requested_days_html(obj)
+    in_requests_days.short_description = 'Días Solicitados'
 
     def remaining_days(self, obj):
         return VacationSummaryService.calculate_remaining_days_html(obj)
     remaining_days.short_description = 'Días Pendientes'
     
-    def in_requests_days(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_html(obj)
-    in_requests_days.short_description = 'Días Solicitados'
             
     

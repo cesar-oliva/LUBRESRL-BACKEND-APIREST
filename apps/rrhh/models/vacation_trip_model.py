@@ -16,7 +16,7 @@ class VacationTrip(Audit):
        
     STATE_CHOICE = [
         ('A', 'Approved'), 
-        ('R', 'requested'), 
+        ('R', 'Requested'), 
         ('C', 'Canceled')
         ]
         

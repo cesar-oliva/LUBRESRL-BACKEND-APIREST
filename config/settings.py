@@ -103,6 +103,12 @@ MIDDLEWARE = [
     'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
 ]
 
+# Esto le dice a Django que puede usar estas bases en pruebas
+TEST_DATABASES = ['default', 'intrasrl', 'lubresrl']
+
+# Si no está definido, podés usar:
+DATABASES_ALLOWLIST = ['default', 'intrasrl', 'lubresrl']
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
