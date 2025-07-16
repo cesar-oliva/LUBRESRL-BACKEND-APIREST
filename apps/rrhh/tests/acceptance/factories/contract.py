@@ -1,9 +1,12 @@
+from datetime import date
 from apps.rrhh.models.employee_model import Employee
 from apps.common.models.gender_model import Gender
-from datetime import date
+from apps.rrhh.models.contract_model import Contract
+from apps.rrhh.models.type_of_contract_model import TypeOfContract
+from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
+from apps.rrhh.models.social_security_model import  SocialSecurity
 
 def create_test_employee(**overrides):
-    # Crea o usa un género de prueba
     gender = Gender.objects.first()
     if not gender:
         gender = Gender.objects.create(description ='Male')
@@ -22,14 +25,7 @@ def create_test_employee(**overrides):
     return Employee.objects.create(**defaults)
 
 
-from apps.rrhh.models.contract_model import Contract
-from apps.rrhh.models.type_of_contract_model import TypeOfContract
-from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
-from apps.rrhh.models.social_security_model import  SocialSecurity
-from datetime import date
-
 def create_test_contract(**overrides):
-
     employee = overrides.get('employee') or create_test_employee()
     
     type_contract = TypeOfContract.objects.first()
@@ -55,20 +51,3 @@ def create_test_contract(**overrides):
     defaults.update(overrides)
     return Contract.objects.create(**defaults)
 
-from datetime import date
-from apps.rrhh.models.vacation_trip_model import VacationTrip
-
-def create_test_vacation_trip(**overrides):
-    defaults = {
-        'vacation_summary': overrides.get('vacation_summary'),  # Este es obligatorio, no podemos poner uno por defecto si no tenemos contexto
-        'state': 'approved',
-        'start_date': date.today()-14,
-        'end_date': date.today(),
-        # otros campos obligatorios con valores por defecto si los hay...
-    }
-
-    if defaults['vacation_summary'] is None:
-        raise ValueError("vacation_summary is required to create a VacationTrip")
-
-    defaults.update(overrides)
-    return VacationTrip.objects.create(**defaults)
