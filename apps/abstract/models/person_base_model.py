@@ -1,11 +1,11 @@
 from django.db import models
 from apps.common.models.gender_model import Gender
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.abstract.services.person_service import PersonService
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 
 # Create your models here.
-class Person(Audit):
+class AbstractPerson(AbstractAudit):
     
     class Meta:
         abstract = True

@@ -1,12 +1,12 @@
 from django.db import models
 from datetime import date
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.enterprise.models.enterprise_model import Enterprise
 from apps.enterprise.models.department_model import Department
 from apps.rrhh.models.employee_model import Employee
 from django.core.exceptions import ValidationError
 
-class RiskAssessment(Audit):
+class RiskAssessment(AbstractAudit):
     class Meta:
         app_label = 'sma'
         verbose_name = 'riskAssessment'

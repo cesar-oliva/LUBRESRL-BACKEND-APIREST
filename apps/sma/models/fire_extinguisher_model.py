@@ -1,7 +1,6 @@
 from django.db import models
-from apps.enterprise.models.department_model import Department
 from apps.enterprise.models.department_business_unit_model import DepartmentBusinessUnit
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from datetime import date
 
 HYDRAULIC_VALID_YEARS = 1  # Puedes cambiar este valor según la norma
@@ -12,7 +11,7 @@ class FireExtinguisherStatus(models.TextChoices):
     EXPIRED = 'EXPIRED', 'Expired' #vencido
     OUT_OF_SERVICE = 'OUT_OF_SERVICE', 'Out of Service' #fuera de servicio
     
-class FireExtinguisher(Audit):
+class FireExtinguisher(AbstractAudit):
 
     def __str__(self):
         return f"{self.kind} - {self.serial_number} at {self.location}"

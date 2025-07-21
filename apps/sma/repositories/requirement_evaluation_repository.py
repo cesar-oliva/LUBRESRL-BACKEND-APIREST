@@ -1,8 +1,8 @@
-from apps.abstract.models.repository_model import Repository
+from apps.abstract.models.repository_base_model import AbstractRepository
 from apps.sma.models.requirement_evaluation_model import RequirementEvaluation
 from django.db.models import Count
 
-class RequirementEvaluationRepository(Repository):
+class RequirementEvaluationRepository(AbstractRepository):
     @staticmethod
     def get_by_id(evaluation_id: int):
         return RequirementEvaluation.objects.filter(id=evaluation_id, is_active=True).first()

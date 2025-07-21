@@ -1,8 +1,8 @@
 from django.db import models
-from apps.abstract.models.asset_model import Asset
+from apps.abstract.models.asset_base_model import AbstractAsset
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 
-class Vehicle(Asset):
+class Vehicle(AbstractAsset):
     class Meta:
         app_label = 'enterprise'
         verbose_name = "vehicle"

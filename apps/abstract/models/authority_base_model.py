@@ -1,21 +1,20 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
-from django.db import models
-
-
-class JurisdictionLevel(models.TextChoices):
+class AbstractAuthority(AbstractAudit):
+    
+    class JurisdictionLevel(models.TextChoices):
         NATIONAL = 'national', 'Nacional'
         PROVINCIAL = 'provincial', 'Provincial'
         MUNICIPAL = 'municipal', 'Municipal'
         INTERNATIONAL = 'international', 'Internacional'
         
-class Authority(Audit):
-    
     class Meta:
-        verbose_name = "Authority"
-        verbose_name_plural = "Authorities"
-
+        abstract = True
+        app_label = 'abstract'
+        verbose_name = "authority"
+        verbose_name_plural = "authorities"
+    
     def __str__(self):
         return f"{self.acronym or ''} - {self.name}".strip(" -")
     
@@ -28,3 +27,5 @@ class Authority(Audit):
     ) 
     description = models.TextField(blank=True, null=True)
     website = models.URLField(blank=True, null=True)
+
+    

@@ -1,9 +1,9 @@
 from django.db import models
 from apps.rrhh.models.contract_model import Contract
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 
-class VacationSummary(Audit):
+class VacationSummary(AbstractAudit):
 
     class Meta:
         app_label = 'rrhh'

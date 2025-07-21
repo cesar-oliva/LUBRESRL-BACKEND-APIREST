@@ -1,11 +1,8 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
-from apps.training.models.trainer_model import Trainer
-from django.core.exceptions import ValidationError
-
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Create your models here.
-class Course(Audit):
+class Course(AbstractAudit):
     class Meta:
         app_label = 'training'
         verbose_name = 'course'

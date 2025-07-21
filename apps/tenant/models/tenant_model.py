@@ -1,5 +1,5 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 class TenantQuerySet(models.QuerySet):
@@ -7,7 +7,7 @@ class TenantQuerySet(models.QuerySet):
         tenant = getCurrentTenant()
         return self.filter(tenant_db=tenant)
 
-class Tenant(Audit):
+class Tenant(AbstractAudit):
     class Meta:
         
         app_label = 'tenant'

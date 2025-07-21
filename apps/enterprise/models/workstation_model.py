@@ -1,8 +1,8 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Create your models here.
-class Workstation(Audit):
+class Workstation(AbstractAudit):
     class Meta:
         app_label = 'enterprise'
         verbose_name = 'workstation'

@@ -1,12 +1,11 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.sma.models.task_to_do_model import TaskToDo
-from apps.sma.models.risk_analysis_model import RiskAnalysis
 from apps.rrhh.models.employee_model import Employee
 import uuid
 import os
 
-class SolutionPlanning(Audit):
+class SolutionPlanning(AbstractAudit):
     class Meta:
         app_label = 'sma'
         verbose_name = 'solution_planning'

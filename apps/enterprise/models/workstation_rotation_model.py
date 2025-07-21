@@ -3,10 +3,10 @@ from apps.enterprise.models.business_unit_model import BusinessUnit
 from apps.enterprise.models.workstation_model import Workstation
 from apps.rrhh.models.contract_model import Contract
 from apps.enterprise.models.department_model import Department
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Create your models here.
-class WorkstationRotation(Audit):
+class WorkstationRotation(AbstractAudit):
     class Meta:
         app_label = 'enterprise'
         verbose_name = 'workstation_rotation'

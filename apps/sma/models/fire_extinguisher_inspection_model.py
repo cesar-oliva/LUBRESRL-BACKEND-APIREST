@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from .fire_extinguisher_model import FireExtinguisher
 from apps.enterprise.models.supplier_model import Supplier
 
 
-class FireExtinguisherInspection(Audit):
+class FireExtinguisherInspection(AbstractAudit):
     
     def __str__(self):
         return f"{self.extinguisher.serial_number} - {self.result}"

@@ -1,9 +1,9 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Create your models here.
 
-class Holiday(Audit):
+class Holiday(AbstractAudit):
     class Meta:
         app_label = 'common'
         verbose_name = 'holiday'

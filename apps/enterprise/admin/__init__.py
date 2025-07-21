@@ -6,3 +6,6 @@ from .supplier_admin import *
 from .vehicle_admin import *
 from .workstation_admin import *
 from .workstation_rotation_admin import *
+from .requirement_source_admin import *
+from .requirement_category_admin import *
+from .requirement_admin import *

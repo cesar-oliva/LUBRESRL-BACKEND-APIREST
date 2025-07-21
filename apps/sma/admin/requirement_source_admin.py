@@ -3,11 +3,12 @@ from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from apps.common.utils.pdf_link import pdf_link
 from apps.sma.models.requirement_source_model import RequirementSource
+from apps.sma.resources.requirement_source_resource import RequirementSourceResource
 
 @admin.register(RequirementSource)
 class RequirementSourceAdmin(ImportExportModelAdmin, ModelAdmin):
-    resource_classes = [RequirementSource]
-    list_display = ("id", "name", "description","pdf_link_display")
+    resource_classes = [RequirementSourceResource]
+    list_display = ("id","authority","name", "description","pdf_link_display")
     search_fields = ("name",)
 
     class Media:

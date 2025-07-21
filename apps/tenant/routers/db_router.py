@@ -11,7 +11,7 @@ APPS_ON_DEFAULT = [
 APPS_ON_TENANTS = [
     'auth', 'contenttypes', 'sessions', 'admin',
     'common', 'enterprise', 'rrhh',
-    'sma', 'training', 'easyaudit'
+    'sma', 'training', 'easyaudit','delivery',
 ]
 
 class TenantRouter:

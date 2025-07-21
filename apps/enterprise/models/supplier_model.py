@@ -1,7 +1,7 @@
-from apps.abstract.models.company_model import Company
+from apps.abstract.models.company_base_model import AbstractCompany
 
 
-class Supplier(Company):
+class Supplier(AbstractCompany):
     class Meta:
         app_label = 'enterprise'
         verbose_name = "supplier"

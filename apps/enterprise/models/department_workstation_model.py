@@ -1,9 +1,10 @@
 from django.db import models
 from apps.enterprise.models.department_model import Department
 from apps.enterprise.models.workstation_model import Workstation
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Tabla intermedia entre Department y Workstation
-class DepartmentWorkstation(models.Model):
+class DepartmentWorkstation(AbstractAudit):
   
     class Meta:
         unique_together = ('department', 'workstation')  # Garantiza que una relación no se repita

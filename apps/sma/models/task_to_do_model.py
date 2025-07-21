@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.rrhh.models.employee_model import Employee
 from apps.sma.models.risk_analysis_model import RiskAnalysis
 
 # Create your models here.
-class TaskToDo(Audit):
+class TaskToDo(AbstractAudit):
     class Meta:
         app_label = 'sma'
         verbose_name = 'task_todo'

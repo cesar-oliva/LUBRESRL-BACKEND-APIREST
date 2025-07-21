@@ -1,8 +1,8 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from django.core.validators import MinLengthValidator
 
-class Asset(Audit):
+class AbstractAsset(AbstractAudit):
  
     class Meta:
         abstract = True

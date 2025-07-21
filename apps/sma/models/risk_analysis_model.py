@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.rrhh.models.employee_model import Employee
 from apps.sma.models.risk_assessment_model import RiskAssessment
 from django.db import models
 
-class RiskAnalysis(Audit):
+class RiskAnalysis(AbstractAudit):
     class Meta:
         app_label = 'sma'
         verbose_name = 'riskAnalysis'

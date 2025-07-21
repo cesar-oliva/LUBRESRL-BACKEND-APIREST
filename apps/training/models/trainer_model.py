@@ -1,9 +1,9 @@
 from django.db import models
-from apps.abstract.models.person_model import Person
+from apps.abstract.models.person_base_model import AbstractPerson
 
 
 # Create your models here.
-class Trainer(Person):
+class Trainer(AbstractPerson):
     class Meta:
         app_label = 'training'
         verbose_name = 'trainer'

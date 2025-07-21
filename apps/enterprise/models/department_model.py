@@ -2,10 +2,10 @@ from django.db import models
 from apps.enterprise.models.business_unit_model import BusinessUnit
 from apps.enterprise.models.workstation_model import Workstation
 from apps.rrhh.models.contract_model import Contract
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Create your models here.
-class Department(Audit):
+class Department(AbstractAudit):
     class Meta:
         app_label = 'enterprise'
         verbose_name = 'department'

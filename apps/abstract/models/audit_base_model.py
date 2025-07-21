@@ -1,7 +1,7 @@
 from django.db import models
 
 # Create your models here.
-class Audit(models.Model):
+class AbstractAudit(models.Model):
     class Meta:
         abstract = True
         app_label = 'abstract'

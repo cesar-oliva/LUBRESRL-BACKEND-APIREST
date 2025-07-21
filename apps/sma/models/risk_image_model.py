@@ -1,10 +1,10 @@
 from django.db import models
 from apps.sma.models.risk_assessment_model import RiskAssessment
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 import uuid
 import os
 
-class RiskImage(Audit):
+class RiskImage(AbstractAudit):
     class Meta:
         app_label = 'sma'
         verbose_name = 'risk_Image'

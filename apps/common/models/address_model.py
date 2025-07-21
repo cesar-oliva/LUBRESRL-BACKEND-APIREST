@@ -1,11 +1,11 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.common.models.town_model import Town
 
 
 
 # Create your models here.
-class Address(Audit):
+class Address(AbstractAudit):
     class Meta:
         app_label = 'common'
         verbose_name = 'address'

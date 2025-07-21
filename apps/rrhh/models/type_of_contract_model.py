@@ -1,9 +1,9 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 
 # Create your models here.
-class TypeOfContract(Audit):
+class TypeOfContract(AbstractAudit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'type_of_contract'

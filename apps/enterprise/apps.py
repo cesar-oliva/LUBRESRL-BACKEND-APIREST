@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class CompanyConfig(AppConfig):
+class EnterpriseConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.enterprise'

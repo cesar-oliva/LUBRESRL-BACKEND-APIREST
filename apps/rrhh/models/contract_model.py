@@ -4,13 +4,13 @@ from apps.rrhh.models.employee_model import Employee
 from apps.rrhh.models.type_of_contract_model import TypeOfContract
 from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
 from apps.rrhh.models.social_security_model import SocialSecurity
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.enterprise.models.enterprise_model import Enterprise
 from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
 
 
 # Create your models here.
-class Contract(Audit):
+class Contract(AbstractAudit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'contract'

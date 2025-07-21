@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.training.models.trainer_model import Trainer
 from apps.training.models.course_model import Course
 
 # Create your models here.
-class CourseTrainer(Audit):
+class CourseTrainer(AbstractAudit):
     class Meta:
         app_label = 'training'
         verbose_name = 'course_trainer'

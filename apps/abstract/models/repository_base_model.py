@@ -1,11 +1,11 @@
 from abc import ABCMeta
 from abc import ABC, abstractmethod
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
-class CustomMeta(ABCMeta, type(Audit)):  # Combina las metaclases
+class CustomMeta(ABCMeta, type(AbstractAudit)):  # Combina las metaclases
     pass
 
-class Repository(Audit, ABC, metaclass=CustomMeta):
+class AbstractRepository(AbstractAudit, ABC, metaclass=CustomMeta):
     class Meta:
         abstract = True
         app_label = 'abstract'

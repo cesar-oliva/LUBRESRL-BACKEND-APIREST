@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_model import Audit
+from apps.abstract.models.audit_base_model import AbstractAudit
 from apps.rrhh.models.vacation_summary_model import VacationSummary 
 from django.core.exceptions import ValidationError
 
 
-class VacationTrip(Audit):
+class VacationTrip(AbstractAudit):
     class Meta:
         app_label = 'rrhh'
         verbose_name = 'vacation_trip'

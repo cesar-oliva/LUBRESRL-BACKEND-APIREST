@@ -1,9 +1,10 @@
 from django.db import models
 from apps.enterprise.models.department_model import Department
 from apps.enterprise.models.business_unit_model import BusinessUnit
+from apps.abstract.models.audit_base_model import AbstractAudit
 
 # Tabla intermedia entre Department y BusinessUnit
-class DepartmentBusinessUnit(models.Model):
+class DepartmentBusinessUnit(AbstractAudit):
     business_unit = models.ForeignKey(BusinessUnit, on_delete=models.CASCADE)
     department = models.ForeignKey(Department, on_delete=models.CASCADE)
     

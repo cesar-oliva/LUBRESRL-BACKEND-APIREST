@@ -1,8 +1,8 @@
 from django.db import models
-from apps.abstract.models.company_model import Company
+from apps.abstract.models.company_base_model import AbstractCompany
 
 # Create your models here.
-class Enterprise(Company):
+class Enterprise(AbstractCompany):
     class Meta:
         app_label = 'enterprise'
         verbose_name = 'enterprise'
