@@ -12,6 +12,7 @@ APPS_ON_TENANTS = [
     'auth', 'contenttypes', 'sessions', 'admin',
     'common', 'enterprise', 'rrhh',
     'sma', 'training', 'easyaudit','delivery',
+    'supply',
 ]
 
 class TenantRouter:

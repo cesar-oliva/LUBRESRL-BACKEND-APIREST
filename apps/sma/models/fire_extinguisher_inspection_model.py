@@ -1,7 +1,7 @@
 from django.db import models
 from apps.abstract.models.audit_base_model import AbstractAudit
 from .fire_extinguisher_model import FireExtinguisher
-from apps.enterprise.models.supplier_model import Supplier
+from apps.supply.models.supplier_model import Supplier
 
 
 class FireExtinguisherInspection(AbstractAudit):

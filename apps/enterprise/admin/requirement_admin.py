@@ -10,7 +10,7 @@ from apps.enterprise.models.requirement_category_model import RequirementCategor
 class RequirementEvaluationInline(admin.TabularInline):
     model = RequirementEvaluation
     extra = 0
-    fields = ('process_area', 'evaluation_date')
+    fields = ('evaluation_date',)
     readonly_fields = ('creation_date', 'updated_date')
     show_change_link = True
     

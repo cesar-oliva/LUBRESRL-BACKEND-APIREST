@@ -1,5 +1,5 @@
 from import_export import resources
-from apps.enterprise.models.supplier_model import Supplier
+from apps.supply.models.supplier_model import Supplier
 
 class SupplierResource(resources.ModelResource):
 
