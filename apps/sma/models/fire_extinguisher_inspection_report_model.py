@@ -1,10 +1,10 @@
 from django.db import models
-from apps.abstract.models.audit_base_model import AbstractAudit
 from .fire_extinguisher_model import FireExtinguisher
 from apps.supply.models.supplier_model import Supplier
+from apps.abstract.models.report_base_model import AbstractReport
 
 
-class FireExtinguisherInspection(AbstractAudit):
+class FireExtinguisherInspectionReport(AbstractReport):
     
     def __str__(self):
         return f"{self.extinguisher.serial_number} - {self.result}"
@@ -21,14 +21,6 @@ class FireExtinguisherInspection(AbstractAudit):
         Supplier, 
         on_delete=models.SET_NULL,
         null=True, blank=True,
-        related_name='proveedor'
+        related_name='extinguisher_supply'
     )
-    notes = models.TextField(verbose_name='observaciones', max_length=200, blank=True, null=True)
-    result = models.CharField(
-        max_length=50,
-        choices=[
-            ('Passed', 'Passed'),
-            ('Requires Replacement', 'Requires Replacement'),
-        ]
-    )
-    expiration_date = models.DateField(verbose_name='vencimiento',blank=True, null=True)
+

@@ -6,4 +6,7 @@ from .requirement_source_admin import *
 from .requirement_category_admin import *
 from .requirement_admin import *
 from .fire_extinguisher_admin import *
-from .fire_extinguisher_inspection_admin import *
+from .fire_extinguisher_inspection_report_admin import *
+from .laboratory_analysis_admin import *
+from .laboratory_analysis_assignment_admin import *
+from .laboratory_analysis_inspection_report_admin import *

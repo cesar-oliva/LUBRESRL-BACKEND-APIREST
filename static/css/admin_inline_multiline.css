@@ -1,0 +1,20 @@
+/* Para que el contenido de las celdas pueda tener saltos de línea y orden vertical */
+table.inline-group tbody tr td {
+    vertical-align: top;
+    white-space: normal !important;
+    padding-bottom: 10px; /* un poco de espacio abajo */
+}
+
+/* Forzar que ciertos campos ocupen toda la línea */
+table.inline-group tbody tr td.field-notes,
+table.inline-group tbody tr td.field-pdf_file {
+    display: block !important;
+    width: 100% !important;
+    padding-top: 8px !important;
+}
+
+/* Opcional: dar más alto al textarea */
+textarea {
+    min-height: 60px !important;
+}
+

@@ -31,6 +31,7 @@ class FireExtinguisher(AbstractAudit):
     )
     location = models.CharField(verbose_name='ubicación',max_length=100)  
     hydraulic_test_year = models.PositiveIntegerField(verbose_name='P.H.', null=True, blank=True)
+    validity_in_days = models.PositiveIntegerField(verbose_name='Validez en días', default=365)
     
     @property
     def latest_inspection(self):
