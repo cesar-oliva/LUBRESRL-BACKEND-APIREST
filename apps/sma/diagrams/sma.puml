@@ -1,0 +1,311 @@
+@startuml lubresrl  
+
+' Asociación (usa, referencia)
+'ComponentA --> ComponentB : uses
+
+' Agregación (parte de, pero independiente)
+'ComponentA o-- ComponentC : has-a
+
+' Composición (parte de, depende completamente)
+'ComponentA *-- ComponentD : composed-of
+
+
+
+skinparam classAttributeIconSize 0
+
+'/*APP: REQUIREMENT*/
+
+enum ComplianceChoice #LightBlue{
+    co, 'CUMPLE'
+    nc, 'NO CUMPLE'
+    na, 'NO APLICA'
+    ip, 'EN PROGRESO'
+}
+
+enum JurisdictionChoice #LightBlue{
+    na, 'NACIONAL'
+    pr, 'PROVINCIAL'
+    mu, 'MUNICIPAL'
+    in, 'INTERNACIONAL'
+}
+
+class RequirementAuthority #LightGreen{
+    - acronym : string
+    - name : string
+    - jurisdiction : JurisdictionChoice
+    - description : string
+    - website : url
+    --
+    + __str__()
+}
+
+class RequirementCategory #LightGreen{
+    - name : string
+    - description : string
+    --
+    + __str__()
+}
+
+class RequirementRegulatory #LightGreen{
+    - code : string
+    - description : string
+    - is_mandatory : boolean
+    --
+    + __str__()
+}
+
+class RequirementSource #LightGreen{
+    - name : string
+    - description : string
+    - pdf_file : File
+    --
+    + __str__()
+    +  clean()
+}
+
+class RequirementEvaluation #LightGreen{
+    - status : ComplianceChoice
+    - pdf_file : File
+    - observations : string
+    - evaluation_date : date
+    - evaluator : string
+    --
+    + __str__()
+    +  clean()
+}
+
+'herencia
+
+'asociación
+RequirementAuthority --> JurisdictionChoice : usa
+RequirementEvaluation --> ComplianceChoice: usa
+
+'agregación
+RequirementEvaluation "1" o-- "1..*" AbstractReport : evidenciado por >
+RequirementRegulatory "1" o-- "1..*" AbstractReport : se cumple con >
+RequirementAuthority "1" o--> "0..*" RequirementSource : emite >
+RequirementSource "1" o--> "0..*" RequirementRegulatory : contiene >
+RequirementCategory "1" o--> "0..*" RequirementRegulatory : clasifica >
+RequirementEvaluation "1" o--> "0..*" RequirementRegulatory : evalua >
+
+'composición
+
+
+
+
+
+
+
+'/*APP: SMA*/
+
+enum ApprovalChoice #LightBlue{
+    ap, 'APROBADO'
+    ao, 'APROBADO CON OBSERVACIONES'
+    ob, 'OBSERVADO'
+    na, 'NO APROBADO'
+}
+
+enum LevelChoice #LightBlue{
+    ll, 'NIVEL BAJO'
+    ml , 'NIVEL MODERADO'
+    hl, 'NIVEL ALTO'
+    cl, 'NIVEL CRITICO'
+    na, 'NO APLICA'
+}
+
+enum RiskChoice #LightBlue{
+    ua, 'ACTO INSEGURO'
+    uc , 'CONDICION INSEGURA'
+}
+
+enum AuditChoice #LightBlue{
+    ia, 'AUDITORIA INTERNA'
+    ea, 'AUDITORIA EXTERNA'
+}
+
+class FireExtinguisher #LightGreen{
+    - kind : string
+    - serial_number : string
+    - weight_kg : number
+    - brand : string
+    - iso_code : string
+    - location : string
+    - hydraulic_test_year 
+    --
+    + __str__()
+}
+
+class LaboratoryAnalysis #LightGreen{
+    - name : string
+    - description : string
+    --
+    + __str__()
+}
+
+class RiskAnalysis #LightGreen{
+    - date_of_reviewd : string
+    - identified_root : string
+    - method_used : string
+    - potencial_impact : LevelChoice
+    - recommendations : string
+    - closing_analisis_date : date
+    --
+    + __str__()
+}
+
+class RiskAssessment #LightGreen{
+    - date_of_discovery : date
+    - description : string
+    - type_of_risk : LevelChoice
+    - risk_level : RiskChoice
+    - audit : AuditChoice
+    - observations : string
+    - external_auditor : string
+    - auditor : string
+    - closing_risk_date : date
+    --
+    + __str__()
+    +clean()
+    +save()
+}
+
+'herencia
+
+
+'asociación
+RiskAssessment --> RiskChoice : usa
+RiskAssessment --> AuditChoice: usa
+RiskAssessment --> LevelChoice: usa
+RiskAnalysis --> LevelChoice: usa
+
+
+
+'agregación
+
+
+'composición
+
+
+
+
+'/*APP: REPORT*/
+
+abstract AbstractReport #LightYellow{
+    - issue_date : date
+    - validity_in_days : number
+    - expiration_date : date
+    - approval : ApprovalChoice
+    - notes : string
+    - pdf_file : string
+    --
+    + __str__()
+    + clean()
+    +  is_expired()
+    +  is_about_to_expire()
+    +  days_remaining()
+    + latest_inspection()
+    + status()
+}
+
+class FireExtinguisherReport #LightGreen{
+    --
+    + __str__()
+}
+
+class AnalysisLaboratoryReport #LightGreen{
+    - description : string
+    - sampling_point : string
+    - usage : string
+    - water_supply_system : string
+    - is_mandatory : boolean
+    --
+    + __str__()
+}
+
+class ReportSupplier #LightGreen{
+    + report : AbstractReport
+    + supplier : Supplier
+    + laboratory_analysis : LaboratoryAnalysisAssignment
+    --
+    + __str__()
+}
+
+'herencia
+AnalysisLaboratoryReport --|> AbstractReport : es un >
+FireExtinguisherReport --|> AbstractReport : es un >
+
+'asociación
+AnalysisLaboratoryReport --> LaboratoryAnalysis : basado en >
+AbstractReport --> ApprovalChoice: usa
+
+
+'agregación
+
+
+'composición
+FireExtinguisherReport "1" *-- "1..*" FireExtinguisher : incluye >
+
+'/*APP: ENTERPRISE*/
+
+abstract AbstractCompany #LightYellow{
+    - cuit : string
+    - name : string
+    - street : string
+    - number : number
+    - town : string
+    - contact_person : string
+    - phone : string
+    - email : string
+    - website: string
+    --
+    + __str__()
+}
+
+class Enterprise #LightGreen{
+    --
+    + __str__()
+}
+
+class BusinessUnit #LightGreen{
+    - description : string
+    --
+    + __str__()
+}
+
+
+'herencia
+Enterprise --|>  AbstractCompany : es un >
+
+'asociación
+Enterprise "1" --> "0..*" RequirementRegulatory : cumple >
+
+'agregación
+Enterprise "1" o-- "0..*" AbstractReport : gestionado por <
+
+'composición
+Enterprise "1" *-- "1..*" BusinessUnit : contine >
+
+
+
+
+'/*APP: SUPPLY*/
+
+class Supplier #LightGreen{
+    --
+    + __str__()
+}
+
+
+'herencia
+Supplier --|>  AbstractCompany : es un >
+
+'asociación
+Supplier "1" --> "0..*" ReportSupplier : asociado >
+
+'agregación
+Supplier "1" o-- "0..*" AbstractReport : gestionado por <
+
+'composición
+
+
+'/*APP: RRHH*/

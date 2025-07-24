@@ -1,0 +1,80 @@
+@startuml sma
+skinparam classAttributeIconSize 0
+
+' enum para los niveles de jurisdicción
+enum JurisdictionLevel #LightBlue{
+    na, 'NACIONAL'
+    pr, 'PROVINCIAL'
+    mu, 'MUNICIPAL'
+    in, 'INTERNACIONAL'
+}
+
+enum ComplianceStatus #LightBlue{
+    co, 'CUMPLE'
+    nc, 'NO CUMPLE'
+    na, 'NO APLICA'
+    ip, 'EN PROGRESO'
+}
+
+' Clases del sistema requirement
+
+
+
+class RequirementRegulatory #LightGreen{
+    - code : string
+    - description : string
+    - is_mandatory : boolean
+    --
+    + __str__()
+}
+
+class RequirementSource #LightGreen{
+    - name : string
+    - description : string
+    - pdf_file : File
+    --
+    + __str__()
+    +  clean()
+}
+
+class RequirementEvaluation #LightGreen{
+    - status : ComplianceStatus
+    - pdf_file : File
+    - observations : string
+    - evaluation_date : date
+    - evaluator : string
+    - requirement_tracking : FK(RequirementTracking)
+    --
+    + __str__()
+    +  clean()
+}
+
+
+' Relaciones internas
+RequirementRegulatory "1" --> "0..*" Enterprise : es cumplido por >
+RequirementAuthority --> JurisdictionLevel : usa
+RequirementEvaluation --> ComplianceStatus: usa
+RequirementAuthority "1" --> "0..*" RequirementSource : emite >
+RequirementSource "1" --> "0..*" RequirementRegulatory : contiene >
+RequirementCategory "1" --> "0..*" RequirementRegulatory : clasifica >
+RequirementRegulatory "1" --> "0..*" RequirementEvaluation : es evaluado por >
+RequirementEvaluation "1" --> "1" RequirementRegulatory : evalúa >
+
+
+
+' Clases del sistema enterprise
+class Enterprise #LightGray{
+    - cuit : string
+    - name : string
+    - street : string
+    - number : number
+    - town : string
+    - contactperson : string
+    - phone : string
+    - email : string
+    - website : url
+    --
+    + __str__()
+}
+
+@enduml
