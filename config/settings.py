@@ -2,6 +2,7 @@ from django.contrib.messages import constants as messages
 import os, sys, dotenv
 from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
+
 load_dotenv()
 
 from django.templatetags.static import static
@@ -24,30 +25,37 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, os.path.join(BASE_DIR,'apps')) # definir carpeta apps
+sys.path.insert(0, os.path.join(BASE_DIR, "apps"))  # definir carpeta apps
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-'
+SECRET_KEY = "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','intrasrl.local','lubresrl.local','::1']
+ALLOWED_HOSTS = [
+    os.getenv("HOST_IP"),
+    "localhost",
+    "127.0.0.1",
+    "intrasrl.local",
+    "lubresrl.local",
+    "::1",
+]
 
-SESSION_COOKIE_PATH = '/'
+SESSION_COOKIE_PATH = "/"
 
 # Aplicaciones de Django predeterminadas
 DJANGO_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 ]
 
 # Aplicaciones de terceros
@@ -58,26 +66,26 @@ THIRD_PARTY_APPS = [
     "unfold.contrib.import_export",  # optional, if django-import-export package is used
     "unfold.contrib.guardian",  # optional, if django-guardian package is used
     "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
-    'rest_framework',
-    'behave_django',
-    'rest_framework_simplejwt',
-    'import_export',
-    'drf_yasg',
-    'easyaudit',  
-    'corsheaders', 
-    'django_static_fontawesome',
+    "rest_framework",
+    "behave_django",
+    "rest_framework_simplejwt",
+    "import_export",
+    "drf_yasg",
+    "easyaudit",
+    "corsheaders",
+    "django_static_fontawesome",
 ]
 
 # Aplicaciones propias del proyecto
 LOCAL_APPS = [
-    'apps.tenant',
-    'apps.common',
-    'apps.enterprise',
-    'apps.delivery',
-    'apps.rrhh',
-    'apps.training',
-    'apps.sma',
-    'apps.supply',
+    "apps.tenant",
+    "apps.common",
+    "apps.enterprise",
+    "apps.delivery",
+    "apps.rrhh",
+    "apps.training",
+    "apps.sma",
+    "apps.supply",
 ]
 
 # Combinar todas las aplicaciones
@@ -85,54 +93,50 @@ INSTALLED_APPS = THIRD_PARTY_APPS + DJANGO_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     # 🔧 CORS puede quedarse arriba si no afecta lógica de tenant
-    'corsheaders.middleware.CorsMiddleware',
-    
+    "corsheaders.middleware.CorsMiddleware",
     # 🔐 Seguridad
-    'django.middleware.security.SecurityMiddleware',
-
-       # 🏢 Detectar tenant lo antes posible
-    'apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware',
-   
+    "django.middleware.security.SecurityMiddleware",
+    # 🏢 Detectar tenant lo antes posible
+    "apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware",
     # 📦 Ahora sí sesiones, autenticación, auditoría
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # 🕵️ EasyAudit al final (opcional)
-    'easyaudit.middleware.easyaudit.EasyAuditMiddleware',
+    "easyaudit.middleware.easyaudit.EasyAuditMiddleware",
 ]
 
 # Esto le dice a Django que puede usar estas bases en pruebas
-TEST_DATABASES = ['default', 'intrasrl', 'lubresrl']
+TEST_DATABASES = ["default", "intrasrl", "lubresrl"]
 
 # Si no está definido, podés usar:
-DATABASES_ALLOWLIST = ['default', 'intrasrl', 'lubresrl']
+DATABASES_ALLOWLIST = ["default", "intrasrl", "lubresrl"]
 
 LOGGING = {
-    'version': 1,
-    'disable_existing_loggers': False,
-    'handlers': {
-        'console': {
-            'class': 'logging.StreamHandler',
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
         },
     },
-    'root': {
-        'handlers': ['console'],
-        'level': 'INFO',
+    "root": {
+        "handlers": ["console"],
+        "level": "INFO",
     },
-    'loggers': {
-        'django': {
-            'handlers': ['console'],
-            'level': 'INFO',
-            'propagate': True,
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": True,
         },
-        'apps.tenant': {
-            'handlers': ['console'],
-            'level': 'DEBUG',
-            'propagate': False,
+        "apps.tenant": {
+            "handlers": ["console"],
+            "level": "DEBUG",
+            "propagate": False,
         },
     },
 }
@@ -143,64 +147,64 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',  #
     ] """
 
-TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
-GHERKIN_TEST_CLASS = 'aloe_django.TestCase'
-GHERKIN_TEST_RUNNER = 'aloe_django.runner.GherkinTestRunner'
+TEST_RUNNER = "django_nose.NoseTestSuiteRunner"
+GHERKIN_TEST_CLASS = "aloe_django.TestCase"
+GHERKIN_TEST_RUNNER = "aloe_django.runner.GherkinTestRunner"
 
-ROOT_URLCONF = 'config.urls'
+ROOT_URLCONF = "config.urls"
 
 CORS_ORIGIN_ALLOW_ALL = False
 
 CORS_ALLOWED_ORIGINS = (
-    'http://localhost:3000',
-    'http://192.168.20.253:3000',
-    'http://192.168.20.253:5173',
+    "http://localhost:3000",
+    "http://192.168.20.253:3000",
+    "http://192.168.20.253:5173",
 )
 
 CORS_ALLOW_HEADERS = list(default_headers) + [
-    'X-Total-Count',
+    "X-Total-Count",
 ]
 
 CORS_EXPOSE_HEADERS = [
-    'X-Total-Count',
+    "X-Total-Count",
 ]
 
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'django.template.context_processors.media',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+                "django.template.context_processors.media",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'config.wsgi.application'
+WSGI_APPLICATION = "config.wsgi.application"
 
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
-    
-DATABASE_ROUTERS = ['apps.tenant.routers.db_router.TenantRouter']
+
+DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
 
 DATABASES = {
-    'default': {
-        'NAME': os.getenv('DB_NAME'),
-        'ENGINE': 'django.db.backends.mysql',
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST'),
-        'PORT': os.getenv('DB_PORT')
+    "default": {
+        "NAME": os.getenv("DB_MYSQL_NAME"),
+        "ENGINE": os.getenv("DB_MYSQL_ENGINE"),
+        "USER": os.getenv("DB_MYSQL_USER"),
+        "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
+        "HOST": os.getenv("DB_MYSQL_HOST"),
+        "PORT": os.getenv("DB_MYSQL_PORT"),
     }
- } 
+}
 
 
 # Password validation
@@ -208,16 +212,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
@@ -225,58 +229,52 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us' # ingles
-#LANGUAGE_CODE = 'es-us' # español
+LANGUAGE_CODE = "en-us"  # ingles
+# LANGUAGE_CODE = 'es-us' # español
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = "UTC"
 
 USE_I18N = True
 
 USE_TZ = True
 
-#DATE_INPUT_FORMATS = ['%d/%m/%y', '%Y-%m-%d']
+# DATE_INPUT_FORMATS = ['%d/%m/%y', '%Y-%m-%d']
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = None
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
-STATIC_URL = '/static/'
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR,"static"),
+    os.path.join(BASE_DIR, "static"),
 ]
-STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR,"media")
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
-MESSAGE_TAGS = {
-    messages.ERROR:'danger'
-}
+MESSAGE_TAGS = {messages.ERROR: "danger"}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly'
-    ]
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
+    ],
 }
 
 SWAGGER_SETTINGS = {
-    'SECURITY_DEFINITIONS': {
-        'Bearer': {
-            'type': 'apiKey',
-            'name': 'Authorization',
-            'in': 'header'
-        }
+    "SECURITY_DEFINITIONS": {
+        "Bearer": {"type": "apiKey", "name": "Authorization", "in": "header"}
     },
-    'USE_SESSION_AUTH': False,
+    "USE_SESSION_AUTH": False,
 }
 
 
@@ -288,7 +286,7 @@ UNFOLD = {
         "light": lambda request: static("icon-light.svg"),  # light mode
         "dark": lambda request: static("icon-dark.svg"),  # dark mode
     },
-    #"SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
+    # "SITE_LOGO": lambda request: static("logo.svg"),  # both modes, optimise for 32px height
     "SITE_LOGO": {
         "light": lambda request: static("logo-light.svg"),  # light mode
         "dark": lambda request: static("logo-dark.svg"),  # dark mode
@@ -304,7 +302,7 @@ UNFOLD = {
     ],
     "INCLUDE_CDN_CSS": [
         "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",  # o el que prefieras
-    ]
+    ],
 }
 
 # def dashboard_callback(request, context):
@@ -333,4 +331,3 @@ UNFOLD = {
 
 # def permission_callback(request):
 #     return request.user.has_perm("api.change_model") """
-
