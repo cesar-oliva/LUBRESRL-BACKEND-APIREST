@@ -201,10 +201,10 @@ DATABASES = {
     "default": {
         "NAME": os.getenv("DB_MYSQL_NAME"),
         "ENGINE": os.getenv("DB_MYSQL_ENGINE"),
-        "USER": os.getenv("DB_USER"),
-        "PASSWORD": os.getenv("DB_PASSWORD"),
-        "HOST": os.getenv("DB_HOST"),
-        "PORT": os.getenv("DB_PORT"),
+        "USER": os.getenv("DB__MYSQL_USER"),
+        "PASSWORD": os.getenv("DB__MYSQL_PASSWORD"),
+        "HOST": os.getenv("DB__MYSQL_HOST"),
+        "PORT": os.getenv("DB__MYSQL_PORT"),
     }
 }
 
