@@ -36,11 +36,11 @@ class RequirementEvaluation(AbstractAudit):
     evaluator = models.CharField(max_length=255, verbose_name='evaluador') 
     requirement_regulatory = models.OneToOneField(
         RequirementRegulatory, 
-        on_delete=models.CASCADE, 
+        on_delete=models.PROTECT, 
         related_name='requerimiento')
     business_unit = models.ForeignKey(
         BusinessUnit,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='unidad_negocio'
     )
     def clean(self):

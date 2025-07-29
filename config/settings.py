@@ -86,6 +86,8 @@ LOCAL_APPS = [
     "apps.training",
     "apps.sma",
     "apps.supply",
+    "apps.requirement",
+    "apps.report",
 ]
 
 # Combinar todas las aplicaciones

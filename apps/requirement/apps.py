@@ -3,4 +3,4 @@ from django.apps import AppConfig
 
 class RequirementConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'requirement'
+    name = 'apps.requirement'

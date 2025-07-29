@@ -1,6 +1,6 @@
 from django.db import models
 from apps.abstract.models.audit_base_model import AbstractAudit
-from apps.requirement.model.requirement_authority_model import RequirementAuthority
+from apps.requirement.models.requirement_authority_model import RequirementAuthority
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from django.core.exceptions import ValidationError
 
@@ -19,7 +19,7 @@ class RequirementSource(AbstractAudit):
     description = models.TextField(verbose_name="descripción")
     requirement_authority = models.ForeignKey(
         RequirementAuthority,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="requirement_sources",
         verbose_name="autoridad",
     )

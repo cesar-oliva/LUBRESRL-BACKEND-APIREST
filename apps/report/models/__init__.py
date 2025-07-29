@@ -1,0 +1,3 @@
+from .analysis_laboratory_report_model import AnalysisLaboratoryReport
+from .fire_extinguisher_report_model import FireExtinguisherReport
+

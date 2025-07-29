@@ -1,3 +1,3 @@
-from django.db import models
+from apps.requirement.models import *
 
 # Create your models here.
