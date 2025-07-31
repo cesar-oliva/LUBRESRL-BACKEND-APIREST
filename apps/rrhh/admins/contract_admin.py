@@ -3,7 +3,7 @@ from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline
 from apps.enterprise.models.workstation_rotation_model import WorkstationRotation
 from apps.rrhh.resources.contract_resource import ContractResource
-from apps.rrhh.admin.mixins_admin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
+from apps.rrhh.admins.mixins_admin import (ContractAdminMixin, PersonAdminMixin,ImagePreviewMixin)
 from apps.common.utils.simple_list_filter_util import IsActiveFilter
 from apps.rrhh.services.contractService import ContractService
 from apps.rrhh.models.contract_model import Contract

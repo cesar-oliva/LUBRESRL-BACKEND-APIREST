@@ -3,6 +3,7 @@ from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from apps.rrhh.resources.type_of_contract_resource import TypeOfContractResource
 
+
 class TypeOfContractAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TypeOfContractResource]
-    list_display = ('code','description','is_active') 
+    list_display = ("code", "description", "is_active")

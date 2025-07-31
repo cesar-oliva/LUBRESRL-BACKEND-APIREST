@@ -1,1 +1,1 @@
-from apps.sma.admin import *
+from apps.sma.admins import *

@@ -1,1 +1,1 @@
-from apps.enterprise.admin import * 
+from apps.enterprise.admins import * 

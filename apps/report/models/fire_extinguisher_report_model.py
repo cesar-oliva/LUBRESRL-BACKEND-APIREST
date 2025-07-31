@@ -13,6 +13,6 @@ class FireExtinguisherReport(AbstractReport):
 
     extinguishers = models.ManyToManyField(
         FireExtinguisher,
-        related_name="extinguisher_reports",
+        related_name="extinguisher",
         verbose_name="matafuegos incluidos",
     )

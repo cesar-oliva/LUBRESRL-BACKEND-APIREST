@@ -1,2 +1,1 @@
-from apps.tenant.admin import *
-
+from apps.tenant.admins import *

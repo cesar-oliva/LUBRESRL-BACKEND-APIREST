@@ -7,13 +7,13 @@ from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
 from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.rrhh.models.vacation_trip_model import VacationTrip
 
-from apps.rrhh.admin.employee_admin import EmployeeAdmin
-from apps.rrhh.admin.contract_admin import ContractAdmin
-from apps.rrhh.admin.type_of_contract_admin import TypeOfContractAdmin
-from apps.rrhh.admin.employment_agreement_admin import EmploymentAgreementAdmin
-from apps.rrhh.admin.social_security_admin import SocialSecurityAdmin
-from apps.rrhh.admin.vacation_summary_admin import VacationSummaryAdmin
-from apps.rrhh.admin.vacation_trip_admin import VacationTripAdmin
+from apps.rrhh.admins.employee_admin import EmployeeAdmin
+from apps.rrhh.admins.contract_admin import ContractAdmin
+from apps.rrhh.admins.type_of_contract_admin import TypeOfContractAdmin
+from apps.rrhh.admins.employment_agreement_admin import EmploymentAgreementAdmin
+from apps.rrhh.admins.social_security_admin import SocialSecurityAdmin
+from apps.rrhh.admins.vacation_summary_admin import VacationSummaryAdmin
+from apps.rrhh.admins.vacation_trip_admin import VacationTripAdmin
 
 def safe_register(model, admin_class):
     try:

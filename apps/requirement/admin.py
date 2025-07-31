@@ -1,1 +1,1 @@
-from apps.requirement.admin import *
+from apps.requirement.admins import *

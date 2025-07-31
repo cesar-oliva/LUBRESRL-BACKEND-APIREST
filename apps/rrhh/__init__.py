@@ -1,3 +1,3 @@
 import apps
-from rrhh.models import *
-from enterprise.models import *
+from apps.rrhh.models import *
+from apps.enterprise.models import *
