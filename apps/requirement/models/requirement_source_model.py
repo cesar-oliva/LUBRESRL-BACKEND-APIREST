@@ -1,5 +1,5 @@
 from django.db import models
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.requirement.models.requirement_authority_model import RequirementAuthority
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from django.core.exceptions import ValidationError

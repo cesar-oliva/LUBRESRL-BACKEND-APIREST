@@ -18,7 +18,6 @@ APPS_ON_TENANTS = [
     "easyaudit",
     "delivery",
     "supply",
-    "report",
     "requirement",
 ]
 

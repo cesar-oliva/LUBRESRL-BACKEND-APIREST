@@ -1,5 +1,5 @@
 from django.db import models
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from .requirement_category_model import RequirementCategory
 from .requirement_source_model import RequirementSource
 
@@ -12,7 +12,7 @@ class RequirementRegulatory(AbstractAudit):
         verbose_name_plural = "requirement regulatories"
 
     def __str__(self):
-        return f"{self.code or '---'} - {self.description[:50]}"
+        return f"{self.code or '---'} - {self.requirement_source.name}"
 
     code = models.CharField(max_length=200, verbose_name="código")
     description = models.TextField(verbose_name="descripción")

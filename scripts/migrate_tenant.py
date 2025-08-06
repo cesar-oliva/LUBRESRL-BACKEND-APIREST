@@ -1,6 +1,9 @@
-
-#python .\scripts\migrate_tenant.py sma --database lubresrl
-#python .\scripts\migrate_tenant.py sma --database intrasrl
+# python migrate.py
+# python migrate.py sma
+# python migrate.py --database lubresrl
+# python migrate.py sma --database lubresrl
+# python migrate.py sma --fake
+# python migrate.py --fake
 
 import os
 import sys
@@ -15,27 +18,76 @@ if BASE_DIR not in sys.path:
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
 
-# Parser de argumentos
-parser = argparse.ArgumentParser(description="Run migration on specific app and database.")
-parser.add_argument("app", help="App name to migrate (e.g., 'sma')")
-parser.add_argument("--database", default="default", help="Database alias to apply migrations (default: 'default')")
-
-args = parser.parse_args()
-app_label = args.app
-db_alias = args.database
-
-print("✅ Django setup completado")
-
-# Carga dinámica de bases multitenant
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 from django.conf import settings
-
-loadDynamicDatabases(force_reload=True)
-print(f"🔌 Bases cargadas: {list(settings.DATABASES.keys())}")
-
-# Ejecutar migración
 from django.core.management import call_command
 
-print(f"→ Ejecutando migración para app: `{app_label}` en base: `{db_alias}`")
-call_command("migrate", app_label, database=db_alias, verbosity=2, stdout=sys.stdout)
-print("✔️ Migración finalizada")
+
+def migrate(app_label=None, db_aliases=None, fake=False):
+    print("✅ Django setup completado")
+
+    # Cargar bases dinámicas (multitenant)
+    loadDynamicDatabases(force_reload=True)
+    all_dbs = list(settings.DATABASES.keys())
+
+    # Si no se especifican bases, usar todas
+    dbs_to_use = db_aliases if db_aliases else all_dbs
+    print(f"🔌 Bases a migrar: {dbs_to_use}")
+
+    # Si no se especifica app, usar todas las apps: Django, terceros y propias
+    if not app_label:
+        from config.settings import DJANGO_APPS, THIRD_PARTY_APPS, LOCAL_APPS
+
+        all_apps = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+        apps_to_migrate = [app.split(".")[-1] for app in all_apps]
+        print(f"🚀 Migrando todas las apps: {apps_to_migrate}")
+    else:
+        apps_to_migrate = [app_label]
+        print(f"🚀 Migrando solo la app: {app_label}")
+
+    for db in dbs_to_use:
+        print(f"\n=== Migrando base: '{db}' ===")
+        for app in apps_to_migrate:
+            print(
+                f"→ Migrando app '{app}' en base '{db}'{' con --fake' if fake else ''}..."
+            )
+            try:
+                call_command(
+                    "migrate",
+                    app,
+                    database=db,
+                    verbosity=2,
+                    stdout=sys.stdout,
+                    fake=fake,
+                )
+                print(f"✔️ Migración completada para app '{app}' en base '{db}'")
+            except Exception as e:
+                print(f"❌ Error migrando app '{app}' en base '{db}': {e}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Migrar apps en una o varias bases de datos."
+    )
+
+    parser.add_argument(
+        "app",
+        nargs="?",
+        help="Nombre de la app a migrar. Si no se pasa, se migran todas las apps.",
+    )
+    parser.add_argument(
+        "--database",
+        help="Alias de la base de datos a usar. Si no se pasa, se migran todas las bases.",
+    )
+    parser.add_argument(
+        "--fake",
+        action="store_true",
+        help="Ejecutar migración en modo fake (no aplicar cambios reales)",
+    )
+
+    args = parser.parse_args()
+
+    # Pasamos una lista con la base si se especificó
+    dbs = [args.database] if args.database else None
+
+    migrate(app_label=args.app, db_aliases=dbs, fake=args.fake)

@@ -1,6 +1,6 @@
 from django.db import models
 from apps.rrhh.models.contract_model import Contract
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
 
 class VacationSummary(AbstractAudit):

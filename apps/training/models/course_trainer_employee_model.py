@@ -1,5 +1,5 @@
 from django.db import models
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.training.models.course_trainer_model import CourseTrainer
 from apps.rrhh.models.employee_model import Employee
 

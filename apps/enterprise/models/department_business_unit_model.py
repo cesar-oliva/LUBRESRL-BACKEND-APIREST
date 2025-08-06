@@ -1,7 +1,7 @@
 from django.db import models
 from apps.enterprise.models.department_model import Department
 from apps.enterprise.models.business_unit_model import BusinessUnit
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
 # Tabla intermedia entre Department y BusinessUnit
 class DepartmentBusinessUnit(AbstractAudit):

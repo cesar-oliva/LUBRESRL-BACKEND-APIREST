@@ -74,25 +74,66 @@ class RequirementEvaluation #LightGreen{
     +  clean()
 }
 
+abstract AbstractEvidence #LightYellow{
+    - issue_date : date
+    - validity_in_days : number
+    - expiration_date : date
+    - approval : ApprovalChoice
+    - notes : string
+    - pdf_file : string
+    --
+    + __str__()
+    + clean()
+    +  is_expired()
+    +  is_about_to_expire()
+    +  days_remaining()
+    + latest_inspection()
+    + status()
+}
+
+class FireExtinguisherEvidence #LightGreen{
+    --
+    + __str__()
+}
+
+class AnalysisLaboratoryEvidence #LightGreen{
+    - description : string
+    - sampling_point : string
+    - usage : string
+    - water_supply_system : string
+    - validity_in_days : number
+    --
+    + __str__()
+}
+
+class ReportSupplier #LightGreen{
+    + report : AbstractReport
+    + supplier : Supplier
+    + laboratory_analysis : LaboratoryAnalysisAssignment
+    --
+    + __str__()
+}
+
 'herencia
+AnalysisLaboratoryEvidence --|> AbstractEvidence : es un >
+FireExtinguisherEvidence --|> AbstractEvidence : es un >
 
 'asociación
 RequirementAuthority --> JurisdictionChoice : usa
 RequirementEvaluation --> ComplianceChoice: usa
+AnalysisLaboratoryEvidence --> LaboratoryAnalysis : basado en >
+AbstractEvidence --> ApprovalChoice: usa
 
 'agregación
-RequirementEvaluation "1" o-- "1..*" AbstractReport : evidenciado por >
-RequirementRegulatory "1" o-- "1..*" AbstractReport : se cumple con >
+RequirementEvaluation "1" o-- "1..*" AbstractEvidence : evidenciado por >
+RequirementRegulatory "1..*" o-- "1..*" AbstractEvidence : se cumple con >
 RequirementAuthority "1" o--> "0..*" RequirementSource : emite >
 RequirementSource "1" o--> "0..*" RequirementRegulatory : contiene >
 RequirementCategory "1" o--> "0..*" RequirementRegulatory : clasifica >
 RequirementEvaluation "1" o--> "0..*" RequirementRegulatory : evalua >
 
 'composición
-
-
-
-
+FireExtinguisherEvidence "1" *-- "1..*" FireExtinguisher : incluye >
 
 
 
@@ -185,65 +226,6 @@ RiskAnalysis --> LevelChoice: usa
 
 'composición
 
-
-
-
-'/*APP: REPORT*/
-
-abstract AbstractReport #LightYellow{
-    - issue_date : date
-    - validity_in_days : number
-    - expiration_date : date
-    - approval : ApprovalChoice
-    - notes : string
-    - pdf_file : string
-    --
-    + __str__()
-    + clean()
-    +  is_expired()
-    +  is_about_to_expire()
-    +  days_remaining()
-    + latest_inspection()
-    + status()
-}
-
-class FireExtinguisherReport #LightGreen{
-    --
-    + __str__()
-}
-
-class AnalysisLaboratoryReport #LightGreen{
-    - description : string
-    - sampling_point : string
-    - usage : string
-    - water_supply_system : string
-    - is_mandatory : boolean
-    --
-    + __str__()
-}
-
-class ReportSupplier #LightGreen{
-    + report : AbstractReport
-    + supplier : Supplier
-    + laboratory_analysis : LaboratoryAnalysisAssignment
-    --
-    + __str__()
-}
-
-'herencia
-AnalysisLaboratoryReport --|> AbstractReport : es un >
-FireExtinguisherReport --|> AbstractReport : es un >
-
-'asociación
-AnalysisLaboratoryReport --> LaboratoryAnalysis : basado en >
-AbstractReport --> ApprovalChoice: usa
-
-
-'agregación
-
-
-'composición
-FireExtinguisherReport "1" *-- "1..*" FireExtinguisher : incluye >
 
 '/*APP: ENTERPRISE*/
 

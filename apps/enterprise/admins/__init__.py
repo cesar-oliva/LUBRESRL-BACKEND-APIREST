@@ -4,6 +4,3 @@ from .department_business_unit_admin import *
 from .enterprise_admin import *
 from .workstation_admin import *
 from .workstation_rotation_admin import *
-from .requirement_source_admin import *
-from .requirement_category_admin import *
-from .requirement_admin import *

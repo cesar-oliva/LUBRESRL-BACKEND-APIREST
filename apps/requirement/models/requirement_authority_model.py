@@ -1,6 +1,6 @@
 from django.db import models
-from apps.abstract.models.audit_base_model import AbstractAudit
-from apps.common.enums.jurisdiction_choice_enum import JurisdictionChoice
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
+from apps.requirement.enums.jurisdiction_choice_enum import JurisdictionChoice
 
 
 class RequirementAuthority(AbstractAudit):

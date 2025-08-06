@@ -3,7 +3,7 @@ from apps.enterprise.models.business_unit_model import BusinessUnit
 from apps.enterprise.models.workstation_model import Workstation
 from apps.rrhh.models.contract_model import Contract
 from apps.enterprise.models.department_model import Department
-from apps.abstract.models.audit_base_model import AbstractAudit
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
 # Create your models here.
 class WorkstationRotation(AbstractAudit):

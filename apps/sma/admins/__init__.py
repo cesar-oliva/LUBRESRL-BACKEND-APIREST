@@ -2,11 +2,6 @@ from .execution_control_admin import *
 from .risk_analysis_admin import *
 from .task_todo_admin import *
 from .risk_assessment_admin import *
-from .requirement_source_admin import *
-from .requirement_category_admin import *
-from .requirement_admin import *
 from .fire_extinguisher_admin import *
-from .fire_extinguisher_inspection_report_admin import *
 from .laboratory_analysis_admin import *
-from .laboratory_analysis_assignment_admin import *
-from .laboratory_analysis_inspection_report_admin import *
+

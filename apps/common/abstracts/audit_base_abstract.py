@@ -5,7 +5,7 @@ from django.db.models import CharField, TextField
 class AbstractAudit(models.Model):
     class Meta:
         abstract = True
-        app_label = 'abstract'
+        app_label = 'common'
         verbose_name = 'audit'
         verbose_name_plural = 'audits'
     
