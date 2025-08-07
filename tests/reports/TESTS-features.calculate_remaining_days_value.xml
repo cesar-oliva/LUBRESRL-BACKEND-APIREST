@@ -1,19 +1,29 @@
-<testsuite name="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" tests="3" errors="0" failures="0" skipped="0" time="0.033858" timestamp="2025-07-31T12:44:44.180069" hostname="SERVERHP"><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.1 " status="passed" time="0.022764"><system-out>
+<testsuite name="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" tests="3" errors="0" failures="2" skipped="0" time="0.019171" timestamp="2025-08-07T12:17:48.634955" hostname="SERVERHP"><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.1 " status="failed" time="0.010913"><failure type="AssertionError" message="Esperado 11.0 pero se obtuvo 16">
+<![CDATA[
+Failing step: Then el resultado debería ser 11 ... failed in 0.001s
+Location: apps/rrhh/tests/acceptance/features/calculate_remaining_days_value.feature:11
+Assertion Failed: Esperado 11.0 pero se obtuvo 16]]>
+</failure><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.1 
     Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.002s
-    And viajes aprobados y pendientes con los siguientes viajes: ... passed in 0.018s
+    And viajes aprobados y pendientes con los siguientes viajes: ... passed in 0.007s
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-05 | A     |
       | 2025-07-10 | 2025-07-12 | R     |
-    When calculo los días restantes de vacaciones para cada uno ... passed in 0.002s
-    Then el resultado debería ser 11 ... passed in 0.001s
+    When calculo los días restantes de vacaciones para cada uno ... passed in 0.001s
+    Then el resultado debería ser 11 ... failed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.2 " status="passed" time="0.004468"><system-out>
+</system-out></testcase><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.2 " status="failed" time="0.004223"><failure type="AssertionError" message="Esperado 16.5 pero se obtuvo 17.5">
+<![CDATA[
+Failing step: Then el resultado debería ser 16.5 ... failed in 0.001s
+Location: apps/rrhh/tests/acceptance/features/calculate_remaining_days_value.feature:11
+Assertion Failed: Esperado 16.5 pero se obtuvo 17.5]]>
+</failure><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.2 
@@ -22,22 +32,22 @@
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-03 | A     |
       | 2025-07-10 | 2025-07-10 | C     |
-    When calculo los días restantes de vacaciones para cada uno ... passed in 0.002s
-    Then el resultado debería ser 16.5 ... passed in 0.001s
+    When calculo los días restantes de vacaciones para cada uno ... passed in 0.001s
+    Then el resultado debería ser 16.5 ... failed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.3 " status="passed" time="0.006626"><system-out>
+</system-out></testcase><testcase classname="features.calculate_remaining_days_value.Realizar el calculo de los dias restantes de vacaciones" name="Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.3 " status="passed" time="0.004036"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y pendientes -- @1.3 
     Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.001s
-    And viajes aprobados y pendientes con los siguientes viajes: ... passed in 0.002s
+    And viajes aprobados y pendientes con los siguientes viajes: ... passed in 0.001s
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-07 | A     |
       | 2025-07-10 | 2025-07-15 | A     |
-    When calculo los días restantes de vacaciones para cada uno ... passed in 0.003s
+    When calculo los días restantes de vacaciones para cada uno ... passed in 0.001s
     Then el resultado debería ser 8 ... passed in 0.001s
 
 @scenario.end

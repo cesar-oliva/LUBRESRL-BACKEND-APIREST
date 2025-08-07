@@ -1,48 +1,97 @@
 import os
 import sys
 import subprocess
+import django
+from django.conf import settings
+import logging 
 
 
+logger = logging.getLogger(__name__)
+
+# Configurar entorno Django lo antes posible
+project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ["PYTHONPATH"] = project_root
+sys.path.insert(0, project_root)
+
+# Inicializar Django
+django.setup()
+
+# Cargar conexiones dinámicas y tenant
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+from apps.tenant.utils.tenant_context_util import setCurrentTenant
+
+logger.info("⚙️ Ejecutando loadDynamicDatabases...")
+loadDynamicDatabases(force_reload=True)
+
+logger.info("🗄️ Seteando conexiones de base de datos...")
+databases = ['default', 'intrasrl', 'lubresrl']
+
+if 'lubresrl' not in settings.DATABASES:
+    raise Exception("❌ La conexión 'lubresrl' NO está registrada en settings.DATABASES")
+
+setCurrentTenant('lubresrl')
+print(f"✅ Conexiones de DB cargadas: {list(settings.DATABASES.keys())}")
+
+# Función para buscar apps con features
+def find_apps_with_features(apps_root):
+    apps = []
+    for entry in os.listdir(apps_root):
+        app_path = os.path.join(apps_root, entry)
+        features_path = os.path.join(app_path, "tests", "acceptance", "features")
+        if os.path.isdir(features_path):
+            apps.append(entry)
+    return apps
+
+# Main de ejecución
 def main():
-    if len(sys.argv) != 2:
-        print("Uso: python run_acceptance_tests.py <nombre_app>")
+    apps_root = os.path.join(project_root, "apps")
+    available_apps = find_apps_with_features(apps_root)
+
+    app_name = sys.argv[1] if len(sys.argv) == 2 else "all"
+    if app_name != "all" and app_name not in available_apps:
+        print(f"❌ La app '{app_name}' no tiene tests de aceptación o no existe.")
         sys.exit(1)
 
-    app_name = sys.argv[1]
-    features_path = os.path.join("apps", app_name, "tests", "acceptance", "features")
+    apps_to_run = available_apps if app_name == "all" else [app_name]
+    if not apps_to_run:
+        print("⚠️ No se encontraron apps con tests de aceptación.")
+        sys.exit(0)
 
-    if not os.path.exists(features_path):
-        print(f"❌ No se encontró la ruta: {features_path}")
-        sys.exit(1)
+    any_test_run = False
 
-    # Configura variables de entorno
-    os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
-    os.environ["PYTHONPATH"] = "."
+    for app in apps_to_run:
+        features_path = os.path.join(apps_root, app, "tests", "acceptance", "features")
 
-    # Limpia resultados anteriores
-    allure_results_dir = "allure-results"
-    if os.path.exists(allure_results_dir):
-        import shutil
+        if not os.path.isdir(features_path):
+            print(f"⚠️ No existe la carpeta features para la app '{app}', saltando...")
+            continue
 
-        shutil.rmtree(allure_results_dir)
+        feature_files = [f for f in os.listdir(features_path) if f.endswith(".feature")]
+        if not feature_files:
+            print(f"⚠️ No se encontraron features para la app '{app}', saltando...")
+            continue
 
-    print(f"🔎 Ejecutando pruebas de aceptación para la app '{app_name}'...")
-    result = subprocess.run(
-        [
+        print(f"🔎 Ejecutando pruebas de aceptación para la app '{app}'...")
+
+        cmd = [
             "behave",
-            "-f",
-            "allure_behave.formatter:AllureFormatter",
-            "-o",
-            allure_results_dir,
+            "-f", "allure_behave.formatter:AllureFormatter",
+            "-o", "allure-results",
             features_path,
         ]
-    )
 
-    if result.returncode != 0:
-        print("❌ Error ejecutando behave")
-        sys.exit(result.returncode)
+        result = subprocess.run(cmd).returncode
+        any_test_run = True
 
-    # Verifica que allure esté instalado
+        if result != 0:
+            print(f"❌ Error ejecutando behave para la app '{app}'")
+
+    if not any_test_run:
+        print("⚠️ No se ejecutaron tests para ninguna app.")
+        sys.exit(0)
+
+    # Verificar Allure y generar reporte
     try:
         subprocess.run(
             ["allure", "--version"],
@@ -56,8 +105,7 @@ def main():
         sys.exit(1)
 
     print("📊 Generando y abriendo el reporte Allure...")
-    subprocess.run(["allure", "serve", allure_results_dir])
-
+    subprocess.run(["allure", "serve", "allure-results"])
 
 if __name__ == "__main__":
     main()
