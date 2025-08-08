@@ -15,5 +15,6 @@ class LaboratoryAnalysisResource(resources.ModelResource):
         fields = (
             'id',
             'description',
+            'expiration_date',
         )
 

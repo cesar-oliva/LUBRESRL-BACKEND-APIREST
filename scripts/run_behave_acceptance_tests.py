@@ -92,21 +92,5 @@ def main():
         print("⚠️ No se ejecutaron tests para ninguna app.")
         sys.exit(0)
 
-    # -------------------- ALLURE REPORT --------------------
-    try:
-        subprocess.run(
-            ["allure", "--version"],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print("❌ Error: Allure no está instalado o no está en el PATH.")
-        print("   Podés instalarlo desde: https://docs.qameta.io/allure/")
-        sys.exit(1)
-
-    print("📊 Generando y abriendo el reporte Allure...")
-    subprocess.run(["allure", "serve", "allure-results"])
-
 if __name__ == "__main__":
     main()
