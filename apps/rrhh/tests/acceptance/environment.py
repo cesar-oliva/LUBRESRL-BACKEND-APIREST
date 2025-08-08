@@ -16,7 +16,7 @@ def before_all(context):
     loadDynamicDatabases(force_reload=True)
     
     print("�️ Seteando conexiones de base de datos...")
-    context.databases = ['default', 'intrasrl', 'lubresrl']
+    context.databases = ['intrasrl', 'lubresrl']
 
     if 'lubresrl' not in settings.DATABASES:
         raise Exception("La conexión 'lubresrl' NO está registrada en settings.DATABASES")

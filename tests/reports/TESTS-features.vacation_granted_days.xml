@@ -1,0 +1,53 @@
+<testsuite name="features.vacation_granted_days.Gestión de vacaciones: cálculo de días otorgados" tests="3" errors="3" failures="0" skipped="0" time="0.0" timestamp="2025-08-07T14:45:42.025213" hostname="SERVERHP"><testcase classname="features.vacation_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato" status="error" time="0"><error type="NoneType" message="None">
+<![CDATA[
+Failing step: Given un contrato con fecha de inicio el 2020-01-01 ... undefined in 0.000s
+Location: apps/rrhh/tests/acceptance/features/vacation_granted_days.feature:7
+None]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato
+    Given un contrato con fecha de inicio el 2020-01-01 ... undefined in 0.000s
+    And el contrato está activo ... undefined in 0.000s
+    When calculo los días otorgados por vacaciones ... undefined in 0.000s
+    Then el empleado debería tener 21 días de vacaciones otorgados ... undefined in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.vacation_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Un contrato no activo no otorga días de vacaciones" status="error" time="0"><error type="NoneType" message="None">
+<![CDATA[
+Failing step: Given un contrato con fecha de inicio el 2020-01-01 ... undefined in 0.000s
+Location: apps/rrhh/tests/acceptance/features/vacation_granted_days.feature:13
+None]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Un contrato no activo no otorga días de vacaciones
+    Given un contrato con fecha de inicio el 2020-01-01 ... undefined in 0.000s
+    And el contrato está inactivo ... undefined in 0.000s
+    When calculo los días otorgados por vacaciones ... undefined in 0.000s
+    Then el empleado debería tener 0 días de vacaciones otorgados ... undefined in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.vacation_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Un contrato con menos de 6 meses de antigüedad asigna 1 día por cada 20 días hábiles" status="error" time="0"><error type="NoneType" message="None">
+<![CDATA[
+Failing step: Given un contrato con fecha de inicio el 2025-06-01 ... undefined in 0.000s
+Location: apps/rrhh/tests/acceptance/features/vacation_granted_days.feature:19
+None]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+  Scenario: Un contrato con menos de 6 meses de antigüedad asigna 1 día por cada 20 días hábiles
+    Given un contrato con fecha de inicio el 2025-06-01 ... undefined in 0.000s
+    And el contrato está activo ... undefined in 0.000s
+    And hoy es 2025-08-01 ... undefined in 0.000s
+    When calculo los días otorgados por vacaciones ... undefined in 0.000s
+    Then el empleado debería tener 3 días de vacaciones otorgados ... undefined in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

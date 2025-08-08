@@ -1,4 +1,4 @@
-<testsuite name="features.tenant.Tenant context verification" tests="1" errors="0" failures="0" skipped="0" time="0.00073" timestamp="2025-08-07T11:53:57.807715" hostname="SERVERHP"><testcase classname="features.tenant.Tenant context verification" name="Verify current tenant is correctly set" status="passed" time="0.00073"><system-out>
+<testsuite name="features.tenant.Tenant context verification" tests="1" errors="0" failures="0" skipped="0" time="0.000804" timestamp="2025-08-08T08:30:22.859876" hostname="SERVERHP"><testcase classname="features.tenant.Tenant context verification" name="Verify current tenant is correctly set" status="passed" time="0.000804"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario: Verify current tenant is correctly set

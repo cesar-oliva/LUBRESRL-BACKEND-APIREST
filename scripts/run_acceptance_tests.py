@@ -3,37 +3,37 @@ import sys
 import subprocess
 import django
 from django.conf import settings
-import logging 
+import logging
 
-
+# -------------------- SETUP DJANGO --------------------
 logger = logging.getLogger(__name__)
 
-# Configurar entorno Django lo antes posible
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 os.environ["PYTHONPATH"] = project_root
 sys.path.insert(0, project_root)
 
-# Inicializar Django
 django.setup()
 
-# Cargar conexiones dinámicas y tenant
+# -------------------- CARGAR TENANTS --------------------
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 from apps.tenant.utils.tenant_context_util import setCurrentTenant
 
-logger.info("⚙️ Ejecutando loadDynamicDatabases...")
+print("⚙️ Cargando conexiones dinámicas...")
 loadDynamicDatabases(force_reload=True)
 
-logger.info("🗄️ Seteando conexiones de base de datos...")
-databases = ['default', 'intrasrl', 'lubresrl']
+# Solo tenants permitidos
+allowed_tenants = ['intrasrl', 'lubresrl']
 
-if 'lubresrl' not in settings.DATABASES:
-    raise Exception("❌ La conexión 'lubresrl' NO está registrada en settings.DATABASES")
+print("🗄️ Validando conexiones permitidas...")
+for tenant in allowed_tenants:
+    if tenant not in settings.DATABASES:
+        raise Exception(f"❌ La conexión '{tenant}' NO está en settings.DATABASES")
 
-setCurrentTenant('lubresrl')
-print(f"✅ Conexiones de DB cargadas: {list(settings.DATABASES.keys())}")
+print(f"✅ Conexiones disponibles: {list(settings.DATABASES.keys())}")
+setCurrentTenant('lubresrl')  # Tenant inicial por defecto
 
-# Función para buscar apps con features
+# -------------------- BUSCAR APPS CON FEATURES --------------------
 def find_apps_with_features(apps_root):
     apps = []
     for entry in os.listdir(apps_root):
@@ -43,7 +43,7 @@ def find_apps_with_features(apps_root):
             apps.append(entry)
     return apps
 
-# Main de ejecución
+# -------------------- MAIN SCRIPT --------------------
 def main():
     apps_root = os.path.join(project_root, "apps")
     available_apps = find_apps_with_features(apps_root)
@@ -54,6 +54,7 @@ def main():
         sys.exit(1)
 
     apps_to_run = available_apps if app_name == "all" else [app_name]
+
     if not apps_to_run:
         print("⚠️ No se encontraron apps con tests de aceptación.")
         sys.exit(0)
@@ -91,7 +92,7 @@ def main():
         print("⚠️ No se ejecutaron tests para ninguna app.")
         sys.exit(0)
 
-    # Verificar Allure y generar reporte
+    # -------------------- ALLURE REPORT --------------------
     try:
         subprocess.run(
             ["allure", "--version"],
