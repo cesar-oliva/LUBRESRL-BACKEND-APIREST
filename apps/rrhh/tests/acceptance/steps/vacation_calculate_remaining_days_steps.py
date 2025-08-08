@@ -17,7 +17,7 @@ def step_given_vacation_summary(context, total_dias):
     context.trips = []
 
 @given('viajes con los siguientes datos:')
-def step_given_viajes(context):
+def step_given_travels(context):
     for row in context.table:
         trip = VacationTrip.objects.create(
             start_date=datetime.strptime(row['start_date'], '%Y-%m-%d').date(),
@@ -28,7 +28,7 @@ def step_given_viajes(context):
         context.trips.append(trip)
 
 @when('calculo los días restantes de vacaciones para el empleado')
-def step_when_calculo_dias_restantes(context):
+def step_when_calculate_remaining_days(context):
     from apps.rrhh.repositories import vacationSummaryRepository
     vacationSummaryRepository.get_approved_and_pending_trips = MagicMock(
     return_value=[
@@ -40,6 +40,6 @@ def step_when_calculo_dias_restantes(context):
     )
 
 @then('el resultado debería ser {dias_restantes:g}')
-def step_then_verifico_resultado(context, dias_restantes):
+def step_then_verify_result(context, dias_restantes):
     assert abs(context.remaining_days - dias_restantes) < 0.01, \
         f"Esperado {dias_restantes}, pero fue {context.remaining_days}"

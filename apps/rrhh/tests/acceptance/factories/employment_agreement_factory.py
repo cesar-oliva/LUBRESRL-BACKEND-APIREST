@@ -6,6 +6,6 @@ class EmploymentAgreementFactory(DjangoModelFactory):
     class Meta:
         model = EmploymentAgreement
 
-    code = factory.Faker('bothify', text='CT-##')
+    code = factory.Sequence(lambda n: f"CT{n:03d}")
     description = factory.Faker('word')
 

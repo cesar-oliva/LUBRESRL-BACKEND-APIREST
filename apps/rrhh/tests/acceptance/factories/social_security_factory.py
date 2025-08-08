@@ -10,7 +10,7 @@ class SocialSecurityFactory(DjangoModelFactory):
     class Meta:
         model = SocialSecurity
 
-    code = factory.Faker('bothify', text='CT-##')
+    code = factory.Sequence(lambda n: f"CT{n:03d}")
     description = factory.Faker('word')
     acronym = factory.Faker('lexify', text='????') 
     phone = factory.LazyAttribute(lambda obj: re.sub(r'\D', '', faker.phone_number())[:10])

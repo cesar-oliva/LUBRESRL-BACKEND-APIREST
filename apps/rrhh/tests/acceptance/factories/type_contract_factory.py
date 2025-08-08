@@ -6,5 +6,4 @@ class TypeOfContractFactory(DjangoModelFactory):
     class Meta:
         model = TypeOfContract
 
-    code = factory.Faker('bothify', text='CT-##')
-    description = factory.Faker('word')
+    code = factory.Sequence(lambda n: f"CT{n:03d}")

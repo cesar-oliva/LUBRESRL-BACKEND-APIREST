@@ -5,11 +5,11 @@ from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculato
 class VacationCalculator(ABC):
 
     @abstractmethod
-    def calculate(self, start_date, end_date=None):
+    def calculate_granted_days(self, start_date, end_date=None):
         pass
 
 class StandardVacationCalculator(VacationCalculator):
-    def calculate(self, start_date, current_date=None):
+    def calculate_granted_days(self, start_date, current_date=None):
         if current_date is None:
             current_date = date.today()
 
