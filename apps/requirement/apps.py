@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class RequirementConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'apps.requirement'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.requirement"

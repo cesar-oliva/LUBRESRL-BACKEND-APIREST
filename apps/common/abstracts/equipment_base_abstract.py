@@ -5,18 +5,18 @@ from apps.enterprise.models.business_unit_model import BusinessUnit
 from apps.enterprise.models.department_model import Department
 from apps.supply.models.supplier_model import Supplier
 
+
 class AbstractEquipment(AbstractAudit):
- 
+
     class Meta:
         abstract = True
-        app_label = 'common'
+        app_label = "common"
         verbose_name = "equipment"
         verbose_name_plural = "equipments"
 
-
     def __str__(self):
         return f"{self.code} - {self.name}"
-    
+
     business_unit = models.ForeignKey(
         BusinessUnit,
         null=True,
@@ -31,7 +31,9 @@ class AbstractEquipment(AbstractAudit):
         on_delete=models.CASCADE,
         verbose_name="Departamento",
     )
-    acquisition_date = models.DateField(verbose_name= "fecha compra",null=True,blank=True)
+    acquisition_date = models.DateField(
+        verbose_name="fecha compra", null=True, blank=True
+    )
     supply = models.ForeignKey(
         Supplier,
         on_delete=models.SET_NULL,
@@ -40,7 +42,7 @@ class AbstractEquipment(AbstractAudit):
         related_name="%(class)s_supply",
         verbose_name="proveedor",
     )
-    
+
     @property
     def antiguedad(self):
         if self.acquisition_date:
@@ -48,6 +50,3 @@ class AbstractEquipment(AbstractAudit):
             delta = today - self.acquisition_date
             return delta.days // 365  # Años aproximados
         return None
-
-    
-    

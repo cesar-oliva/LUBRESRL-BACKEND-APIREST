@@ -1,7 +1,9 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from apps.requirement.models.requirement_authority_model import RequirementAuthority
+from apps.requirement.models.requirement_authority_model import (
+    RequirementAuthority,
+)
 from apps.requirement.resources.requirement_authority_resource import (
     RequirementAuthorityResource,
 )

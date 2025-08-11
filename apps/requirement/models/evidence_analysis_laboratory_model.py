@@ -16,7 +16,9 @@ class LaboratoryAnalysisEvidence(AbstractEvidence):
         on_delete=models.CASCADE,
         related_name="laboratory_evidence",
     )
-    sampling_point = models.CharField(max_length=100, verbose_name="Punto de muestreo")
+    sampling_point = models.CharField(
+        max_length=100, verbose_name="Punto de muestreo"
+    )
     usage = models.CharField(max_length=50, verbose_name="Uso")
     water_supply_system = models.CharField(
         max_length=100, verbose_name="Sistema de Provisión de Agua"

@@ -1,6 +1,7 @@
 from datetime import datetime
 from django.utils.html import format_html
 
+
 class PersonService:
     @staticmethod
     def calculate_age(birth_date):

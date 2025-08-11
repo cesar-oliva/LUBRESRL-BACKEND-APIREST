@@ -43,7 +43,9 @@ def delete_migrations(app_names=None):
     if total_deleted == 0:
         print("ℹ️ No se encontraron carpetas 'migrations' para eliminar.")
     else:
-        print(f"\n✔️ Total de carpetas 'migrations' eliminadas: {total_deleted}")
+        print(
+            f"\n✔️ Total de carpetas 'migrations' eliminadas: {total_deleted}"
+        )
 
 
 def make_migrations(app_labels=None, verbosity=1):
@@ -82,7 +84,9 @@ if __name__ == "__main__":
             args.pop(v_index + 1)
             args.pop(v_index)
         except (IndexError, ValueError):
-            print("⚠️ Uso incorrecto de --verbosity. Debe seguirle un número entre 0 y 3.")
+            print(
+                "⚠️ Uso incorrecto de --verbosity. Debe seguirle un número entre 0 y 3."
+            )
             sys.exit(1)
 
     if not args:

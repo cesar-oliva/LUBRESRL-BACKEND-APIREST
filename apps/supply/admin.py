@@ -1,1 +1,1 @@
-from apps.supply.admins import * 
+from apps.supply.admins import *

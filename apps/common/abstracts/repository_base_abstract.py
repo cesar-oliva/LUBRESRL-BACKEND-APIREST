@@ -2,15 +2,17 @@ from abc import ABCMeta
 from abc import ABC, abstractmethod
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
+
 class CustomMeta(ABCMeta, type(AbstractAudit)):  # Combina las metaclases
     pass
+
 
 class AbstractRepository(AbstractAudit, ABC, metaclass=CustomMeta):
     class Meta:
         abstract = True
-        app_label = 'common'
-        verbose_name = 'repository'
-        verbose_name_plural = 'repositories'
+        app_label = "common"
+        verbose_name = "repository"
+        verbose_name_plural = "repositories"
 
     @abstractmethod
     def get_by_id(self, evaluation_id: int):

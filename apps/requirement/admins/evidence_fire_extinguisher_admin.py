@@ -2,7 +2,7 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline, TabularInline
 from apps.requirement.models.evidence_fire_extinguisher_model import (
-    FireExtinguisherEvidence
+    FireExtinguisherEvidence,
 )
 from django.utils.html import format_html
 
@@ -14,5 +14,3 @@ class FireExtinguisherEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
         "notes",
         "expiration_date",
     )
-   
-

@@ -4,8 +4,6 @@ from apps.delivery.views.vehicle_view import VehicleViewSet
 
 
 router = routers.DefaultRouter()
-router.register(r'vehicle',VehicleViewSet)
+router.register(r"vehicle", VehicleViewSet)
 
-urlpatterns =[
-    path('',include(router.urls))
-]
+urlpatterns = [path("", include(router.urls))]

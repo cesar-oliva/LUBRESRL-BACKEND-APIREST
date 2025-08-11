@@ -3,7 +3,9 @@ from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline, TabularInline
 from apps.sma.models.fire_extinguisher_model import FireExtinguisher
 from apps.sma.enums.extinguisher_choice_enum import FireExtinguisherChoice
-from apps.sma.resources.fire_extinguisher_resource import FireExtinguisherResource
+from apps.sma.resources.fire_extinguisher_resource import (
+    FireExtinguisherResource,
+)
 from apps.requirement.models.evidence_fire_extinguisher_model import (
     FireExtinguisherEvidence,
 )
@@ -58,8 +60,11 @@ class FireExtinguisherAdmin(ImportExportModelAdmin, ModelAdmin):
             FireExtinguisherChoice.OUT_OF_SERVICE: "gray",
         }.get(obj.status, "black")
 
-        # Obtenemos la etiqueta de la elección de status (equivalente a get_status_display)
-        label = dict(FireExtinguisherChoice.choices).get(obj.status, obj.status)
+        # Obtenemos la etiqueta de la elección de status (equivalente a
+        # get_status_display)
+        label = dict(FireExtinguisherChoice.choices).get(
+            obj.status, obj.status
+        )
 
         return format_html(
             '<span style="color: {};"><strong>{}</strong></span>', color, label
@@ -67,7 +72,9 @@ class FireExtinguisherAdmin(ImportExportModelAdmin, ModelAdmin):
 
     @admin.display(description="Expiration Date")
     def expiration_date(self, obj):
-        inspection = obj.fireextinguisher_evidence.order_by("-expiration_date").first()
+        inspection = obj.fireextinguisher_evidence.order_by(
+            "-expiration_date"
+        ).first()
         if inspection and inspection.expiration_date:
             return inspection.expiration_date
         return "N/A"

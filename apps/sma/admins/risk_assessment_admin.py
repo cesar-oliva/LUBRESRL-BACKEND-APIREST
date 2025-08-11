@@ -11,7 +11,9 @@ from apps.sma.models.risk_image_model import RiskImage
 
 class RiskImageInline(StackedInline):
     model = RiskImage
-    extra = 1  # Esto define cuántos formularios vacíos se mostrarán por defecto
+    extra = (
+        1  # Esto define cuántos formularios vacíos se mostrarán por defecto
+    )
 
 
 @admin.register(RiskAssessment)

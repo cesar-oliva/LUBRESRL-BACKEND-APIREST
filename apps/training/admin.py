@@ -4,7 +4,9 @@ from apps.training.models.course_model import Course
 from django.db.models import Avg
 from apps.training.models.trainer_model import Trainer
 from apps.training.models.course_trainer_model import CourseTrainer
-from apps.training.models.course_trainer_employee_model import CourseTrainerEmployee
+from apps.training.models.course_trainer_employee_model import (
+    CourseTrainerEmployee,
+)
 from apps.training.resources.course_resource import CourseResource
 from apps.training.resources.trainer_resource import TrainerResource
 from import_export.admin import ImportExportModelAdmin
@@ -17,7 +19,8 @@ from unfold.admin import StackedInline
 class CourseTrainerEmployeeInline(StackedInline):
     model = CourseTrainerEmployee
     extra = 1  # Cuántas filas vacías se mostrarán por defecto
-    fields = ("employee", "evaluation")  # Los campos que se mostrarán en el inline
+    # Los campos que se mostrarán en el inline
+    fields = ("employee", "evaluation")
     verbose_name = "Empleado"
     verbose_name_plural = "Empleados Asignados"
 
@@ -54,7 +57,8 @@ class CourseTrainerAdmin(ImportExportModelAdmin, admin.ModelAdmin):
     )
 
     def average_evaluation(self, obj):
-        # Obtener el promedio de las evaluaciones de los empleados asociados a este CourseTrainer
+        # Obtener el promedio de las evaluaciones de los empleados asociados a
+        # este CourseTrainer
         evaluations = CourseTrainerEmployee.objects.filter(course_trainer=obj)
 
         if evaluations.exists():
@@ -72,7 +76,8 @@ class CourseTrainerAdmin(ImportExportModelAdmin, admin.ModelAdmin):
 
     def is_active(self, obj):
         # Puedes agregar una lógica para determinar si el CourseTrainer está activo
-        # Por ejemplo, si el `performed_date` es en el pasado y la fecha de cierre aún no ha llegado.
+        # Por ejemplo, si el `performed_date` es en el pasado y la fecha de
+        # cierre aún no ha llegado.
         return obj.performed_date >= timezone.now().date()  # Lógica de ejemplo
 
     is_active.boolean = (

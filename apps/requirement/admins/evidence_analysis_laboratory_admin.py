@@ -14,7 +14,6 @@ from apps.requirement.resources.evidence_laboratory_analysis_resource import (
 )
 
 
-
 @admin.register(LaboratoryAnalysisEvidence)
 class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     list_display = (
@@ -41,7 +40,8 @@ class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
             AnalysisChoice.OUT_OF_SERVICE: "gray",
         }.get(obj.status, "black")
 
-        # Obtenemos la etiqueta de la elección de status (equivalente a get_status_display)
+        # Obtenemos la etiqueta de la elección de status (equivalente a
+        # get_status_display)
         label = dict(AnalysisChoice.choices).get(obj.status, obj.status)
 
         return format_html(
@@ -51,16 +51,19 @@ class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     @admin.display(description="Expiration Date")
     def expiration_date(self, obj):
         if obj.laboratory_analysis:
-            inspection = obj.laboratory_analysis.inspections.order_by("-expiration_date").first()
+            inspection = obj.laboratory_analysis.inspections.order_by(
+                "-expiration_date"
+            ).first()
             if inspection and inspection.expiration_date:
                 return inspection.expiration_date
         return "N/A"
 
-
     @admin.display(description="Evidencia")
     def latest_pdf(self, obj):
         if obj.laboratory_analysis:
-            last_inspection = obj.laboratory_analysis.inspections.order_by("-expiration_date").first()
+            last_inspection = obj.laboratory_analysis.inspections.order_by(
+                "-expiration_date"
+            ).first()
             if last_inspection and last_inspection.pdf_file:
                 return pdf_link(last_inspection.pdf_file)
         return "-"

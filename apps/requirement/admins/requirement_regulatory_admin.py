@@ -1,8 +1,12 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from apps.requirement.models.requirement_regulatory_model import RequirementRegulatory
-from apps.requirement.models.requirement_evaluation_model import RequirementEvaluation
+from apps.requirement.models.requirement_regulatory_model import (
+    RequirementRegulatory,
+)
+from apps.requirement.models.requirement_evaluation_model import (
+    RequirementEvaluation,
+)
 
 
 # Inline para evaluations

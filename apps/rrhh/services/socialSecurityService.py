@@ -1,4 +1,7 @@
-from apps.rrhh.repositories.socialSecurityRepository import SocialSecurityRepository
+from apps.rrhh.repositories.socialSecurityRepository import (
+    SocialSecurityRepository,
+)
+
 
 class SocialSecurityService:
 

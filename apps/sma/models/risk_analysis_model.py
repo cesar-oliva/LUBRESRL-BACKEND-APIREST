@@ -36,7 +36,10 @@ class RiskAnalysis(AbstractAudit):
         verbose_name="causa raiz", max_length=200, blank=False, null=False
     )
     method_used = models.CharField(
-        verbose_name="metodo de analisis", max_length=50, blank=False, null=False
+        verbose_name="metodo de analisis",
+        max_length=50,
+        blank=False,
+        null=False,
     )
     potencial_impact = models.CharField(
         verbose_name="impacto potencial",

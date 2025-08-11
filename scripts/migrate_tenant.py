@@ -5,6 +5,9 @@
 # python migrate.py sma --fake
 # python migrate.py --fake
 
+from django.core.management import call_command
+from django.conf import settings
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 import os
 import sys
 import django
@@ -17,10 +20,6 @@ if BASE_DIR not in sys.path:
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
-
-from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
-from django.conf import settings
-from django.core.management import call_command
 
 
 def migrate(app_label=None, db_aliases=None, fake=False):
@@ -49,7 +48,8 @@ def migrate(app_label=None, db_aliases=None, fake=False):
         print(f"\n=== Migrando base: '{db}' ===")
         for app in apps_to_migrate:
             print(
-                f"→ Migrando app '{app}' en base '{db}'{' con --fake' if fake else ''}..."
+                f"→ Migrando app '{app}' en base '{db}'{
+                    ' con --fake' if fake else ''}..."
             )
             try:
                 call_command(
@@ -60,7 +60,9 @@ def migrate(app_label=None, db_aliases=None, fake=False):
                     stdout=sys.stdout,
                     fake=fake,
                 )
-                print(f"✔️ Migración completada para app '{app}' en base '{db}'")
+                print(
+                    f"✔️ Migración completada para app '{app}' en base '{db}'"
+                )
             except Exception as e:
                 print(f"❌ Error migrando app '{app}' en base '{db}': {e}")
 

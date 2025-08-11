@@ -10,16 +10,20 @@ from apps.rrhh.models.vacation_trip_model import VacationTrip
 from apps.rrhh.admins.employee_admin import EmployeeAdmin
 from apps.rrhh.admins.contract_admin import ContractAdmin
 from apps.rrhh.admins.type_of_contract_admin import TypeOfContractAdmin
-from apps.rrhh.admins.employment_agreement_admin import EmploymentAgreementAdmin
+from apps.rrhh.admins.employment_agreement_admin import (
+    EmploymentAgreementAdmin,
+)
 from apps.rrhh.admins.social_security_admin import SocialSecurityAdmin
 from apps.rrhh.admins.vacation_summary_admin import VacationSummaryAdmin
 from apps.rrhh.admins.vacation_trip_admin import VacationTripAdmin
+
 
 def safe_register(model, admin_class):
     try:
         admin.site.register(model, admin_class)
     except admin.sites.AlreadyRegistered:
         pass
+
 
 safe_register(Employee, EmployeeAdmin)
 safe_register(Contract, ContractAdmin)

@@ -15,7 +15,9 @@ class Vehicle(AbstractAsset):
     def __str__(self):
         return f"{self.license_plate} - {self.brand} {self.model}"
 
-    license_plate = models.CharField(verbose_name="patente", max_length=7, unique=True)
+    license_plate = models.CharField(
+        verbose_name="patente", max_length=7, unique=True
+    )
     brand = models.CharField(verbose_name="marca", max_length=50)
     model = models.CharField(verbose_name="modelo", max_length=50)
     year = models.PositiveIntegerField(
@@ -30,7 +32,9 @@ class Vehicle(AbstractAsset):
     pdf_file = models.FileField(
         verbose_name="titulo",
         upload_to=MediaPathBuilder(
-            base_folder="documents", app_name="delivery", allowed_extensions=["pdf"]
+            base_folder="documents",
+            app_name="delivery",
+            allowed_extensions=["pdf"],
         ),
         null=True,
         blank=True,

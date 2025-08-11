@@ -1,5 +1,6 @@
 from apps.rrhh.repositories.employeeRepository import EmployeeRepository
 
+
 class EmployeeService:
 
     @staticmethod

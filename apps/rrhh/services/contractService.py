@@ -1,5 +1,8 @@
 from apps.rrhh.repositories.contractRepository import ContractRepository
-from apps.rrhh.services.antiqueCalculatorService import StandardAntiqueCalculator
+from apps.rrhh.services.antiqueCalculatorService import (
+    StandardAntiqueCalculator,
+)
+
 
 class ContractService:
 
@@ -30,9 +33,11 @@ class ContractService:
     @staticmethod
     def get_contract_count_by_status():
         return ContractRepository.count_by_status()
-    
+
     @staticmethod
     def get_antique(obj):
         if obj.is_active or not obj.end_date:
             return StandardAntiqueCalculator().calculate(obj.start_date)
-        return StandardAntiqueCalculator().calculate(obj.start_date, obj.end_date)
+        return StandardAntiqueCalculator().calculate(
+            obj.start_date, obj.end_date
+        )

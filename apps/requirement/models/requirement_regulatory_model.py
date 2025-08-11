@@ -16,7 +16,9 @@ class RequirementRegulatory(AbstractAudit):
 
     code = models.CharField(max_length=200, verbose_name="código")
     description = models.TextField(verbose_name="descripción")
-    is_mandatory = models.BooleanField(default=True, verbose_name="obligatorio")
+    is_mandatory = models.BooleanField(
+        default=True, verbose_name="obligatorio"
+    )
     requirement_category = models.ForeignKey(
         RequirementCategory, on_delete=models.PROTECT, verbose_name="categoría"
     )

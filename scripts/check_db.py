@@ -1,3 +1,5 @@
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+from django.conf import settings
 import os
 import sys
 import django
@@ -11,8 +13,6 @@ if BASE_DIR not in sys.path:
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
 
-from django.conf import settings
-from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 
 print("Antes de cargar bases dinámicas:", settings.DATABASES.keys())
 

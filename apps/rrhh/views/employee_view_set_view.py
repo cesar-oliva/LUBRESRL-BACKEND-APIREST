@@ -5,6 +5,7 @@ from rest_framework.pagination import LimitOffsetPagination
 from apps.rrhh.services.employeeService import EmployeeService
 from apps.rrhh.serializers.employee_serializer import SerializerEmployee
 
+
 class EmployeeViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerEmployee
     pagination_class = LimitOffsetPagination
@@ -23,20 +24,20 @@ class EmployeeViewSet(viewsets.ModelViewSet):
             serializer = self.get_serializer(queryset, many=True)
             response = Response(serializer.data)
 
-        response['X-Total-Count'] = EmployeeService.get_total_employee_count()
-        response['Access-Control-Expose-Headers'] = 'X-Total-Count'
+        response["X-Total-Count"] = EmployeeService.get_total_employee_count()
+        response["Access-Control-Expose-Headers"] = "X-Total-Count"
         return response
 
-    @action(detail=False, methods=['get']) 
+    @action(detail=False, methods=["get"])
     def active_count(self, request):
         count = EmployeeService.get_active_employee_count()
-        return Response({'active_count': count})
+        return Response({"active_count": count})
 
-    @action(detail=False, methods=['get'])
+    @action(detail=False, methods=["get"])
     def gender_count(self, request):
         counts = EmployeeService.get_employee_count_by_gender()
         return Response(counts)
-    
-    """ http://192.168.20.253:8084/api/rrhh/employees/active_count/ 
+
+    """ http://192.168.20.253:8084/api/rrhh/employees/active_count/
         http://192.168.20.253:8084/api/rrhh/employees/gender_count/
     """

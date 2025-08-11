@@ -40,7 +40,8 @@ class LaboratoryAnalysisAssignmentAdmin(ImportExportModelAdmin, ModelAdmin):
             AnalysisChoice.OUT_OF_SERVICE: "gray",
         }.get(obj.status, "black")
 
-        # Obtenemos la etiqueta de la elección de status (equivalente a get_status_display)
+        # Obtenemos la etiqueta de la elección de status (equivalente a
+        # get_status_display)
         label = dict(AnalysisChoice.choices).get(obj.status, obj.status)
 
         return format_html(

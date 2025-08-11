@@ -11,10 +11,10 @@ Feature: Creación y representación de análisis de laboratorio
     And su representación como string es "<descripcion>"
 
     Examples:
-      | descripcion       |
-      | bacteorologico    |
-      | fisicoquimico     |
-      | microbiológico    |
+      | descripcion    |
+      | bacteorologico |
+      | fisicoquimico  |
+      | microbiológico |
 
   Scenario Outline: No se permite duplicar descripciones
     Given ya existe un análisis con descripción "<descripcion>"
@@ -22,5 +22,5 @@ Feature: Creación y representación de análisis de laboratorio
     Then se lanza un error por descripción duplicada
 
     Examples:
-      | descripcion     |
-      | bacteorologico  |
+      | descripcion    |
+      | bacteorologico |

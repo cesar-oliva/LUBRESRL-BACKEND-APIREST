@@ -15,7 +15,8 @@ class VacationTrip(AbstractAudit):
 
     def __str__(self):
         return "{} - {}".format(
-            self.start_date.strftime("%d/%m/%y"), self.end_date.strftime("%d/%m/%y")
+            self.start_date.strftime("%d/%m/%y"),
+            self.end_date.strftime("%d/%m/%y"),
         )
 
     STATE_CHOICE = [("A", "Approved"), ("R", "Requested"), ("C", "Canceled")]
@@ -28,7 +29,9 @@ class VacationTrip(AbstractAudit):
         related_name="trips",
         verbose_name="Resumen de Vacaciones",
     )
-    start_date = models.DateField(verbose_name="inicio", blank=False, null=False)
+    start_date = models.DateField(
+        verbose_name="inicio", blank=False, null=False
+    )
     end_date = models.DateField(verbose_name="fin", blank=False, null=False)
     state = models.CharField(
         verbose_name="estado",
@@ -40,7 +43,11 @@ class VacationTrip(AbstractAudit):
     )
 
     def clean(self):
-        if self.start_date and self.end_date and self.start_date > self.end_date:
+        if (
+            self.start_date
+            and self.end_date
+            and self.start_date > self.end_date
+        ):
             raise ValidationError(
                 "La fecha de inicio no puede ser posterior a la fecha de fin."
             )

@@ -1,6 +1,8 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.requirement.models.requirement_authority_model import RequirementAuthority
+from apps.requirement.models.requirement_authority_model import (
+    RequirementAuthority,
+)
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from django.core.exceptions import ValidationError
 
@@ -26,7 +28,9 @@ class RequirementSource(AbstractAudit):
     pdf_file = models.FileField(
         verbose_name="evidencia",
         upload_to=MediaPathBuilder(
-            base_folder="documents", app_name="reqirement", allowed_extensions=["pdf"]
+            base_folder="documents",
+            app_name="reqirement",
+            allowed_extensions=["pdf"],
         ),
         null=True,
         blank=True,

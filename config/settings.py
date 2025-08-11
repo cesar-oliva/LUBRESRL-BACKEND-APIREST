@@ -1,13 +1,16 @@
+from pathlib import Path
+from django.utils.translation import gettext_lazy as _
+from django.urls import reverse_lazy
+from django.templatetags.static import static
 from django.contrib.messages import constants as messages
-import os, sys, dotenv
+import os
+import sys
+import dotenv
 from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
 
 load_dotenv()
 
-from django.templatetags.static import static
-from django.urls import reverse_lazy
-from django.utils.translation import gettext_lazy as _
 
 """
 Django settings for config project.
@@ -21,7 +24,6 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
-from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -32,7 +34,9 @@ sys.path.insert(0, os.path.join(BASE_DIR, "apps"))  # definir carpeta apps
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
+SECRET_KEY = (
+    "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -65,7 +69,8 @@ THIRD_PARTY_APPS = [
     "unfold.contrib.inlines",  # optional, if special inlines are needed
     "unfold.contrib.import_export",  # optional, if django-import-export package is used
     "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    "unfold.contrib.simple_history",  # optional, if django-simple-history package is used
+    # optional, if django-simple-history package is used
+    "unfold.contrib.simple_history",
     "rest_framework",
     "behave_django",
     "rest_framework_simplejwt",
@@ -142,9 +147,9 @@ LOGGING = {
     },
 }
 
-""" 
+"""
 AUTHENTICATION_BACKENDS = [
-    'apps.tenant.backends.tenant_auth.TenantAuthBackend',  
+    'apps.tenant.backends.tenant_auth.TenantAuthBackend',
     'django.contrib.auth.backends.ModelBackend',  #
     ] """
 

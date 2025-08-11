@@ -4,7 +4,8 @@ from apps.supply.resources.supplier_resource import SupplierResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 
+
 @admin.register(Supplier)
 class SupplierAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SupplierResource]
-    list_display = ('name','is_active') 
+    list_display = ("name", "is_active")

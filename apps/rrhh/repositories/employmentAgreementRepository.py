@@ -3,6 +3,7 @@ from django.db.models import Count
 from datetime import date
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
+
 class EmploymentAgreementRepository:
 
     @staticmethod
@@ -11,7 +12,9 @@ class EmploymentAgreementRepository:
 
     @staticmethod
     def get_active():
-        return EmploymentAgreement.objects.using(getCurrentTenant()).filter(is_active=True)
+        return EmploymentAgreement.objects.using(getCurrentTenant()).filter(
+            is_active=True
+        )
 
     @staticmethod
     def count_all():

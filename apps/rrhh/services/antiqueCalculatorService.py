@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from datetime import datetime, date, time
 
+
 class AntiqueCalculator(ABC):
 
     @abstractmethod
@@ -27,7 +28,9 @@ class StandardAntiqueCalculator(AntiqueCalculator):
         days_difference = (end_date - start_date).days
 
         if days_difference < 0:
-            return 0  # Evitar negativos si por error las fechas están invertidas
+            return (
+                0  # Evitar negativos si por error las fechas están invertidas
+            )
 
         # Convertir a años con precisión y redondeo
         return int(days_difference / 365.25)

@@ -19,4 +19,6 @@ class Trainer(AbstractPerson):
     enrollment = models.CharField(
         verbose_name="matricula", max_length=6, blank=True, null=True
     )
-    expiration = models.DateField(verbose_name="vencimiento", blank=True, null=True)
+    expiration = models.DateField(
+        verbose_name="vencimiento", blank=True, null=True
+    )

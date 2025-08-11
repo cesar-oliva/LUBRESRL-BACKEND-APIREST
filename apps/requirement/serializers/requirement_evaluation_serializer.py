@@ -1,6 +1,10 @@
 from rest_framework import serializers
-from apps.requirement.models.requirement_evaluation_model import RequirementEvaluation
-from apps.requirement.models.requirement_regulatory_model import RequirementRegulatory
+from apps.requirement.models.requirement_evaluation_model import (
+    RequirementEvaluation,
+)
+from apps.requirement.models.requirement_regulatory_model import (
+    RequirementRegulatory,
+)
 
 
 class RequirementEvaluationSerializer(serializers.ModelSerializer):

@@ -15,5 +15,8 @@ class ZipCode(AbstractAudit):
         return self.code
 
     code = models.CharField(
-        verbose_name="codigo postal", primary_key=True, editable=True, max_length=8
+        verbose_name="codigo postal",
+        primary_key=True,
+        editable=True,
+        max_length=8,
     )

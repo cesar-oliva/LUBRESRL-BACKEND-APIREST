@@ -25,7 +25,9 @@ class RequirementEvaluation(AbstractAudit):
         related_name="requirement_regulatory",
     )
     business_unit = models.ForeignKey(
-        BusinessUnit, on_delete=models.PROTECT, related_name="enterprise_business_unit"
+        BusinessUnit,
+        on_delete=models.PROTECT,
+        related_name="enterprise_business_unit",
     )
     evaluation_date = models.DateField(
         default=timezone.now, verbose_name="fecha_evaluación"
@@ -45,7 +47,9 @@ class RequirementEvaluation(AbstractAudit):
     pdf_file = models.FileField(
         verbose_name="evidencia",
         upload_to=MediaPathBuilder(
-            base_folder="documents", app_name="requirement", allowed_extensions=["pdf"]
+            base_folder="documents",
+            app_name="requirement",
+            allowed_extensions=["pdf"],
         ),
         null=True,
         blank=True,

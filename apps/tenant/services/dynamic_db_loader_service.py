@@ -52,4 +52,6 @@ def loadDynamicDatabases(force_reload=False):
 
         cache.set("dynamic_dbs_loaded", True, timeout=300)
     except Exception as e:
-        logger.error("[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e)
+        logger.error(
+            "[DYNAMIC] Error al cargar bases de datos dinámicas", exc_info=e
+        )

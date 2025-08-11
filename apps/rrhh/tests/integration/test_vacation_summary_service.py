@@ -21,14 +21,18 @@ class DummyVacationSummary:
         (
             21,
             [
-                DummyTrip(date(2025, 7, 1), date(2025, 7, 5)),  # 5.5 días usados
+                DummyTrip(
+                    date(2025, 7, 1), date(2025, 7, 5)
+                ),  # 5.5 días usados
             ],
             15,
         ),
         (
             21,
             [
-                DummyTrip(date(2025, 7, 1), date(2025, 7, 7)),  # semana completa
+                DummyTrip(
+                    date(2025, 7, 1), date(2025, 7, 7)
+                ),  # semana completa
                 DummyTrip(date(2025, 7, 10), date(2025, 7, 15)),  # 6 días
             ],
             8,

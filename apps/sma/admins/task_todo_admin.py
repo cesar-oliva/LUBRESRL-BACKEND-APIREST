@@ -10,10 +10,16 @@ from apps.sma.models.task_to_do_model import TaskToDo
 class SolutionPlanningInline(StackedInline):
     model = SolutionPlanning
     extra = 0
-    
+
+
 @admin.register(TaskToDo)
 class TaskToDoAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TaskToDoResource]
-    inlines = [SolutionPlanningInline] 
-    list_display = ('id','creation_date','description','status_task','is_active')  #muestra los campos en admin
-
+    inlines = [SolutionPlanningInline]
+    list_display = (
+        "id",
+        "creation_date",
+        "description",
+        "status_task",
+        "is_active",
+    )  # muestra los campos en admin

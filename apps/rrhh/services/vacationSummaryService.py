@@ -3,8 +3,12 @@ from apps.rrhh.services.vacation_day_processor_service import (
     calculate_trip_days,
     calculate_adjustment,
 )
-from apps.rrhh.services.vacationCalculatorService import StandardVacationCalculator
-from apps.rrhh.repositories.vacationSummaryRepository import VacationSummaryRepository
+from apps.rrhh.services.vacationCalculatorService import (
+    StandardVacationCalculator,
+)
+from apps.rrhh.repositories.vacationSummaryRepository import (
+    VacationSummaryRepository,
+)
 from django.utils.html import format_html
 import logging
 
@@ -52,8 +56,10 @@ class VacationSummaryService:
         pending_days = VacationSummaryService.calculate_remaining_days_value(
             vacation_summary
         )
-        requested_days = VacationSummaryService.calculate_total_requested_days_value(
-            vacation_summary
+        requested_days = (
+            VacationSummaryService.calculate_total_requested_days_value(
+                vacation_summary
+            )
         )
         granted_days = vacation_summary.total_vacation_days
         return (granted_days - pending_days) - requested_days
@@ -71,15 +77,19 @@ class VacationSummaryService:
     @staticmethod
     def calculate_total_requested_days_value(vacation_summary):
         total_days = 0
-        for trip in VacationSummaryRepository.get_requested_trips(vacation_summary):
+        for trip in VacationSummaryRepository.get_requested_trips(
+            vacation_summary
+        ):
             if trip.start_date and trip.end_date:
                 total_days += (trip.end_date - trip.start_date).days + 1
         return total_days
 
     @staticmethod
     def calculate_total_requested_days_html(vacation_summary):
-        total_days = VacationSummaryService.calculate_total_requested_days_value(
-            vacation_summary
+        total_days = (
+            VacationSummaryService.calculate_total_requested_days_value(
+                vacation_summary
+            )
         )
         return format_html(
             '<span style="color: yellow;">{}</span>',
@@ -184,11 +194,17 @@ class VacationSummaryService:
             total_saturdays += saturdays
 
         logger.debug(
-            f"Trip {trip.start_date} to {trip.end_date}: Used Days={used_days}, Weekdays={weekdays}, Saturdays={saturdays}"
+            f"Trip {
+                trip.start_date} to {
+                trip.end_date}: Used Days={used_days}, Weekdays={weekdays}, Saturdays={saturdays}"
         )
 
-        total_vacation_days += calculate_adjustment(total_weekdays, total_saturdays)
-        logger.debug(f"Total vacation days after adjustment: {total_vacation_days}")
+        total_vacation_days += calculate_adjustment(
+            total_weekdays, total_saturdays
+        )
+        logger.debug(
+            f"Total vacation days after adjustment: {total_vacation_days}"
+        )
         return vacation_summary.total_vacation_days - (
             int(total_vacation_days)
             if total_vacation_days % 1 == 0

@@ -3,7 +3,14 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-APPS_ON_DEFAULT = ["auth", "contenttypes", "sessions", "admin", "tenant", "easyaudit"]
+APPS_ON_DEFAULT = [
+    "auth",
+    "contenttypes",
+    "sessions",
+    "admin",
+    "tenant",
+    "easyaudit",
+]
 
 APPS_ON_TENANTS = [
     "auth",

@@ -1,9 +1,11 @@
-from apps.sma.repositories.requirement_evaluation_repository import RequirementEvaluationRepository
+from apps.sma.repositories.requirement_evaluation_repository import (
+    RequirementEvaluationRepository,
+)
 from apps.sma.models.requirement_evaluation_model import RequirementEvaluation
 
 
 class RequirementEvaluationService:
-    
+
     @staticmethod
     def get_all_evaluations():
         return RequirementEvaluationRepository.get_all()
@@ -13,7 +15,9 @@ class RequirementEvaluationService:
         return RequirementEvaluationRepository.create(data)
 
     @staticmethod
-    def update_evaluation(evaluation_id: int, data: dict) -> RequirementEvaluation:
+    def update_evaluation(
+        evaluation_id: int, data: dict
+    ) -> RequirementEvaluation:
         evaluation = RequirementEvaluationRepository.get_by_id(evaluation_id)
         if not evaluation:
             raise ValueError("Evaluation not found")
@@ -35,11 +39,15 @@ class RequirementEvaluationService:
 
     @staticmethod
     def get_evaluations_by_responsible(responsible_id):
-        return RequirementEvaluationRepository.get_by_responsible(responsible_id)
+        return RequirementEvaluationRepository.get_by_responsible(
+            responsible_id
+        )
 
     @staticmethod
     def get_evaluations_between_dates(start_date, end_date):
-        return RequirementEvaluationRepository.get_between_dates(start_date, end_date)
+        return RequirementEvaluationRepository.get_between_dates(
+            start_date, end_date
+        )
 
     @staticmethod
     def get_count_grouped_by_category():

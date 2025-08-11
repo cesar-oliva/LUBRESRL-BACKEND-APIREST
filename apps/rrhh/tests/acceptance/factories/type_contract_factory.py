@@ -1,7 +1,8 @@
 import factory
 import uuid
 from factory.django import DjangoModelFactory
-from apps.rrhh.models.type_of_contract_model import  TypeOfContract
+from apps.rrhh.models.type_of_contract_model import TypeOfContract
+
 
 class TypeOfContractFactory(DjangoModelFactory):
     class Meta:

@@ -7,7 +7,7 @@ class AbstractRequirementCategory(AbstractAudit):
 
     class Meta:
         abstract = True
-        app_label = 'common'
+        app_label = "common"
         verbose_name = "requirement category"
         verbose_name_plural = "requirement categories"
 

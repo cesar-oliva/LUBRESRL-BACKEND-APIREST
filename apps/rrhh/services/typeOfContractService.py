@@ -1,4 +1,7 @@
-from apps.rrhh.repositories.typeOfContractRepository import TypeOfContractRepository
+from apps.rrhh.repositories.typeOfContractRepository import (
+    TypeOfContractRepository,
+)
+
 
 class TypeOfContractService:
 
