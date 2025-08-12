@@ -11,6 +11,7 @@ from django.utils.html import format_html
 class FireExtinguisherEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     list_display = (
         "supply",
+        "iso_code",
         "notes",
         "expiration_date",
     )

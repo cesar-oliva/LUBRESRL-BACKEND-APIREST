@@ -25,6 +25,7 @@ class FireExtinguisherEvidenceInline(StackedInline):
         "issue_date",
         "validity_in_days",
         "expiration_date",
+        "iso_code",
         "approval",
         "notes",
         "pdf_file",

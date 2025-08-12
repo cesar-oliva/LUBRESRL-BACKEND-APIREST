@@ -11,7 +11,7 @@ class RequirementAuthority(AbstractAudit):
         verbose_name_plural = "requirement authorities"
 
     def __str__(self):
-        return f"{self.acronym or ''} - {self.name}".strip(" -")
+        return f"({self.acronym.title()})  {self.name.title()}"
 
     acronym = models.CharField(max_length=50, verbose_name="acronimo")
     name = models.CharField(max_length=255, unique=True, verbose_name="nombre")

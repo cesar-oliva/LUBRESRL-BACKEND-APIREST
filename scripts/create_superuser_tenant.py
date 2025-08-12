@@ -1,9 +1,9 @@
-from django.conf import settings
-from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 import sys
 import os
 import django
 from django.contrib.auth import get_user_model
+from django.conf import settings
+
 
 # Configurar entorno Django
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +14,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
 
 # Importar función que carga las bases de datos de los tenants
-
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 # Cargar dinámicamente las bases de datos de los tenants
 loadDynamicDatabases()
 

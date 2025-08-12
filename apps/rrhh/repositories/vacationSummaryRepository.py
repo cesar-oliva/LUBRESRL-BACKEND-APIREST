@@ -27,12 +27,12 @@ class VacationSummaryRepository:
 
     @staticmethod
     def get_approved_trips(vacation_summary):
-        return vacation_summary.trips.filter(state="A")
+        return vacation_summary.trips.filter(state="AP")
 
     @staticmethod
     def get_requested_trips(vacation_summary):
-        return vacation_summary.trips.filter(state="R")
+        return vacation_summary.trips.filter(state="RE")
 
     @staticmethod
     def get_approved_and_pending_trips(vacation_summary):
-        return vacation_summary.trips.filter(Q(state="A") | Q(state="R"))
+        return vacation_summary.trips.filter(Q(state="AP") | Q(state="RE"))

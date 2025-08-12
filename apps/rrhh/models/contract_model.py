@@ -1,5 +1,6 @@
 from django.db import models
 from datetime import date
+from datetime import date, datetime
 from apps.rrhh.models.employee_model import Employee
 from apps.rrhh.models.type_of_contract_model import TypeOfContract
 from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
@@ -53,12 +54,17 @@ class Contract(AbstractAudit):
     end_date = models.DateField(verbose_name="baja", blank=True, null=True)
 
     def save(self, *args, **kwargs):
-        if self.end_date and self.end_date <= date.today():
+        end_date = self.end_date
+        if isinstance(end_date, datetime):
+            end_date = end_date.date()
+
+        if end_date and end_date <= date.today():
             self.is_active = False
         else:
             self.is_active = True
+            
         super().save(*args, **kwargs)
-
+        
     @property
     def get_number_file(self):
         return str(self.id).zfill(4)

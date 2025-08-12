@@ -19,7 +19,7 @@ class VacationTrip(AbstractAudit):
             self.end_date.strftime("%d/%m/%y"),
         )
 
-    STATE_CHOICE = [("A", "Approved"), ("R", "Requested"), ("C", "Canceled")]
+    STATE_CHOICE = [("AP", "Approved"), ("RE", "Requested"), ("CA", "Canceled")]
 
     vacation_summary = models.ForeignKey(
         VacationSummary,
@@ -35,9 +35,9 @@ class VacationTrip(AbstractAudit):
     end_date = models.DateField(verbose_name="fin", blank=False, null=False)
     state = models.CharField(
         verbose_name="estado",
-        max_length=1,
+        max_length=2,
         choices=STATE_CHOICE,
-        default="R",
+        default="RE",
         blank=True,
         null=False,
     )

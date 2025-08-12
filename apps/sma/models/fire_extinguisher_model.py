@@ -20,7 +20,6 @@ class FireExtinguisher(AbstractEquipment):
         verbose_name="Kg", max_digits=5, decimal_places=2
     )
     brand = models.CharField(verbose_name="marca", max_length=50)
-    iso_code = models.CharField(verbose_name="iso", max_length=20)
     location = models.CharField(verbose_name="ubicación", max_length=100)
     hydraulic_test_year = models.PositiveIntegerField(
         verbose_name="P.H.", null=True, blank=True

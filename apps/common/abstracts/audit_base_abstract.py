@@ -25,7 +25,7 @@ def delete(self, *args, **kwargs):
 
 
 def save(self, *args, **kwargs):
-    for field in self._meta.get_fields():
+    for field in self._meta.fields:
         if isinstance(field, (CharField, TextField)):
             val = getattr(self, field.name, None)
             if isinstance(val, str) and val:
