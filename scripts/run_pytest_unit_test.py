@@ -1,24 +1,28 @@
-from apps.tenant.utils.tenant_context_util import setCurrentTenant
-from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 import os
 import sys
-import subprocess
-import django
-from django.conf import settings
-import logging
 
-# -------------------- SETUP DJANGO --------------------
-logger = logging.getLogger(__name__)
-
+# -------------------- SETUP DJANGO (ANTES DE LOS IMPORTS DEL PROYECTO) --------------------
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 os.environ["PYTHONPATH"] = project_root
 sys.path.insert(0, project_root)
 
+# Importar Django y configurar antes de cargar modelos
+import django
 django.setup()
 
-# -------------------- CARGAR TENANTS --------------------
+# Ahora que el path está configurado, ya puedes importar módulos del proyecto y Django
+import subprocess
+from django.conf import settings
+import logging
+from apps.tenant.utils.tenant_context_util import setCurrentTenant
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 
+# -------------------- LOGGING --------------------
+logger = logging.getLogger(__name__)
+
+
+# -------------------- CARGAR TENANTS --------------------
 print("⚙️ Cargando conexiones dinámicas...")
 loadDynamicDatabases(force_reload=True)
 
@@ -27,13 +31,10 @@ allowed_tenants = ["intrasrl", "lubresrl"]
 print("🗄️ Validando conexiones permitidas...")
 for tenant in allowed_tenants:
     if tenant not in settings.DATABASES:
-        raise Exception(
-            f"❌ La conexión '{tenant}' NO está en settings.DATABASES"
-        )
+        raise Exception(f"❌ La conexión '{tenant}' NO está en settings.DATABASES")
 
 print(f"✅ Conexiones disponibles: {list(settings.DATABASES.keys())}")
 setCurrentTenant("lubresrl")
-
 
 # -------------------- BUSCAR APPS CON TESTS UNITARIOS --------------------
 def find_apps_with_unit_tests(apps_root):
@@ -44,7 +45,6 @@ def find_apps_with_unit_tests(apps_root):
         if os.path.isdir(unit_tests_path):
             apps.append((entry, unit_tests_path))
     return apps
-
 
 # -------------------- MAIN --------------------
 def main():
@@ -66,9 +66,7 @@ def main():
     if app_filter:
         apps_to_run = [app for app in apps_to_run if app[0] == app_filter]
         if not apps_to_run:
-            print(
-                f"⚠️ No se encontró la app '{app_filter}' con tests unitarios."
-            )
+            print(f"⚠️ No se encontró la app '{app_filter}' con tests unitarios.")
             sys.exit(1)
 
     for tenant in allowed_tenants:
@@ -77,9 +75,7 @@ def main():
         loadDynamicDatabases(force_reload=True)
 
         for app_name, unit_path in apps_to_run:
-            print(
-                f"🧪 Ejecutando tests para la app '{app_name}' en {unit_path}"
-            )
+            print(f"🧪 Ejecutando tests para la app '{app_name}' en {unit_path}")
             cmd = ["pytest"]
             if verbose:
                 cmd.append("-v")
@@ -91,8 +87,7 @@ def main():
                 print(f"❌ Tests fallaron en la app '{app_name}'")
                 sys.exit(result.returncode)
 
-        print("✅ Todos los tests unitarios pasaron correctamente.")
-
+    print("✅ Todos los tests unitarios pasaron correctamente.")
 
 if __name__ == "__main__":
     main()

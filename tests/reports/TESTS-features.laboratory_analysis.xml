@@ -1,4 +1,4 @@
-<testsuite name="features.laboratory_analysis.Creación y representación de análisis de laboratorio" tests="4" errors="4" failures="0" skipped="0" time="0.090616" timestamp="2025-08-11T13:08:26.399821" hostname="SERVERHP"><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.1 " status="error" time="0.004993"><error type="TypeError" message="'module' object is not callable">
+<testsuite name="features.laboratory_analysis.Creación y representación de análisis de laboratorio" tests="4" errors="4" failures="0" skipped="0" time="0.0168" timestamp="2025-08-12T09:40:41.157860" hostname="SERVERHP"><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.1 " status="error" time="0.004855"><error type="TypeError" message="'module' object is not callable">
 <![CDATA[
 Failing step: Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.005s
 Location: apps/sma/tests/acceptance/features/laboratory_analysis.feature:8
@@ -26,9 +26,9 @@ TypeError: 'module' object is not callable
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.2 " status="error" time="0.080552"><error type="TypeError" message="'module' object is not callable">
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.2 " status="error" time="0.00611"><error type="TypeError" message="'module' object is not callable">
 <![CDATA[
-Failing step: Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.081s
+Failing step: Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.006s
 Location: apps/sma/tests/acceptance/features/laboratory_analysis.feature:8
 Traceback (most recent call last):
   File "C:\Projects\rest-lubresrl\.lubre\Lib\site-packages\behave\model.py", line 1909, in run
@@ -46,7 +46,7 @@ TypeError: 'module' object is not callable
 <![CDATA[
 @scenario.begin
   Scenario Outline: Crear un análisis de laboratorio válido -- @1.2 
-    Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.081s
+    Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.006s
     When intento crear un análisis con descripción "fisicoquimico" ... skipped in 0.000s
     Then el análisis se guarda correctamente ... skipped in 0.000s
     And su representación como string es "fisicoquimico" ... skipped in 0.000s
@@ -54,9 +54,9 @@ TypeError: 'module' object is not callable
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.3 " status="error" time="0.002553"><error type="TypeError" message="'module' object is not callable">
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.3 " status="error" time="0.002475"><error type="TypeError" message="'module' object is not callable">
 <![CDATA[
-Failing step: Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.003s
+Failing step: Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.002s
 Location: apps/sma/tests/acceptance/features/laboratory_analysis.feature:8
 Traceback (most recent call last):
   File "C:\Projects\rest-lubresrl\.lubre\Lib\site-packages\behave\model.py", line 1909, in run
@@ -74,7 +74,7 @@ TypeError: 'module' object is not callable
 <![CDATA[
 @scenario.begin
   Scenario Outline: Crear un análisis de laboratorio válido -- @1.3 
-    Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.003s
+    Given el sistema está preparado para registrar análisis de laboratorio ... error in 0.002s
     When intento crear un análisis con descripción "microbiológico" ... skipped in 0.000s
     Then el análisis se guarda correctamente ... skipped in 0.000s
     And su representación como string es "microbiológico" ... skipped in 0.000s
@@ -82,7 +82,7 @@ TypeError: 'module' object is not callable
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="No se permite duplicar descripciones -- @1.1 " status="error" time="0.002518"><error type="TypeError" message="'module' object is not callable">
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="No se permite duplicar descripciones -- @1.1 " status="error" time="0.003359"><error type="TypeError" message="'module' object is not callable">
 <![CDATA[
 Failing step: Given ya existe un análisis con descripción "bacteorologico" ... error in 0.003s
 Location: apps/sma/tests/acceptance/features/laboratory_analysis.feature:20
@@ -94,8 +94,12 @@ Traceback (most recent call last):
     self.func(context, *args, **kwargs)
     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "apps\sma\tests\acceptance\steps\laboratory_analysis_steps.py", line 34, in step_existing_analysis
-    context.laboratory_analysis = laboratory_analysis_factory(description=descripcion)
-                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+    context.laboratory_analysis = laboratory_analysis_factory(
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        description=descripcion
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
 TypeError: 'module' object is not callable
 ]]>
 </error><system-out>

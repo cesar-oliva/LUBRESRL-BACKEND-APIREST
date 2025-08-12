@@ -1,44 +1,44 @@
-<testsuite name="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" tests="3" errors="0" failures="0" skipped="0" time="0.455283" timestamp="2025-08-11T13:08:18.928219" hostname="SERVERHP"><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.1 " status="passed" time="0.180241"><system-out>
+<testsuite name="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" tests="3" errors="0" failures="0" skipped="0" time="0.884133" timestamp="2025-08-12T09:40:32.745157" hostname="SERVERHP"><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.1 " status="passed" time="0.210011"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.1 
-    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.118s
-    And viajes con los siguientes datos: ... passed in 0.054s
+    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.116s
+    And viajes con los siguientes datos: ... passed in 0.073s
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-05 | A     |
       | 2025-07-10 | 2025-07-12 | R     |
-    When calculo los días restantes de vacaciones para el empleado ... passed in 0.008s
+    When calculo los días restantes de vacaciones para el empleado ... passed in 0.019s
     Then el resultado debería ser 11 ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.2 " status="passed" time="0.144227"><system-out>
+</system-out></testcase><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.2 " status="passed" time="0.391459"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.2 
-    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.116s
-    And viajes con los siguientes datos: ... passed in 0.022s
+    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.202s
+    And viajes con los siguientes datos: ... passed in 0.152s
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-03 | A     |
       | 2025-07-10 | 2025-07-10 | C     |
-    When calculo los días restantes de vacaciones para el empleado ... passed in 0.005s
+    When calculo los días restantes de vacaciones para el empleado ... passed in 0.037s
     Then el resultado debería ser 16.5 ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.3 " status="passed" time="0.130815"><system-out>
+</system-out></testcase><testcase classname="features.vacation_calculate_remaining_days.Gestión de vacaciones: cálculo de días pendientes a salir" name="Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.3 " status="passed" time="0.282663"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días restantes se calculan en base a viajes aprobados y requeridos -- @1.3 
-    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.090s
-    And viajes con los siguientes datos: ... passed in 0.032s
+    Given un VacationSummary con 21 días totales de vacaciones ... passed in 0.223s
+    And viajes con los siguientes datos: ... passed in 0.054s
       | start_date | end_date   | state |
       | 2025-07-01 | 2025-07-07 | A     |
       | 2025-07-10 | 2025-07-15 | A     |
-    When calculo los días restantes de vacaciones para el empleado ... passed in 0.008s
-    Then el resultado debería ser 8 ... passed in 0.002s
+    When calculo los días restantes de vacaciones para el empleado ... passed in 0.005s
+    Then el resultado debería ser 8 ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------

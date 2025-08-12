@@ -1,21 +1,25 @@
-from apps.tenant.utils.tenant_context_util import setCurrentTenant
-from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 import os
 import sys
-import subprocess
-import django
-from django.conf import settings
-import logging
 
-# -------------------- SETUP DJANGO --------------------
-logger = logging.getLogger(__name__)
-
+# -------------------- SETUP DJANGO (ANTES DE LOS IMPORTS DEL PROYECTO) --------------------
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 os.environ["PYTHONPATH"] = project_root
 sys.path.insert(0, project_root)
 
+# Importar Django y configurar antes de cargar modelos
+import django
 django.setup()
+
+# Ahora que el path está configurado, ya puedes importar módulos del proyecto y Django
+import subprocess
+from django.conf import settings
+import logging
+from apps.tenant.utils.tenant_context_util import setCurrentTenant
+from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+
+# -------------------- LOGGING --------------------
+logger = logging.getLogger(__name__)
 
 # -------------------- CARGAR TENANTS --------------------
 
