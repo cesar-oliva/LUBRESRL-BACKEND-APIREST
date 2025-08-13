@@ -17,6 +17,7 @@ django.setup()
 # 📦 Ahora puedes importar modelos y servicios
 from apps.tenant.utils.tenant_context_util import setCurrentTenant
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+from apps.sma.models.laboratory_analysis_model import LaboratoryAnalysis
 from django.conf import settings
 
 
@@ -46,3 +47,6 @@ def before_all(context):
         print(f"🏷 Tenant actual seteado a: {tenants[0]}")
     else:
         print("⚠️ No se encontró ningún tenant para setear.")
+
+def before_scenario(context, scenario):
+    LaboratoryAnalysis.objects.all().delete()

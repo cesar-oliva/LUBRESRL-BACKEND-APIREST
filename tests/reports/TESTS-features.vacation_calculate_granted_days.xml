@@ -1,30 +1,30 @@
-<testsuite name="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" tests="3" errors="0" failures="0" skipped="0" time="0.402796" timestamp="2025-08-13T12:20:21.678371" hostname="SERVERHP"><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.1 " status="passed" time="0.11172"><system-out>
+<testsuite name="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" tests="3" errors="0" failures="0" skipped="0" time="0.400269" timestamp="2025-08-13T12:53:52.272988" hostname="SERVERHP"><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.1 " status="passed" time="0.187923"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.1 
-    Given un contrato con fecha de inicio dada 2020-01-01 y estado activo true ... passed in 0.110s
+    Given un contrato con fecha de inicio dada 2020-01-01 y estado activo true ... passed in 0.186s
     When calculo los días otorgados por vacaciones ... passed in 0.001s
     Then el empleado debería tener 14 días de vacaciones otorgados ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.2 " status="passed" time="0.130373"><system-out>
+</system-out></testcase><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.2 " status="passed" time="0.098138"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.2 
-    Given un contrato con fecha de inicio dada 2024-01-01 y estado activo true ... passed in 0.127s
+    Given un contrato con fecha de inicio dada 2024-01-01 y estado activo true ... passed in 0.096s
     When calculo los días otorgados por vacaciones ... passed in 0.001s
-    Then el empleado debería tener 14 días de vacaciones otorgados ... passed in 0.002s
+    Then el empleado debería tener 14 días de vacaciones otorgados ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.3 " status="passed" time="0.160702"><system-out>
+</system-out></testcase><testcase classname="features.vacation_calculate_granted_days.Gestión de vacaciones: cálculo de días otorgados" name="Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.3 " status="passed" time="0.114208"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato -- @1.3 
-    Given un contrato con fecha de inicio dada 2014-04-01 y estado activo true ... passed in 0.159s
+    Given un contrato con fecha de inicio dada 2014-04-01 y estado activo true ... passed in 0.112s
     When calculo los días otorgados por vacaciones ... passed in 0.001s
     Then el empleado debería tener 28 días de vacaciones otorgados ... passed in 0.001s
 
