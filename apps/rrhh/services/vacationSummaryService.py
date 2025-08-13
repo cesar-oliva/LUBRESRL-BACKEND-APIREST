@@ -25,7 +25,7 @@ class VacationSummaryService:
     def get_current_period():
         today = date.today()
         year = today.year
-        if today < date(year, 10, 1):
+        if today < date(year, 6, 1):
             return str(year - 1)
         return str(year)
 
@@ -43,12 +43,12 @@ class VacationSummaryService:
         active_contracts = VacationSummaryRepository.get_active_contracts()
 
         for contract in active_contracts:
-            employee = contract.employee
+            contract = contract
             end_of_year = date(int(period), 12, 31)
-            total_days = calculator.calculate(contract.start_date, end_of_year)
-
+            total_days = calculator.calculate_granted_days(contract.start_date, end_of_year)
+            print('creando para el periodo {end_of_year}')
             VacationSummaryRepository.update_or_create_summary(
-                employee, period, total_days
+                contract, period, total_days
             )
 
     @staticmethod

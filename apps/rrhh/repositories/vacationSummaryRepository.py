@@ -1,4 +1,5 @@
 from apps.rrhh.models.vacation_summary_model import VacationSummary
+from apps.rrhh.models.contract_model import Contract
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 from django.db.models import Q
 
@@ -11,16 +12,14 @@ class VacationSummaryRepository:
 
     @staticmethod
     def get_active_contracts():
-        return VacationSummary.contract.objects.using(
-            getCurrentTenant()
-        ).filter(is_active=True)
+        return Contract.objects.using(getCurrentTenant()).filter(is_active=True)
 
     @staticmethod
-    def update_or_create_summary(employee, period, total_days):
+    def update_or_create_summary(contract, period, total_days):
         return VacationSummary.objects.using(
             getCurrentTenant()
         ).update_or_create(
-            employee=employee,
+            contract=contract,
             period=period,
             defaults={"total_vacation_days": total_days},
         )

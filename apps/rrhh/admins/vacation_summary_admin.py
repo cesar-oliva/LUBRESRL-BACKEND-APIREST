@@ -1,4 +1,6 @@
 from import_export.admin import ImportExportModelAdmin
+from django.contrib import admin
+from django.contrib import messages
 from unfold.admin import ModelAdmin, StackedInline
 from apps.rrhh.resources.vacation_summary_resource import (
     VacationSummaryResource,
@@ -6,6 +8,7 @@ from apps.rrhh.resources.vacation_summary_resource import (
 from apps.rrhh.models.vacation_trip_model import VacationTrip
 from apps.rrhh.services.vacationSummaryService import VacationSummaryService
 from apps.rrhh.services.vacationTripService import VacationTripService
+from apps.rrhh.models.vacation_summary_model import VacationSummary
 
 
 class VacationTripInline(StackedInline):
@@ -35,9 +38,10 @@ class VacationTripInline(StackedInline):
 
     employee_display.short_description = "Empleado"
 
-
+@admin.register(VacationSummary)
 class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationSummaryResource]
+    actions = ['calcular_vacaciones']
     inlines = [VacationTripInline]
     list_display = (
         "contract",
@@ -77,3 +81,13 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
         return VacationSummaryService.calculate_remaining_days_html(obj)
 
     remaining_days.short_description = "Días Pendientes"
+    
+    @admin.action(description="Calcular días de vacaciones del período actual")
+    def calcular_vacaciones(self, request, queryset):
+        try:
+            print('entrando')
+            VacationSummaryService.update_vacation_summaries_period()
+            print('saliendo')
+            self.message_user(request, "Vacaciones actualizadas correctamente.", messages.SUCCESS)
+        except Exception as e:
+            self.message_user(request, f"Error al actualizar: {e}", messages.ERROR)
