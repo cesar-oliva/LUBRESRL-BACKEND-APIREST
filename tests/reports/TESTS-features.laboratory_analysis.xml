@@ -1,45 +1,45 @@
-<testsuite name="features.laboratory_analysis.Creación y representación de análisis de laboratorio" tests="4" errors="0" failures="0" skipped="0" time="0.143071" timestamp="2025-08-13T12:31:17.638004" hostname="SERVERHP"><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.1 " status="passed" time="0.048047"><system-out>
+<testsuite name="features.laboratory_analysis.Creación y representación de análisis de laboratorio" tests="4" errors="0" failures="0" skipped="0" time="0.212369" timestamp="2025-08-13T12:57:12.476372" hostname="SERVERHP"><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.1 " status="passed" time="0.109329"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Crear un análisis de laboratorio válido -- @1.1 
-    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.016s
-    When intento crear un análisis con descripción "bacteorologico" ... passed in 0.029s
+    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.091s
+    When intento crear un análisis con descripción "bacteorologico" ... passed in 0.017s
     Then el análisis se guarda correctamente ... passed in 0.001s
     And su representación como string es "bacteorologico" ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.2 " status="passed" time="0.051921"><system-out>
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.2 " status="passed" time="0.02917"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Crear un análisis de laboratorio válido -- @1.2 
-    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.017s
-    When intento crear un análisis con descripción "fisicoquimico" ... passed in 0.033s
+    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.013s
+    When intento crear un análisis con descripción "fisicoquimico" ... passed in 0.015s
     Then el análisis se guarda correctamente ... passed in 0.001s
     And su representación como string es "fisicoquimico" ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.3 " status="passed" time="0.027736"><system-out>
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="Crear un análisis de laboratorio válido -- @1.3 " status="passed" time="0.05243"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: Crear un análisis de laboratorio válido -- @1.3 
-    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.011s
-    When intento crear un análisis con descripción "microbiológico" ... passed in 0.016s
+    Given el sistema está preparado para registrar análisis de laboratorio ... passed in 0.014s
+    When intento crear un análisis con descripción "microbiológico" ... passed in 0.037s
     Then el análisis se guarda correctamente ... passed in 0.001s
     And su representación como string es "microbiológico" ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
 ]]>
-</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="No se permite duplicar descripciones -- @1.1 " status="passed" time="0.015367"><system-out>
+</system-out></testcase><testcase classname="features.laboratory_analysis.Creación y representación de análisis de laboratorio" name="No se permite duplicar descripciones -- @1.1 " status="passed" time="0.021441"><system-out>
 <![CDATA[
 @scenario.begin
   Scenario Outline: No se permite duplicar descripciones -- @1.1 
-    Given ya existe un análisis con descripción "bacteorologico" ... passed in 0.009s
-    When intento crear otro análisis con la misma descripción "bacteorologico" ... passed in 0.005s
+    Given ya existe un análisis con descripción "bacteorologico" ... passed in 0.015s
+    When intento crear otro análisis con la misma descripción "bacteorologico" ... passed in 0.006s
     Then se lanza un error por descripción duplicada ... passed in 0.001s
 
 @scenario.end
