@@ -1,10 +1,14 @@
-<testsuite name="features.tenant.Tenant context verification" tests="1" errors="0" failures="0" skipped="0" time="0.00071" timestamp="2025-08-12T09:41:28.455681" hostname="SERVERHP"><testcase classname="features.tenant.Tenant context verification" name="Verify current tenant is correctly set" status="passed" time="0.00071"><system-out>
+<testsuite name="features.tenant.Tenant context verification" tests="1" errors="0" failures="0" skipped="0" time="0.000562" timestamp="2025-08-12T22:39:22.262874" hostname="SERVERHP"><testcase classname="features.tenant.Tenant context verification" name="Verify current tenant is correctly set -- @1.1 " status="passed" time="0.000562"><system-out>
 <![CDATA[
 @scenario.begin
-  Scenario: Verify current tenant is correctly set
-    Then the current tenant should be 'lubresrl' ... passed in 0.001s
+  Scenario Outline: Verify current tenant is correctly set -- @1.1 
+    Then the current tenant should be tenant ... passed in 0.001s
 
 @scenario.end
 --------------------------------------------------------------------------------
+
+Captured stdout:
+🔍 Expected: 'tenant', Actual from getCurrentTenant(): 'tenant'
+
 ]]>
 </system-out></testcase></testsuite>

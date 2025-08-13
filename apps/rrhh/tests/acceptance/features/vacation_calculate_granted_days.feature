@@ -11,9 +11,9 @@ Feature: Gestión de vacaciones: cálculo de días otorgados
 
     Examples:
       | fecha_inicio | is_active | dias_otorgados |
-      | 2020-01-01   | True      | 14             |
-      | 2024-01-01   | True      | 14             |
-      | 2014-04-01   | True      | 28             |
+      | 2020-01-01   | true      | 14             |
+      | 2024-01-01   | true      | 14             |
+      | 2014-04-01   | true      | 28             |
 
 #   Scenario: Un contrato no activo no otorga días de vacaciones
 #     Given un contrato con fecha de inicio el 2020-01-01

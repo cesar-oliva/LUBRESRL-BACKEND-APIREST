@@ -3,6 +3,7 @@ import sys
 from django.core.cache import cache
 from django.db import connections
 from apps.tenant.models.tenant_model import Tenant
+from apps.common.utils.encryption_reverse_util import decrypt_password
 
 logger = logging.getLogger(__name__)
 
@@ -23,13 +24,19 @@ def loadDynamicDatabases(force_reload=False):
             if not alias or not tenant.db_name:
                 # logger.warning(f"Tenant {tenant.pk} tiene datos incompletos, se omite.")
                 continue
+            
+            try:
+                password = decrypt_password(tenant.encrypted_password)
+            except Exception as e:
+                logger.error(f"[DYNAMIC] Error desencriptando password del tenant {tenant.pk}: {e}", exc_info=True)
+                continue
 
             if alias not in connections.databases:
                 connections.databases[alias] = {
                     "ENGINE": "django.db.backends.mysql",
                     "NAME": tenant.db_name,
                     "USER": tenant.db_user,
-                    "PASSWORD": tenant.encrypted_password,
+                    "PASSWORD": password,
                     "HOST": tenant.db_host or "localhost",
                     "PORT": tenant.db_port or "3306",
                     "TIME_ZONE": "America/Argentina/Buenos_Aires",

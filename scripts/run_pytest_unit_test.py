@@ -26,7 +26,8 @@ logger = logging.getLogger(__name__)
 print("⚙️ Cargando conexiones dinámicas...")
 loadDynamicDatabases(force_reload=True)
 
-allowed_tenants = ["intrasrl", "lubresrl"]
+allowed_tenants = os.getenv("ALLOWED_TENANTS", "")
+allowed_tenants = [t.strip() for t in allowed_tenants.split(",") if t.strip()]
 
 print("🗄️ Validando conexiones permitidas...")
 for tenant in allowed_tenants:

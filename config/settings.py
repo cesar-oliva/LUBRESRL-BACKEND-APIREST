@@ -7,6 +7,8 @@ import os
 import sys
 import dotenv
 from corsheaders.defaults import default_headers
+import base64
+from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -38,6 +40,11 @@ SECRET_KEY = (
     "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
 )
 
+FERNET_SECRET_KEY = os.getenv("FERNET_SECRET_KEY")
+if not FERNET_SECRET_KEY:
+    raise ValueError("FERNET_SECRET_KEY no está definida en las variables de entorno")
+fernet = Fernet(FERNET_SECRET_KEY.encode())
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -47,6 +54,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "intrasrl.local",
     "lubresrl.local",
+    "tenant.local",
     "::1",
 ]
 

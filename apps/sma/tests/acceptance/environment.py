@@ -22,12 +22,22 @@ def before_all(context):
     loadDynamicDatabases(force_reload=True)
 
     print("�️ Seteando conexiones de base de datos...")
-    context.databases = ["default", "intrasrl", "lubresrl"]
+    databases_env = os.getenv("DATABASES_LIST", "")
+    context.databases = [db.strip() for db in databases_env.split(",") if db.strip()]
 
-    if "lubresrl" not in settings.DATABASES:
-        raise Exception(
-            "❌ La conexión 'lubresrl' NO está registrada en settings.DATABASES"
-        )
+    # 🔍 Verificar que todas las conexiones estén registradas
+    for db_name in context.databases:
+        if db_name not in settings.DATABASES:
+            raise Exception(
+                f"❌ La conexión '{db_name}' NO está registrada en settings.DATABASES"
+            )
 
     print(f"✅ Conexiones de DB cargadas: {list(settings.DATABASES.keys())}")
-    setCurrentTenant("lubresrl")
+
+    # 📌 Establecer tenant inicial (el primero de la lista que no sea "default")
+    tenants = [db for db in context.databases if db != "default"]
+    if tenants:
+        setCurrentTenant(tenants[0])
+        print(f"🏷 Tenant actual seteado a: {tenants[0]}")
+    else:
+        print("⚠️ No se encontró ningún tenant para setear.")

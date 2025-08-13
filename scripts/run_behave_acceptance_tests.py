@@ -27,7 +27,8 @@ print("⚙️ Cargando conexiones dinámicas...")
 loadDynamicDatabases(force_reload=True)
 
 # Solo tenants permitidos
-allowed_tenants = ["intrasrl", "lubresrl"]
+allowed_tenants = os.getenv("ALLOWED_TENANTS", "")
+allowed_tenants = [t.strip() for t in allowed_tenants.split(",") if t.strip()]
 
 print("🗄️ Validando conexiones permitidas...")
 for tenant in allowed_tenants:
@@ -37,7 +38,7 @@ for tenant in allowed_tenants:
         )
 
 print(f"✅ Conexiones disponibles: {list(settings.DATABASES.keys())}")
-setCurrentTenant("lubresrl")  # Tenant inicial por defecto
+#setCurrentTenant("lubresrl")  # Tenant inicial por defecto
 
 
 # -------------------- BUSCAR APPS CON FEATURES --------------------
@@ -73,42 +74,47 @@ def main():
 
     any_test_run = False
 
-    for app in apps_to_run:
-        features_path = os.path.join(
-            apps_root, app, "tests", "acceptance", "features"
-        )
+    for tenant in allowed_tenants:
+        print(f"🌐 Cambiando a tenant '{tenant}'...")
+        loadDynamicDatabases(force_reload=True)
+        setCurrentTenant(tenant)
 
-        if not os.path.isdir(features_path):
-            print(
-                f"⚠️ No existe la carpeta features para la app '{app}', saltando..."
+        for app in apps_to_run:
+            features_path = os.path.join(
+                apps_root, app, "tests", "acceptance", "features"
             )
-            continue
 
-        feature_files = [
-            f for f in os.listdir(features_path) if f.endswith(".feature")
-        ]
-        if not feature_files:
-            print(
-                f"⚠️ No se encontraron features para la app '{app}', saltando..."
-            )
-            continue
+            if not os.path.isdir(features_path):
+                print(
+                    f"⚠️ No existe la carpeta features para la app '{app}', saltando..."
+                )
+                continue
 
-        print(f"🔎 Ejecutando pruebas de aceptación para la app '{app}'...")
+            feature_files = [
+                f for f in os.listdir(features_path) if f.endswith(".feature")
+            ]
+            if not feature_files:
+                print(
+                    f"⚠️ No se encontraron features para la app '{app}', saltando..."
+                )
+                continue
 
-        cmd = [
-            "behave",
-            "-f",
-            "allure_behave.formatter:AllureFormatter",
-            "-o",
-            "allure-results",
-            features_path,
-        ]
+            print(f"🔎 Ejecutando pruebas de aceptación para la app '{app}'...")
 
-        result = subprocess.run(cmd).returncode
-        any_test_run = True
+            cmd = [
+                "behave",
+                "-f",
+                "allure_behave.formatter:AllureFormatter",
+                "-o",
+                "allure-results",
+                features_path,
+            ]
 
-        if result != 0:
-            print(f"❌ Error ejecutando behave para la app '{app}'")
+            result = subprocess.run(cmd).returncode
+            any_test_run = True
+
+            if result != 0:
+                print(f"❌ Error ejecutando behave para la app '{app}'")
 
     if not any_test_run:
         print("⚠️ No se ejecutaron tests para ninguna app.")

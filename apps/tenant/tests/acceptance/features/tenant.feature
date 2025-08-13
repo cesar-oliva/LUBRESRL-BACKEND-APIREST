@@ -1,4 +1,8 @@
 Feature: Tenant context verification
 
-  Scenario: Verify current tenant is correctly set
-    Then the current tenant should be 'lubresrl'
+ Scenario Outline: Verify current tenant is correctly set
+  Then the current tenant should be <expected_tenant>
+
+  Examples:
+    | expected_tenant |
+    | tenant          |

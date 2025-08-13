@@ -3,7 +3,7 @@ from apps.delivery.models.vehicle_model import Vehicle
 from apps.delivery.resources.vehicle_resource import VehicleResource
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from apps.common.utils.pdf_link import pdf_link
+from apps.common.utils.pdf_link_util import pdf_link
 
 
 @admin.register(Vehicle)

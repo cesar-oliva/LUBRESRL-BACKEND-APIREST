@@ -1,7 +1,7 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
-from apps.common.utils.pdf_link import pdf_link
+from apps.common.utils.pdf_link_util import pdf_link
 from apps.requirement.models.requirement_source_model import RequirementSource
 from apps.requirement.resources.requirement_source_resource import (
     RequirementSourceResource,

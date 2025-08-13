@@ -19,6 +19,7 @@ def step_given_contract_initial(context, fecha_inicio):
 @given("el contrato está activo {is_active}")
 def step_given_contract_is_active_true(context, is_active):
     context.contract.is_active = is_active.lower() == "true"
+    context.contract.save()
 
 
 @when("calculo los días otorgados por vacaciones")

@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from apps.common.utils.pdf_link import pdf_link
+from apps.common.utils.pdf_link_util import pdf_link
 from django.forms import Textarea
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline, TabularInline

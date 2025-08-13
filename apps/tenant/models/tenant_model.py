@@ -1,6 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from apps.common.utils.encryption_reverse_util import encrypt_password
 
 
 class TenantQuerySet(models.QuerySet):
@@ -42,3 +43,8 @@ class Tenant(AbstractAudit):
     db_port = models.CharField(
         max_length=10, default="3306", null=True, blank=True
     )
+
+    def save(self, *args, **kwargs):
+        if self.encrypted_password and not self.encrypted_password.startswith('gAAAA'):
+            self.encrypted_password = encrypt_password(self.encrypted_password)
+        super().save(*args, **kwargs)

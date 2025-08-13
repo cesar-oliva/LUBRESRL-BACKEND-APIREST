@@ -15,6 +15,7 @@ class TenantAdmin(ImportExportModelAdmin, ModelAdmin):
         "db_name",
         "db_user",
         "is_active",
+        "masked_password",
     )
     search_fields = ("cuit", "company", "db_alias", "db_name", "db_user")
     list_per_page = 10
@@ -24,3 +25,7 @@ class TenantAdmin(ImportExportModelAdmin, ModelAdmin):
 
     def has_view_permission(self, request, obj=None):
         return getCurrentTenant() == "default"
+    
+    def masked_password(self, obj):
+        return '*' * 10  
+    masked_password.short_description = 'Contraseña'
