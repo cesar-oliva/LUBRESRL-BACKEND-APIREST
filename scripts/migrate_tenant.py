@@ -23,7 +23,10 @@ django.setup()
 
 def migrate(app_label=None, db_aliases=None, fake=False):
     print("✅ Django setup completado")
-    from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+    from apps.tenant.services.dynamic_db_loader_service import (
+        loadDynamicDatabases,
+    )
+
     # Cargar bases dinámicas (multitenant)
     loadDynamicDatabases(force_reload=True)
     all_dbs = list(settings.DATABASES.keys())

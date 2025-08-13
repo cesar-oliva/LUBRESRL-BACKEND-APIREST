@@ -20,4 +20,3 @@ class Department(AbstractAudit):
     description = models.CharField(
         max_length=50, blank=False, null=False, verbose_name="area"
     )
-

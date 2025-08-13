@@ -4,8 +4,7 @@ Feature: Gestión de vacaciones: cálculo de días otorgados
   Para planificar y gestionar adecuadamente las salidas de los empleados
 
   Scenario Outline: Los días otorgados de vacaciones se calculan en función de la antigüedad del contrato
-    Given un contrato con fecha de inicio dada <fecha_inicio>
-    And el contrato está activo <is_active>
+    Given un contrato con fecha de inicio dada <fecha_inicio> y estado activo <is_active>
     When calculo los días otorgados por vacaciones
     Then el empleado debería tener <dias_otorgados> días de vacaciones otorgados
 

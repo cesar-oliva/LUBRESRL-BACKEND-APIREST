@@ -9,6 +9,7 @@ sys.path.insert(0, project_root)
 
 # Importar Django y configurar antes de cargar modelos
 import django
+
 django.setup()
 
 # Ahora que el path está configurado, ya puedes importar módulos del proyecto y Django
@@ -32,10 +33,13 @@ allowed_tenants = [t.strip() for t in allowed_tenants.split(",") if t.strip()]
 print("🗄️ Validando conexiones permitidas...")
 for tenant in allowed_tenants:
     if tenant not in settings.DATABASES:
-        raise Exception(f"❌ La conexión '{tenant}' NO está en settings.DATABASES")
+        raise Exception(
+            f"❌ La conexión '{tenant}' NO está en settings.DATABASES"
+        )
 
 print(f"✅ Conexiones disponibles: {list(settings.DATABASES.keys())}")
 setCurrentTenant("lubresrl")
+
 
 # -------------------- BUSCAR APPS CON TESTS UNITARIOS --------------------
 def find_apps_with_unit_tests(apps_root):
@@ -46,6 +50,7 @@ def find_apps_with_unit_tests(apps_root):
         if os.path.isdir(unit_tests_path):
             apps.append((entry, unit_tests_path))
     return apps
+
 
 # -------------------- MAIN --------------------
 def main():
@@ -67,7 +72,9 @@ def main():
     if app_filter:
         apps_to_run = [app for app in apps_to_run if app[0] == app_filter]
         if not apps_to_run:
-            print(f"⚠️ No se encontró la app '{app_filter}' con tests unitarios.")
+            print(
+                f"⚠️ No se encontró la app '{app_filter}' con tests unitarios."
+            )
             sys.exit(1)
 
     for tenant in allowed_tenants:
@@ -76,7 +83,9 @@ def main():
         loadDynamicDatabases(force_reload=True)
 
         for app_name, unit_path in apps_to_run:
-            print(f"🧪 Ejecutando tests para la app '{app_name}' en {unit_path}")
+            print(
+                f"🧪 Ejecutando tests para la app '{app_name}' en {unit_path}"
+            )
             cmd = ["pytest"]
             if verbose:
                 cmd.append("-v")
@@ -89,6 +98,7 @@ def main():
                 sys.exit(result.returncode)
 
     print("✅ Todos los tests unitarios pasaron correctamente.")
+
 
 if __name__ == "__main__":
     main()

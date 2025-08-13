@@ -16,4 +16,6 @@ class FireExtinguisherEvidence(AbstractEvidence):
         on_delete=models.CASCADE,
         related_name="fireextinguisher_evidence",
     )
-    iso_code = models.CharField(verbose_name="iso", max_length=20, blank=True, null=True)
+    iso_code = models.CharField(
+        verbose_name="iso", max_length=20, blank=True, null=True
+    )

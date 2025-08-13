@@ -26,3 +26,4 @@ class ContractFactory(DjangoModelFactory):
     social_security = factory.SubFactory(SocialSecurityFactory)
     start_date = factory.LazyFunction(date.today)
     end_date = None
+    is_active = True

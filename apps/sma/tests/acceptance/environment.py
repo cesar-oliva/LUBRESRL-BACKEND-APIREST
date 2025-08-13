@@ -3,7 +3,9 @@ import sys
 import django
 
 # 📍 Añadir el path del proyecto a PYTHONPATH
-project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../.."))
+project_root = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "../../../../..")
+)
 sys.path.insert(0, project_root)
 
 # ⚙️ Configurar settings de Django
@@ -17,13 +19,16 @@ from apps.tenant.utils.tenant_context_util import setCurrentTenant
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 from django.conf import settings
 
+
 def before_all(context):
     print("⚙️ Ejecutando loadDynamicDatabases...")
     loadDynamicDatabases(force_reload=True)
 
     print("�️ Seteando conexiones de base de datos...")
     databases_env = os.getenv("DATABASES_LIST", "")
-    context.databases = [db.strip() for db in databases_env.split(",") if db.strip()]
+    context.databases = [
+        db.strip() for db in databases_env.split(",") if db.strip()
+    ]
 
     # 🔍 Verificar que todas las conexiones estén registradas
     for db_name in context.databases:

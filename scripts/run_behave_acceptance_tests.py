@@ -9,6 +9,7 @@ sys.path.insert(0, project_root)
 
 # Importar Django y configurar antes de cargar modelos
 import django
+
 django.setup()
 
 # Ahora que el path está configurado, ya puedes importar módulos del proyecto y Django
@@ -38,7 +39,7 @@ for tenant in allowed_tenants:
         )
 
 print(f"✅ Conexiones disponibles: {list(settings.DATABASES.keys())}")
-#setCurrentTenant("lubresrl")  # Tenant inicial por defecto
+# setCurrentTenant("lubresrl")  # Tenant inicial por defecto
 
 
 # -------------------- BUSCAR APPS CON FEATURES --------------------
@@ -73,6 +74,7 @@ def main():
         sys.exit(0)
 
     any_test_run = False
+    any_error = False  # para trackear si alguna prueba falló
 
     for tenant in allowed_tenants:
         print(f"🌐 Cambiando a tenant '{tenant}'...")
@@ -99,25 +101,36 @@ def main():
                 )
                 continue
 
-            print(f"🔎 Ejecutando pruebas de aceptación para la app '{app}'...")
+            print(
+                f"🔎 Ejecutando pruebas de aceptación para la app '{app}'..."
+            )
 
             cmd = [
                 "behave",
                 "-f",
-                "allure_behave.formatter:AllureFormatter",
-                "-o",
-                "allure-results",
+                "pretty",
+                "-v",
+                "--no-capture",
                 features_path,
             ]
 
-            result = subprocess.run(cmd).returncode
-            any_test_run = True
-
-            if result != 0:
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            print(result.stdout)
+            print(result.stderr)
+            if result.returncode != 0:
                 print(f"❌ Error ejecutando behave para la app '{app}'")
+                print("Detalles del error:")
+                print(result.stderr)
+                any_error = True
+            any_test_run = True
 
     if not any_test_run:
         print("⚠️ No se ejecutaron tests para ninguna app.")
+        sys.exit(0)
+
+    if any_error:
+        sys.exit(1)
+    else:
         sys.exit(0)
 
 

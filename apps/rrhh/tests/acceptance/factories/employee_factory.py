@@ -4,6 +4,9 @@ import re
 from datetime import date
 from factory.django import DjangoModelFactory
 from apps.rrhh.models.employee_model import Employee
+from apps.rrhh.tests.acceptance.factories.gender_factory import (
+    get_unique_gender,
+)
 
 faker = Faker()
 
@@ -21,4 +24,4 @@ class EmployeeFactory(DjangoModelFactory):
     )
     email = factory.Faker("company_email")
     birth_date = factory.LazyFunction(date.today)
-    gender_id = 1
+    gender = factory.LazyFunction(get_unique_gender)

@@ -18,16 +18,15 @@ class AbstractAudit(models.Model):
     )  # ✅ se actualiza cada vez que se guarda
     is_active = models.BooleanField(default=True)
 
-
     def delete(self, *args, **kwargs):
         self.is_active = False
         self.save()
 
     def save(self, *args, **kwargs):
-            for field in self._meta.fields:
-                if isinstance(field, (CharField, TextField)):
-                    if field.name != 'encrypted_password':
-                        val = getattr(self, field.name, None)
-                        if isinstance(val, str) and val:
-                            setattr(self, field.name, val.lower())
-            super().save(*args, **kwargs)
+        for field in self._meta.fields:
+            if isinstance(field, (CharField, TextField)):
+                if field.name != "encrypted_password":
+                    val = getattr(self, field.name, None)
+                    if isinstance(val, str) and val:
+                        setattr(self, field.name, val.lower())
+        super().save(*args, **kwargs)

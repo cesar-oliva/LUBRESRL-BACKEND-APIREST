@@ -24,11 +24,14 @@ def loadDynamicDatabases(force_reload=False):
             if not alias or not tenant.db_name:
                 # logger.warning(f"Tenant {tenant.pk} tiene datos incompletos, se omite.")
                 continue
-            
+
             try:
                 password = decrypt_password(tenant.encrypted_password)
             except Exception as e:
-                logger.error(f"[DYNAMIC] Error desencriptando password del tenant {tenant.pk}: {e}", exc_info=True)
+                logger.error(
+                    f"[DYNAMIC] Error desencriptando password del tenant {tenant.pk}: {e}",
+                    exc_info=True,
+                )
                 continue
 
             if alias not in connections.databases:

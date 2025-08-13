@@ -25,7 +25,8 @@ class TenantAdmin(ImportExportModelAdmin, ModelAdmin):
 
     def has_view_permission(self, request, obj=None):
         return getCurrentTenant() == "default"
-    
+
     def masked_password(self, obj):
-        return '*' * 10  
-    masked_password.short_description = 'Contraseña'
+        return "*" * 10
+
+    masked_password.short_description = "Contraseña"

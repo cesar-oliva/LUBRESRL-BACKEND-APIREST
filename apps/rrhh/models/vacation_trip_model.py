@@ -19,7 +19,11 @@ class VacationTrip(AbstractAudit):
             self.end_date.strftime("%d/%m/%y"),
         )
 
-    STATE_CHOICE = [("AP", "Approved"), ("RE", "Requested"), ("CA", "Canceled")]
+    STATE_CHOICE = [
+        ("AP", "Approved"),
+        ("RE", "Requested"),
+        ("CA", "Canceled"),
+    ]
 
     vacation_summary = models.ForeignKey(
         VacationSummary,

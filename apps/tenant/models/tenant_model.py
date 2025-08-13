@@ -45,6 +45,8 @@ class Tenant(AbstractAudit):
     )
 
     def save(self, *args, **kwargs):
-        if self.encrypted_password and not self.encrypted_password.startswith('gAAAA'):
+        if self.encrypted_password and not self.encrypted_password.startswith(
+            "gAAAA"
+        ):
             self.encrypted_password = encrypt_password(self.encrypted_password)
         super().save(*args, **kwargs)

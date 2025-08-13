@@ -12,7 +12,7 @@ def is_password_encrypted(password: str) -> bool:
     """
     Verifica si una contraseña ya está en formato encriptado (hash).
     """
-    return password.startswith('pbkdf2_')
+    return password.startswith("pbkdf2_")
 
 
 def verify_password(raw_password: str, hashed_password: str) -> bool:

@@ -15,6 +15,7 @@ django.setup()
 
 # Importar función que carga las bases de datos de los tenants
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
+
 # Cargar dinámicamente las bases de datos de los tenants
 loadDynamicDatabases()
 

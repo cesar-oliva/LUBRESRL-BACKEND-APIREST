@@ -17,5 +17,9 @@ class Gender(AbstractAudit):
         return cadena
 
     description = models.CharField(
-        verbose_name="genero", max_length=25, blank=False, null=False
+        verbose_name="genero",
+        max_length=25,
+        blank=False,
+        null=False,
+        unique=True,
     )

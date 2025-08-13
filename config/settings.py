@@ -42,7 +42,9 @@ SECRET_KEY = (
 
 FERNET_SECRET_KEY = os.getenv("FERNET_SECRET_KEY")
 if not FERNET_SECRET_KEY:
-    raise ValueError("FERNET_SECRET_KEY no está definida en las variables de entorno")
+    raise ValueError(
+        "FERNET_SECRET_KEY no está definida en las variables de entorno"
+    )
 fernet = Fernet(FERNET_SECRET_KEY.encode())
 
 # SECURITY WARNING: don't run with debug turned on in production!

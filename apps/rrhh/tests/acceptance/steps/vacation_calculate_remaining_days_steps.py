@@ -11,7 +11,11 @@ from unittest.mock import MagicMock
 
 @given("un VacationSummary con {total_dias:d} días totales de vacaciones")
 def step_given_vacation_summary(context, total_dias):
+    # 🧪 Crear un contrato único
     contract = ContractFactory()
+    # 🧹 Limpiar cualquier VacationSummary previo para ese contrato y período
+    VacationSummary.objects.filter(contract=contract, period="2024").delete()
+    # ✅ Crear nuevo resumen
     context.vacation_summary = VacationSummary.objects.create(
         contract=contract, period="2024", total_vacation_days=total_dias
     )

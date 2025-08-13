@@ -62,9 +62,9 @@ class Contract(AbstractAudit):
             self.is_active = False
         else:
             self.is_active = True
-            
+
         super().save(*args, **kwargs)
-        
+
     @property
     def get_number_file(self):
         return str(self.id).zfill(4)
