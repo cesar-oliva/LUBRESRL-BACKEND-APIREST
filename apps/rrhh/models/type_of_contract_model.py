@@ -6,8 +6,8 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class TypeOfContract(AbstractAudit):
     class Meta:
         app_label = "rrhh"
-        verbose_name = "type_of_contract"
-        verbose_name_plural = "type_of_contracts"
+        verbose_name = "type of contract"
+        verbose_name_plural = "type of contracts"
         ordering = [
             "id",
         ]

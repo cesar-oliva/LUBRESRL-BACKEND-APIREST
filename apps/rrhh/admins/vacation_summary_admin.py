@@ -6,23 +6,22 @@ from apps.rrhh.resources.vacation_summary_resource import (
     VacationSummaryResource,
 )
 from apps.rrhh.models.vacation_trip_model import VacationTrip
-from apps.rrhh.services.vacationSummaryService import VacationSummaryService
-from apps.rrhh.services.vacationTripService import VacationTripService
+from apps.rrhh.services.vacation_summary_service import VacationSummaryService
+from apps.rrhh.services.vacation_trip_service import VacationTripService
 from apps.rrhh.models.vacation_summary_model import VacationSummary
+from apps.common.utils.html_from_value_util import generate_html_from_value
 
 
 class VacationTripInline(StackedInline):
     model = VacationTrip
     extra = 0
     fields = (
-        "employee_display",
         "start_date",
         "end_date",
         "requested_days_display",
         "state",
     )
     readonly_fields = (
-        "employee_display",
         "requested_days_display",
     )
 
@@ -30,13 +29,7 @@ class VacationTripInline(StackedInline):
         if obj.start_date and obj.end_date:
             return (obj.end_date - obj.start_date).days + 1
         return "-"
-
     requested_days_display.short_description = "Días Solicitados"
-
-    def employee_display(self, obj):
-        return VacationTripService.get_employee_full_name(obj)
-
-    employee_display.short_description = "Empleado"
 
 
 @admin.register(VacationSummary)
@@ -64,23 +57,22 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     ordering = ("contract__id",)
 
     def full_name(self, obj):
-        return VacationSummaryService.get_employee_full_name(obj)
-
+        return obj.contract.employee
     full_name.short_description = "Nombre completo"
 
     def total_aproved_days(self, obj):
-        return VacationSummaryService.calculate_total_taken_html(obj)
-
+        total_days_taken = VacationSummaryService.calculate_total_days_taken_value(obj)
+        return generate_html_from_value(total_days_taken,'green')
     total_aproved_days.short_description = "Días Tomados"
 
     def in_requests_days(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_html(obj)
-
+        total_requested_days = VacationTripService.calculate_total_requested_days_value(obj)
+        return generate_html_from_value(total_requested_days,'yellow')
     in_requests_days.short_description = "Días Solicitados"
 
     def remaining_days(self, obj):
-        return VacationSummaryService.calculate_remaining_days_html(obj)
-
+        total_remaining_days = VacationSummaryService.calculate_total_remaining_days_value(obj)
+        return generate_html_from_value(total_remaining_days,'red')
     remaining_days.short_description = "Días Pendientes"
 
     @admin.action(description="Calcular días de vacaciones del período actual")

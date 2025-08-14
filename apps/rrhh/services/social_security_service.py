@@ -1,4 +1,4 @@
-from apps.rrhh.repositories.socialSecurityRepository import (
+from apps.rrhh.repositories.social_security_repository import (
     SocialSecurityRepository,
 )
 

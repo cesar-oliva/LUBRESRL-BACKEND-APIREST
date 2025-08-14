@@ -1,5 +1,5 @@
 from rest_framework import viewsets
-from apps.rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.services.vacation_summary_service import VacationSummaryService
 from apps.rrhh.serializers.vacation_summary_serializer import (
     SerializerVacationSummary,
 )

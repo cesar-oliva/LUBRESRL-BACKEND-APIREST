@@ -7,13 +7,12 @@ class VacationSummary(AbstractAudit):
 
     class Meta:
         app_label = "rrhh"
-        verbose_name = "vacation_summary"
-        verbose_name_plural = "vacations_summaries"
-        # Para que no haya duplicados por año
+        verbose_name = "vacation summary"
+        verbose_name_plural = "vacations summaries"
         unique_together = ("contract", "period")
 
     def __str__(self):
-        return f"{self.contract} - {self.period} "
+        return f"{self.contract.employee} - {self.period} "
 
     period = models.CharField(
         max_length=4, verbose_name="Período (Año)", help_text="Ej: 2024"

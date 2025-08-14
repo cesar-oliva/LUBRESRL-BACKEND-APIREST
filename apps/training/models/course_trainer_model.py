@@ -8,8 +8,8 @@ from apps.training.models.course_model import Course
 class CourseTrainer(AbstractAudit):
     class Meta:
         app_label = "training"
-        verbose_name = "course_trainer"
-        verbose_name_plural = "course_trainers"
+        verbose_name = "course trainer"
+        verbose_name_plural = "course trainers"
         ordering = [
             "id",
         ]

@@ -7,8 +7,8 @@ from django.core.exceptions import ValidationError
 class VacationTrip(AbstractAudit):
     class Meta:
         app_label = "rrhh"
-        verbose_name = "vacation_trip"
-        verbose_name_plural = "vacations_trips"
+        verbose_name = "vacation trip"
+        verbose_name_plural = "vacations trips"
         ordering = [
             "id",
         ]

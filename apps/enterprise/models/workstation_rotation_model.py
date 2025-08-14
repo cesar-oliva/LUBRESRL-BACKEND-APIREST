@@ -10,8 +10,8 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class WorkstationRotation(AbstractAudit):
     class Meta:
         app_label = "enterprise"
-        verbose_name = "workstation_rotation"
-        verbose_name_plural = "workstation_rotations"
+        verbose_name = "workstation rotation"
+        verbose_name_plural = "workstation rotations"
         ordering = [
             "id",
         ]

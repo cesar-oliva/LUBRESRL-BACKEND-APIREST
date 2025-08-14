@@ -2,7 +2,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.pagination import LimitOffsetPagination
-from apps.rrhh.services.employmentAgreementService import (
+from apps.rrhh.services.employment_agreement_service import (
     EmploymentAgreementService,
 )
 from apps.rrhh.serializers.employment_agreement_serializer import (

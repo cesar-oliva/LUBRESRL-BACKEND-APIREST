@@ -11,7 +11,7 @@ from apps.rrhh.admins.mixins_admin import (
     ImagePreviewMixin,
 )
 from apps.common.utils.simple_list_filter_util import IsActiveFilter
-from apps.rrhh.services.contractService import ContractService
+from apps.rrhh.services.contract_service import ContractService
 from apps.rrhh.models.contract_model import Contract
 
 

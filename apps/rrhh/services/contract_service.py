@@ -1,7 +1,5 @@
-from apps.rrhh.repositories.contractRepository import ContractRepository
-from apps.rrhh.services.antiqueCalculatorService import (
-    StandardAntiqueCalculator,
-)
+from apps.rrhh.repositories.contract_repository import ContractRepository
+from apps.rrhh.services.antique_calculator_service import StandardAntiqueCalculator
 
 
 class ContractService:
@@ -37,7 +35,7 @@ class ContractService:
     @staticmethod
     def get_antique(obj):
         if obj.is_active or not obj.end_date:
-            return StandardAntiqueCalculator().calculate(obj.start_date)
-        return StandardAntiqueCalculator().calculate(
+            return StandardAntiqueCalculator.calculate_antique_standard(obj.start_date)
+        return StandardAntiqueCalculator.calculate_antique_standard(
             obj.start_date, obj.end_date
         )

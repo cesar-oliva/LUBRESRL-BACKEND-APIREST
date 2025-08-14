@@ -8,8 +8,8 @@ from apps.sma.models.risk_analysis_model import RiskAnalysis
 class TaskToDo(AbstractAudit):
     class Meta:
         app_label = "sma"
-        verbose_name = "task_todo"
-        verbose_name_plural = "tasks_todo"
+        verbose_name = "task todo"
+        verbose_name_plural = "tasks todo"
         ordering = [
             "id",
         ]

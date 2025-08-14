@@ -1,4 +1,4 @@
-from apps.rrhh.repositories.employmentAgreementRepository import (
+from apps.rrhh.repositories.employment_agreement_repository import (
     EmploymentAgreementRepository,
 )
 

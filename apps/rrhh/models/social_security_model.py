@@ -6,8 +6,8 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class SocialSecurity(AbstractAudit):
     class Meta:
         app_label = "rrhh"
-        verbose_name = "social_security"
-        verbose_name_plural = "social_securityes"
+        verbose_name = "social security"
+        verbose_name_plural = "social securityes"
         ordering = [
             "code",
         ]

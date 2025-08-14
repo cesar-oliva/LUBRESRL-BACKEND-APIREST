@@ -6,11 +6,6 @@ from apps.rrhh.models.type_of_contract_model import TypeOfContract
 from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
 from apps.rrhh.models.social_security_model import SocialSecurity
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.enterprise.models.enterprise_model import Enterprise
-from apps.rrhh.services.antiqueCalculatorService import (
-    StandardAntiqueCalculator,
-)
-
 
 # Create your models here.
 class Contract(AbstractAudit):

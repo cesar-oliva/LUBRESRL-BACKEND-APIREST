@@ -6,8 +6,8 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class EmploymentAgreement(AbstractAudit):
     class Meta:
         app_label = "rrhh"
-        verbose_name = "employment_agreement"
-        verbose_name_plural = "employment_agreements"
+        verbose_name = "employment agreement"
+        verbose_name_plural = "employment agreements"
         ordering = [
             "id",
         ]

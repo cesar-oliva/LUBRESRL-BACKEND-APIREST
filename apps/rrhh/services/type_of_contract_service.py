@@ -1,4 +1,4 @@
-from apps.rrhh.repositories.typeOfContractRepository import (
+from apps.rrhh.repositories.type_of_contract_repository import (
     TypeOfContractRepository,
 )
 
