@@ -12,7 +12,9 @@ class VacationSummaryRepository:
 
     @staticmethod
     def get_active_contracts():
-        return Contract.objects.using(getCurrentTenant()).filter(is_active=True)
+        return Contract.objects.using(getCurrentTenant()).filter(
+            is_active=True
+        )
 
     @staticmethod
     def update_or_create_summary(contract, period, total_days):

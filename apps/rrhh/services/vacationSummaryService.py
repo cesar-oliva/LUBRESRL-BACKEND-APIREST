@@ -45,8 +45,10 @@ class VacationSummaryService:
         for contract in active_contracts:
             contract = contract
             end_of_year = date(int(period), 12, 31)
-            total_days = calculator.calculate_granted_days(contract.start_date, end_of_year)
-            print('creando para el periodo {end_of_year}')
+            total_days = calculator.calculate_granted_days(
+                contract.start_date, end_of_year
+            )
+            print("creando para el periodo {end_of_year}")
             VacationSummaryRepository.update_or_create_summary(
                 contract, period, total_days
             )

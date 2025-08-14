@@ -48,5 +48,6 @@ def before_all(context):
     else:
         print("⚠️ No se encontró ningún tenant para setear.")
 
+
 def before_scenario(context, scenario):
     LaboratoryAnalysis.objects.all().delete()

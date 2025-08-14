@@ -2,10 +2,12 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from apps.tenant.resources.tenant_resource import TenantResource
+from apps.tenant.models.tenant_model import Tenant
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 from django.db import connection
 
 
+@admin.register(Tenant)
 class TenantAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [TenantResource]
     list_display = (

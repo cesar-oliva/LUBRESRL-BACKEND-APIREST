@@ -1,5 +1,7 @@
 from behave import given, when, then
-from apps.sma.tests.acceptance.factories.laboratory_analysis_factory import LaboratoryAnalysisFactory 
+from apps.sma.tests.acceptance.factories.laboratory_analysis_factory import (
+    LaboratoryAnalysisFactory,
+)
 from django.db import IntegrityError
 
 
@@ -12,7 +14,7 @@ def step_prep_system(context):
 def step_create_analysis(context, descripcion):
     try:
         context.laboratory_analysis.description = descripcion
-        context.laboratory_analysis.save()  
+        context.laboratory_analysis.save()
         context.error = None
     except IntegrityError as e:
         context.error = e
@@ -40,8 +42,8 @@ def step_existing_analysis(context, descripcion):
 def step_create_duplicate_analysis(context, descripcion):
     try:
         context.laboratory_analysis = LaboratoryAnalysisFactory(
-        description=descripcion
-    )
+            description=descripcion
+        )
         context.error = None
     except IntegrityError as e:
         context.error = e

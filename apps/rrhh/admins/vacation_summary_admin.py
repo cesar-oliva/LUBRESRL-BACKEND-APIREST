@@ -38,10 +38,11 @@ class VacationTripInline(StackedInline):
 
     employee_display.short_description = "Empleado"
 
+
 @admin.register(VacationSummary)
 class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [VacationSummaryResource]
-    actions = ['calcular_vacaciones']
+    actions = ["calcular_vacaciones"]
     inlines = [VacationTripInline]
     list_display = (
         "contract",
@@ -81,13 +82,19 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
         return VacationSummaryService.calculate_remaining_days_html(obj)
 
     remaining_days.short_description = "Días Pendientes"
-    
+
     @admin.action(description="Calcular días de vacaciones del período actual")
     def calcular_vacaciones(self, request, queryset):
         try:
-            print('entrando')
+            print("entrando")
             VacationSummaryService.update_vacation_summaries_period()
-            print('saliendo')
-            self.message_user(request, "Vacaciones actualizadas correctamente.", messages.SUCCESS)
+            print("saliendo")
+            self.message_user(
+                request,
+                "Vacaciones actualizadas correctamente.",
+                messages.SUCCESS,
+            )
         except Exception as e:
-            self.message_user(request, f"Error al actualizar: {e}", messages.ERROR)
+            self.message_user(
+                request, f"Error al actualizar: {e}", messages.ERROR
+            )

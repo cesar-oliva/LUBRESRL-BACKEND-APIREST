@@ -2,9 +2,11 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin
 from apps.rrhh.resources.employee_resource import EmployeeResource
+from apps.rrhh.models.employee_model import Employee
 from apps.rrhh.admins.mixins_admin import PersonAdminMixin
 
 
+@admin.register(Employee)
 class EmployeeAdmin(ImportExportModelAdmin, ModelAdmin, PersonAdminMixin):
     resource_classes = [EmployeeResource]
     list_display = (

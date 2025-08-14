@@ -21,6 +21,7 @@ class WorkstationRotationInlineContract(StackedInline):
     fk_name = "contract"
 
 
+@admin.register(Contract)
 class ContractAdmin(
     ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin
 ):

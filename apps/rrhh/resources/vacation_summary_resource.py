@@ -2,6 +2,7 @@ from import_export import resources, fields
 from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.rrhh.services.vacationSummaryService import VacationSummaryService
 
+
 class VacationSummaryResource(resources.ModelResource):
     full_name = fields.Field(column_name="full_name")
     total_taken_days = fields.Field(column_name="total_taken_days")
