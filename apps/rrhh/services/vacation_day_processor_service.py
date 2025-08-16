@@ -1,9 +1,36 @@
 from datetime import timedelta
 
 
-def calculate_trip_days(trip):
+def calculate_trip_days_full_week(trip):
     if not trip.start_date or not trip.end_date:
-        return 0, 0, 0
+        return 0, 0, 0, 0
+
+    trip_length = (trip.end_date - trip.start_date).days + 1
+    full_weeks = trip_length // 7
+    remaining_days = trip_length % 7
+
+    used_days = full_weeks * 7
+    weekdays = 0
+    saturdays = 0
+    sundays = 0
+
+    for i in range(remaining_days):
+        current_day = trip.start_date + timedelta(days=i)
+        used_days += 1
+        weekday = current_day.weekday()
+        
+        if weekday == 0:  # Lunes a Viernes
+            weekdays += 1
+        elif weekday == 5:  # Sábado
+            saturdays += 1
+        elif weekday == 6:  # Domingo
+            sundays += 1
+
+    return used_days, weekdays, saturdays, sundays
+
+def calculate_trip_days_excluding_sundays(trip):
+    if not trip.start_date or not trip.end_date:
+        return 0, 0, 0, 0
 
     trip_length = (trip.end_date - trip.start_date).days + 1
     full_weeks = trip_length // 7

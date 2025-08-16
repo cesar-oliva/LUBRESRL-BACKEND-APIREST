@@ -7,6 +7,7 @@ from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
 from apps.rrhh.models.social_security_model import SocialSecurity
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
+
 # Create your models here.
 class Contract(AbstractAudit):
     class Meta:

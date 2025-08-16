@@ -1,6 +1,6 @@
 from datetime import date
 from apps.rrhh.services.vacation_day_processor_service import (
-    calculate_trip_days,
+    calculate_trip_days_excluding_sundays,
     calculate_adjustment,
 )
 from apps.rrhh.services.vacation_calculator_service import (
@@ -15,6 +15,7 @@ from apps.rrhh.repositories.vacation_summary_repository import (
 from .vacation_trip_service import VacationTripService
 
 import logging
+
 logger = logging.getLogger(__name__)
 
 
@@ -36,8 +37,9 @@ class VacationSummaryService:
 
     @staticmethod
     def update_vacation_summaries_period():
-        """Devuelve los dias de vacaciones otorgados de acuerdo a la fecha de inicio del contrato 
-        y para el periodo en que se ejecuta calculando al 31/12 del año evaluado"""
+        """Devuelve los dias de vacaciones otorgados de acuerdo a la fecha de inicio del contrato
+        y para el periodo en que se ejecuta calculando al 31/12 del año evaluado
+        """
         calculator = StandardVacationCalculator()
         period = VacationSummaryService.get_current_period()
         active_contracts = VacationSummaryRepository.get_active_contracts()
@@ -56,8 +58,10 @@ class VacationSummaryService:
     @staticmethod
     def calculate_total_days_taken_value(vacation_summary):
         """Devuelve la cantidad de dias tomados de vacaciones"""
-        pending_days = VacationSummaryService.calculate_total_remaining_days_value(
-            vacation_summary
+        pending_days = (
+            VacationSummaryService.calculate_total_remaining_days_value(
+                vacation_summary
+            )
         )
         requested_days = (
             VacationTripService.calculate_total_requested_days_value(
@@ -66,8 +70,6 @@ class VacationSummaryService:
         )
         granted_days = vacation_summary.total_vacation_days
         return (granted_days - pending_days) - requested_days
-
- 
 
     @staticmethod
     def calculate_total_remaining_days_value(vacation_summary):
@@ -80,7 +82,7 @@ class VacationSummaryService:
         total_saturdays = 0
 
         for trip in trips:
-            used_days, weekdays, saturdays = calculate_trip_days(trip)
+            used_days, weekdays, saturdays = calculate_trip_days_excluding_sundays(trip)
             total_vacation_days += used_days
             total_weekdays += weekdays
             total_saturdays += saturdays
@@ -102,4 +104,3 @@ class VacationSummaryService:
             if total_vacation_days % 1 == 0
             else total_vacation_days
         )
-    

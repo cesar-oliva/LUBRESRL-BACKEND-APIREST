@@ -341,19 +341,24 @@ UNFOLD = {
                     {
                         "title": _("Unidad de Negocio"),
                         "icon": "corporate_fare",
-                        "link": reverse_lazy("admin:enterprise_businessunit_changelist"),
+                        "link": reverse_lazy(
+                            "admin:enterprise_businessunit_changelist"
+                        ),
                     },
                     {
                         "title": _("Departamento"),
                         "icon": "domain_add",
-                        "link": reverse_lazy("admin:enterprise_department_changelist"),
+                        "link": reverse_lazy(
+                            "admin:enterprise_department_changelist"
+                        ),
                     },
                     {
                         "title": _("Compania"),
                         "icon": "domain",
-                        "link": reverse_lazy("admin:enterprise_enterprise_changelist"),
+                        "link": reverse_lazy(
+                            "admin:enterprise_enterprise_changelist"
+                        ),
                     },
-                   
                 ],
             },
             {
@@ -370,9 +375,10 @@ UNFOLD = {
                     {
                         "title": _("Proveedores"),
                         "icon": "store",
-                        "link": reverse_lazy("admin:supply_supplier_changelist"),
+                        "link": reverse_lazy(
+                            "admin:supply_supplier_changelist"
+                        ),
                     },
-                   
                 ],
             },
             {
@@ -399,22 +405,30 @@ UNFOLD = {
                     {
                         "title": _("Vacaciones"),
                         "icon": "view_kanban",
-                        "link": reverse_lazy("admin:rrhh_vacationsummary_changelist"),
+                        "link": reverse_lazy(
+                            "admin:rrhh_vacationsummary_changelist"
+                        ),
                     },
                     {
                         "title": _("Obra Social"),
                         "icon": "health_and_safety",
-                        "link": reverse_lazy("admin:rrhh_socialsecurity_changelist"),
+                        "link": reverse_lazy(
+                            "admin:rrhh_socialsecurity_changelist"
+                        ),
                     },
                     {
                         "title": _("Tipo de Contrato"),
                         "icon": "contract_edit",
-                        "link": reverse_lazy("admin:rrhh_typeofcontract_changelist"),
+                        "link": reverse_lazy(
+                            "admin:rrhh_typeofcontract_changelist"
+                        ),
                     },
                     {
                         "title": _("Convenio de trabajo"),
                         "icon": "partner_exchange",
-                        "link": reverse_lazy("admin:rrhh_employmentagreement_changelist"),
+                        "link": reverse_lazy(
+                            "admin:rrhh_employmentagreement_changelist"
+                        ),
                     },
                 ],
             },
@@ -432,22 +446,30 @@ UNFOLD = {
                     {
                         "title": _("Autoridades"),
                         "icon": "eda",
-                        "link": reverse_lazy("admin:requirement_requirementauthority_changelist"),
+                        "link": reverse_lazy(
+                            "admin:requirement_requirementauthority_changelist"
+                        ),
                     },
                     {
                         "title": _("Fuentes"),
                         "icon": "gavel",
-                        "link": reverse_lazy("admin:requirement_requirementsource_changelist"),
+                        "link": reverse_lazy(
+                            "admin:requirement_requirementsource_changelist"
+                        ),
                     },
                     {
                         "title": _("Categorias"),
                         "icon": "quick_reference_all",
-                        "link": reverse_lazy("admin:requirement_requirementcategory_changelist"),
+                        "link": reverse_lazy(
+                            "admin:requirement_requirementcategory_changelist"
+                        ),
                     },
                     {
                         "title": _("Requisitos"),
                         "icon": "assured_workload",
-                        "link": reverse_lazy("admin:requirement_requirementregulatory_changelist"),
+                        "link": reverse_lazy(
+                            "admin:requirement_requirementregulatory_changelist"
+                        ),
                     },
                 ],
             },
@@ -465,7 +487,9 @@ UNFOLD = {
                     {
                         "title": _("Flota"),
                         "icon": "local_shipping",
-                        "link": reverse_lazy("admin:delivery_vehicle_changelist"),
+                        "link": reverse_lazy(
+                            "admin:delivery_vehicle_changelist"
+                        ),
                     },
                 ],
             },
@@ -483,17 +507,23 @@ UNFOLD = {
                     {
                         "title": _("Extintores"),
                         "icon": "fire_extinguisher",
-                        "link": reverse_lazy("admin:sma_fireextinguisher_changelist"),
+                        "link": reverse_lazy(
+                            "admin:sma_fireextinguisher_changelist"
+                        ),
                     },
                     {
                         "title": _("Analisis"),
                         "icon": "experiment",
-                        "link": reverse_lazy("admin:sma_laboratoryanalysis_changelist"),
+                        "link": reverse_lazy(
+                            "admin:sma_laboratoryanalysis_changelist"
+                        ),
                     },
                     {
                         "title": _("Capacitaciones"),
                         "icon": "experiment",
-                        "link": reverse_lazy("admin:training_course_changelist"),
+                        "link": reverse_lazy(
+                            "admin:training_course_changelist"
+                        ),
                     },
                 ],
             },
@@ -529,9 +559,8 @@ UNFOLD = {
                 ],
             },
         ],
-
     },
     "INCLUDE_CDN_CSS": [
-    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",  # o el que prefieras
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",  # o el que prefieras
     ],
 }

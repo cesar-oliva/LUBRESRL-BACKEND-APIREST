@@ -21,14 +21,13 @@ class VacationTripInline(StackedInline):
         "requested_days_display",
         "state",
     )
-    readonly_fields = (
-        "requested_days_display",
-    )
+    readonly_fields = ("requested_days_display",)
 
     def requested_days_display(self, obj):
         if obj.start_date and obj.end_date:
             return (obj.end_date - obj.start_date).days + 1
         return "-"
+
     requested_days_display.short_description = "Días Solicitados"
 
 
@@ -58,21 +57,31 @@ class VacationSummaryAdmin(ImportExportModelAdmin, ModelAdmin):
 
     def full_name(self, obj):
         return obj.contract.employee
+
     full_name.short_description = "Nombre completo"
 
     def total_aproved_days(self, obj):
-        total_days_taken = VacationSummaryService.calculate_total_days_taken_value(obj)
-        return generate_html_from_value(total_days_taken,'green')
+        total_days_taken = (
+            VacationSummaryService.calculate_total_days_taken_value(obj)
+        )
+        return generate_html_from_value(total_days_taken, "green")
+
     total_aproved_days.short_description = "Días Tomados"
 
     def in_requests_days(self, obj):
-        total_requested_days = VacationTripService.calculate_total_requested_days_value(obj)
-        return generate_html_from_value(total_requested_days,'yellow')
+        total_requested_days = (
+            VacationTripService.calculate_total_requested_days_value(obj)
+        )
+        return generate_html_from_value(total_requested_days, "yellow")
+
     in_requests_days.short_description = "Días Solicitados"
 
     def remaining_days(self, obj):
-        total_remaining_days = VacationSummaryService.calculate_total_remaining_days_value(obj)
-        return generate_html_from_value(total_remaining_days,'red')
+        total_remaining_days = (
+            VacationSummaryService.calculate_total_remaining_days_value(obj)
+        )
+        return generate_html_from_value(total_remaining_days, "red")
+
     remaining_days.short_description = "Días Pendientes"
 
     @admin.action(description="Calcular días de vacaciones del período actual")

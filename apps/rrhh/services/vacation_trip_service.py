@@ -11,9 +11,7 @@ class VacationTripService:
     def calculate_total_requested_days_value(vacation_trip):
         """Devuelve la cantidad de dias requeridos de vacaciones de acuerdo a la fecha solicitada"""
         total_days = 0
-        for trip in VacationTripRepository.get_requested_trips(
-            vacation_trip
-        ):
+        for trip in VacationTripRepository.get_requested_trips(vacation_trip):
             if trip.start_date and trip.end_date:
                 total_days += (trip.end_date - trip.start_date).days + 1
         return total_days

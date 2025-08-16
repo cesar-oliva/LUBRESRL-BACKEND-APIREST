@@ -3,7 +3,6 @@ from apps.rrhh.models.contract_model import Contract
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 
-
 class VacationSummaryRepository:
 
     @staticmethod
@@ -25,4 +24,3 @@ class VacationSummaryRepository:
             period=period,
             defaults={"total_vacation_days": total_days},
         )
-
