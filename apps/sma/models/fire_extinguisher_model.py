@@ -1,12 +1,12 @@
 from django.db import models
-from apps.common.abstracts.equipment_base_abstract import AbstractEquipment
+from apps.common.abstracts.asset_base_abstract import AbstractAsset
 from apps.sma.enums.extinguisher_choice_enum import FireExtinguisherChoice
 from datetime import date
 
 HYDRAULIC_VALID_YEARS = 1  # Puedes cambiar este valor según la norma
 
 
-class FireExtinguisher(AbstractEquipment):
+class FireExtinguisher(AbstractAsset):
 
     def __str__(self):
         return f"{self.kind} - {self.serial_number} at {self.location}"
