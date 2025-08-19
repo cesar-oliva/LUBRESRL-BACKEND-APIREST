@@ -18,7 +18,7 @@ def calculate_trip_days_full_week(trip):
         current_day = trip.start_date + timedelta(days=i)
         used_days += 1
         weekday = current_day.weekday()
-        
+
         if weekday == 0:  # Lunes a Viernes
             weekdays += 1
         elif weekday == 5:  # Sábado
@@ -27,6 +27,7 @@ def calculate_trip_days_full_week(trip):
             sundays += 1
 
     return used_days, weekdays, saturdays, sundays
+
 
 def calculate_trip_days_excluding_sundays(trip):
     if not trip.start_date or not trip.end_date:

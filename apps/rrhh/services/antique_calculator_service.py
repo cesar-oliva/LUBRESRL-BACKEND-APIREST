@@ -22,6 +22,7 @@ class AntiqueCalculator(ABC):
     def calculate_antique_standard(self, start_date, end_date=None):
         pass
 
+
 class StandardAntiqueCalculator(AntiqueCalculator):
     def calculate_antique_standard(start_date, end_date=None):
         """Devuelve la antiguedad del empleado cuando el ingreso fue dentro de los primeros 6 meses"""

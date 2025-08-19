@@ -8,7 +8,7 @@ from apps.rrhh.services.antique_calculator_service import (
 def get_reference_year(current_date):
     return (
         current_date.year - 1
-        if current_date < date(current_date.year, 10, 1)
+        if current_date < date(current_date.year, 7, 4)
         else current_date.year
     )
 
@@ -55,7 +55,8 @@ class VacationCalculator(ABC):
 
 class StandardVacationCalculator(VacationCalculator):
 
-    def calculate_granted_days(self, start_date, current_date=None):
+    @staticmethod
+    def calculate_granted_days(start_date, current_date=None):
         current_date = current_date or date.today()
         reference_year = get_reference_year(current_date)
         reference_date = date(reference_year, 12, 31)

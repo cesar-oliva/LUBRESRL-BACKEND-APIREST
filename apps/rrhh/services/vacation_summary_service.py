@@ -1,4 +1,5 @@
 from datetime import date
+from abc import ABC, abstractmethod
 from apps.rrhh.services.vacation_day_processor_service import (
     calculate_trip_days_excluding_sundays,
     calculate_adjustment,
@@ -19,21 +20,35 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-class VacationSummaryService:
+def get_all_vacation_Summary():
+    """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
+    return VacationSummaryRepository.get_all()
+
+
+def get_current_period():
+    """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
+    today = date.today()
+    year = today.year
+    if today < date(year, 10, 1):
+        return str(year - 1)
+    return str(year)
+
+
+class VacationSummaryCalculator(ABC):
+    @abstractmethod
+    def update_vacation_summaries_period():
+        pass
 
     @staticmethod
-    def get_all_vacation_Summary():
-        """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
-        return VacationSummaryRepository.get_all()
+    def calculate_total_days_taken_value(vacation_summary):
+        pass
 
-    @staticmethod
-    def get_current_period():
-        """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
-        today = date.today()
-        year = today.year
-        if today < date(year, 10, 1):
-            return str(year - 1)
-        return str(year)
+    @abstractmethod
+    def calculate_total_remaining_days_value(vacation_summary):
+        pass
+
+
+class VacationSummaryService(VacationSummaryCalculator):
 
     @staticmethod
     def update_vacation_summaries_period():
@@ -82,7 +97,9 @@ class VacationSummaryService:
         total_saturdays = 0
 
         for trip in trips:
-            used_days, weekdays, saturdays = calculate_trip_days_excluding_sundays(trip)
+            used_days, weekdays, saturdays = (
+                calculate_trip_days_excluding_sundays(trip)
+            )
             total_vacation_days += used_days
             total_weekdays += weekdays
             total_saturdays += saturdays
