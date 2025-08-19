@@ -51,7 +51,7 @@ class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     @admin.display(description="Expiration Date")
     def expiration_date(self, obj):
         if obj.laboratory_analysis:
-            inspection = obj.laboratory_analysis.inspections.order_by(
+            inspection = obj.laboratory_analysis.laboratory_evidence.order_by(
                 "-expiration_date"
             ).first()
             if inspection and inspection.expiration_date:
@@ -61,7 +61,7 @@ class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     @admin.display(description="Evidencia")
     def latest_pdf(self, obj):
         if obj.laboratory_analysis:
-            last_inspection = obj.laboratory_analysis.inspections.order_by(
+            last_inspection = obj.laboratory_analysis.laboratory_evidence.order_by(
                 "-expiration_date"
             ).first()
             if last_inspection and last_inspection.pdf_file:

@@ -12,7 +12,7 @@ class RequirementRegulatory(AbstractAudit):
         verbose_name_plural = "requirement regulatories"
 
     def __str__(self):
-        return f"{self.code or '---'} - {self.requirement_source.name}"
+        return f"{self.code or '---'} - {self.description}"
 
     code = models.CharField(max_length=200, verbose_name="código")
     description = models.TextField(verbose_name="descripción")

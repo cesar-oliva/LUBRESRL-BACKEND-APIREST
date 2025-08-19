@@ -78,6 +78,8 @@ class AbstractEvidence(AbstractAudit):
                 )
 
     def is_expired(self):
+        if self.expiration_date is None:
+            return False  
         return self.expiration_date < timezone.now().date()
 
     def is_about_to_expire(self, days=30):
@@ -96,11 +98,13 @@ class AbstractEvidence(AbstractAudit):
 
     @property
     def status(self):
-        if self.approval == ApprovalChoice.APPROVED and not self.is_expired():
+        print(f"approval={self.approval}, expired={self.is_expired()}")
+        
+        if self.approval.upper() == ApprovalChoice.APPROVED and not self.is_expired():
             return ApprovalChoice.APPROVED
         elif self.is_expired():
             return ApprovalChoice.NOT_APPROVED
-        elif self.approval == ApprovalChoice.NA:
+        elif self.approval == ApprovalChoice.NOT_APPROVED:
             return ApprovalChoice.NOT_APPROVED
         else:
             return ApprovalChoice.OBSERVED
