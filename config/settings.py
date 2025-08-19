@@ -515,7 +515,7 @@ UNFOLD = {
                         "title": _("Analisis"),
                         "icon": "experiment",
                         "link": reverse_lazy(
-                            "admin:requirement_laboratoryanalysisevidence_changelist"
+                            "admin:sma_laboratoryanalysis_changelist"
                         ),
                     },
                     {
@@ -555,13 +555,6 @@ UNFOLD = {
                         "title": _("Genero"),
                         "icon": "wc",
                         "link": reverse_lazy("admin:common_gender_changelist"),
-                    },
-                    {
-                        "title": _("Analisis"),
-                        "icon": "experiment",
-                        "link": reverse_lazy(
-                            "admin:sma_laboratoryanalysis_changelist"
-                        ),
                     },
                 ],
             },
