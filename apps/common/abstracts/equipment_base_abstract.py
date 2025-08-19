@@ -3,6 +3,9 @@ from datetime import date
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.enterprise.models.business_unit_model import BusinessUnit
 from apps.enterprise.models.department_model import Department
+from apps.requirement.models.requirement_regulatory_model import (
+    RequirementRegulatory,
+)
 from apps.supply.models.supplier_model import Supplier
 
 
@@ -17,6 +20,15 @@ class AbstractEquipment(AbstractAudit):
     def __str__(self):
         return f"{self.code} - {self.name}"
 
+
+    requirement_regulatory = models.ForeignKey(
+        RequirementRegulatory,
+        on_delete=models.CASCADE,
+        verbose_name="Requerimiento",
+        null=True,
+        blank=True,
+    )
+        
     business_unit = models.ForeignKey(
         BusinessUnit,
         null=True,

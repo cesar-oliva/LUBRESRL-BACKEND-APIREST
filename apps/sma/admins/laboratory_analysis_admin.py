@@ -10,4 +10,4 @@ from apps.sma.resources.laboratory_analysis_resource import (
 @admin.register(LaboratoryAnalysis)
 class LaboratoryAnalysisAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [LaboratoryAnalysisResource]
-    list_display = ("id", "description")
+    list_display = ("id", "description", "requirement_regulatory")

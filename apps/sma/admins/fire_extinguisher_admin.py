@@ -18,9 +18,9 @@ class FireExtinguisherEvidenceInline(StackedInline):
     model = FireExtinguisherEvidence
     extra = 0
     show_change_link = True
-    fields = (
+    list_display = ['extinguisher', 'supply', 'issue_date',]
+    fields = [
         "extinguisher",
-        "requirement_regulatory",
         "supply",
         "issue_date",
         "validity_in_days",
@@ -29,24 +29,36 @@ class FireExtinguisherEvidenceInline(StackedInline):
         "approval",
         "notes",
         "pdf_file",
-    )
+    ]
     readonly_fields = ("creation_date", "updated_date")
 
 
 @admin.register(FireExtinguisher)
 class FireExtinguisherAdmin(ImportExportModelAdmin, ModelAdmin):
-    list_display = (
+    list_display = [
         "serial_number",
         "brand",
         "kind",
         "weight_kg",
         "business_unit",
         "department",
+        "requirement_regulatory",
         "location",
         "hydraulic_test_year",
         "expiration_date",
         "status_colored",
-    )
+    ]
+    fields = [
+        "serial_number",
+        "brand",
+        "kind",
+        "weight_kg",
+        "location",
+        "hydraulic_test_year",
+        "business_unit",
+        "department",
+        "requirement_regulatory",
+    ]
     list_filter = ("serial_number",)
     search_fields = ("serial_number",)
     resource_class = FireExtinguisherResource

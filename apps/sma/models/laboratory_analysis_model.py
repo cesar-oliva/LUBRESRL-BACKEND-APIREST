@@ -1,10 +1,7 @@
 from django.db import models
-from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.enterprise.models.business_unit_model import BusinessUnit
-from apps.enterprise.models.department_model import Department
+from apps.common.abstracts.equipment_base_abstract import AbstractEquipment
 
-
-class LaboratoryAnalysis(AbstractAudit):
+class LaboratoryAnalysis(AbstractEquipment):
     def __str__(self):
         return f"{self.description}"
 

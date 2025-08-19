@@ -1,13 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.requirement.models.requirement_regulatory_model import (
-    RequirementRegulatory,
-)
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from apps.requirement.enums.approval_choice_enum import ApprovalChoice
-from apps.requirement.models.requirement_regulatory_model import (
-    RequirementRegulatory,
-)
 from apps.supply.models.supplier_model import Supplier
 from django.core.exceptions import ValidationError
 from django.utils import timezone
@@ -25,14 +19,6 @@ class AbstractEvidence(AbstractAudit):
 
     def __str__(self):
         return f"{self.approval} - (Expires: {self.expiration_date})"
-
-    requirement_regulatory = models.ForeignKey(
-        RequirementRegulatory,
-        on_delete=models.CASCADE,
-        verbose_name="Requerimiento",
-        null=True,
-        blank=True,
-    )
 
     issue_date = models.DateField(
         verbose_name="fecha de emisión", default=timezone.now
