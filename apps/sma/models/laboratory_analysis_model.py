@@ -1,6 +1,7 @@
 from django.db import models
 from apps.common.abstracts.document_base_abstract import AbstractDocument
 
+
 class LaboratoryAnalysis(AbstractDocument):
     def __str__(self):
         return f"{self.description}"

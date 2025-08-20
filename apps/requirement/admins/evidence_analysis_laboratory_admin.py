@@ -61,9 +61,11 @@ class LaboratoryAnalysisEvidenceAdmin(ImportExportModelAdmin, ModelAdmin):
     @admin.display(description="Evidencia")
     def latest_pdf(self, obj):
         if obj.laboratory_analysis:
-            last_inspection = obj.laboratory_analysis.laboratory_evidence.order_by(
-                "-expiration_date"
-            ).first()
+            last_inspection = (
+                obj.laboratory_analysis.laboratory_evidence.order_by(
+                    "-expiration_date"
+                ).first()
+            )
             if last_inspection and last_inspection.pdf_file:
                 return pdf_link(last_inspection.pdf_file)
         return "-"

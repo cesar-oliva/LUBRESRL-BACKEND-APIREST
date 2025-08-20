@@ -6,3 +6,5 @@ from .type_of_contract_admin import *
 from .vacation_summary_admin import *
 from .vacation_trip_admin import *
 from .type_of_contract_admin import *
+from .medical_absence_admin import *
+from .absence_type_admin import *

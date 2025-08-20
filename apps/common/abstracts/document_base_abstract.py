@@ -19,7 +19,6 @@ class AbstractDocument(AbstractAudit):
     def __str__(self):
         return f"{self.code} - {self.name}"
 
-
     business_unit = models.ForeignKey(
         BusinessUnit,
         null=True,
@@ -41,4 +40,3 @@ class AbstractDocument(AbstractAudit):
         null=True,
         blank=True,
     )
-    

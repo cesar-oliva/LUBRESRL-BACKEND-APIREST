@@ -34,7 +34,11 @@ class AbstractAsset(AbstractAudit):
         on_delete=models.CASCADE,
         verbose_name="Departamento",
     )
-    acquisition_date = models.DateField(verbose_name="fecha compra",null=True, blank=True,)
+    acquisition_date = models.DateField(
+        verbose_name="fecha compra",
+        null=True,
+        blank=True,
+    )
     supply = models.ForeignKey(
         Supplier,
         on_delete=models.SET_NULL,
@@ -50,7 +54,7 @@ class AbstractAsset(AbstractAudit):
         null=True,
         blank=True,
     )
-    
+
     @property
     def antiguedad(self):
         if self.acquisition_date:
@@ -58,4 +62,3 @@ class AbstractAsset(AbstractAudit):
             delta = today - self.acquisition_date
             return delta.days // 365  # Años aproximados
         return None
-

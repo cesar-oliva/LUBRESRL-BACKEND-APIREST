@@ -1,10 +1,10 @@
 from django.db import models
-from apps.common.abstracts.audit_base_abstract import AbstractAudit
+from apps.rrhh.abstracts.absence_base_abstract import AbstractAbsence
 from apps.rrhh.models.vacation_summary_model import VacationSummary
-from django.core.exceptions import ValidationError
+from apps.rrhh.enums.absence_choice_enum import AbsenceChoice
 
 
-class VacationTrip(AbstractAudit):
+class VacationTrip(AbstractAbsence):
     class Meta:
         app_label = "rrhh"
         verbose_name = "vacation trip"
@@ -19,12 +19,6 @@ class VacationTrip(AbstractAudit):
             self.end_date.strftime("%d/%m/%y"),
         )
 
-    STATE_CHOICE = [
-        ("AP", "Approved"),
-        ("RE", "Requested"),
-        ("CA", "Canceled"),
-    ]
-
     vacation_summary = models.ForeignKey(
         VacationSummary,
         on_delete=models.SET_NULL,
@@ -33,25 +27,10 @@ class VacationTrip(AbstractAudit):
         related_name="trips",
         verbose_name="Resumen de Vacaciones",
     )
-    start_date = models.DateField(
-        verbose_name="inicio", blank=False, null=False
-    )
-    end_date = models.DateField(verbose_name="fin", blank=False, null=False)
     state = models.CharField(
         verbose_name="estado",
         max_length=2,
-        choices=STATE_CHOICE,
-        default="RE",
-        blank=True,
-        null=False,
+        choices=AbsenceChoice.choices,
+        default=AbsenceChoice.PENDING,
     )
-
-    def clean(self):
-        if (
-            self.start_date
-            and self.end_date
-            and self.start_date > self.end_date
-        ):
-            raise ValidationError(
-                "La fecha de inicio no puede ser posterior a la fecha de fin."
-            )
+    

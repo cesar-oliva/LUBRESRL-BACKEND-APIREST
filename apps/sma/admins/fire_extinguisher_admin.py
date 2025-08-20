@@ -18,7 +18,11 @@ class FireExtinguisherEvidenceInline(StackedInline):
     model = FireExtinguisherEvidence
     extra = 0
     show_change_link = True
-    list_display = ['extinguisher', 'supply', 'issue_date',]
+    list_display = [
+        "extinguisher",
+        "supply",
+        "issue_date",
+    ]
     fields = [
         "extinguisher",
         "supply",

@@ -291,3 +291,58 @@ Supplier "1" o-- "0..*" AbstractReport : gestionado por <
 
 
 '/*APP: RRHH*/
+
+enum JustificationChoice #LightBlue{
+    AP, 'APROBADO'
+    PE, 'PENDIENTE'
+    RE, 'RECHAZADA'
+    CA, 'CANCELADA'
+}
+
+class WorkCalendar #LightGreen{
+    - date : date
+    - description : string
+    - is_holiday: boolean
+    --
+    + __str__()
+}
+
+class Absence #LightGreen{
+    - start_date : date
+    - end_date : date
+    - justification : string
+    - status: boolean
+    --
+    + __str__()
+    + __total_days__()
+    + __working_days__()
+}
+
+class AbsenceType #LightGreen{
+    - name : string
+    - requires_justification: boolean
+    --
+    + __str__()
+}
+
+class Employee #LightGreen{
+    - cuil : string
+    --
+    + __str__()
+}
+
+
+'herencia
+
+
+'asociación
+Absence --> JustificationChoice : usa >
+Employee --> Absence : tiene >
+
+'agregación
+AbsenceType "1" o-- "1..*" Absence : clasifica >
+
+'composición
+Absence "1" *-- "1..*" WorkCalendar : afecta >
+
+

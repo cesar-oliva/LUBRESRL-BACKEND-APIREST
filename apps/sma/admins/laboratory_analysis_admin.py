@@ -5,7 +5,9 @@ from apps.sma.models.laboratory_analysis_model import LaboratoryAnalysis
 from apps.sma.resources.laboratory_analysis_resource import (
     LaboratoryAnalysisResource,
 )
-from apps.requirement.models.evidence_analysis_laboratory_model import LaboratoryAnalysisEvidence
+from apps.requirement.models.evidence_analysis_laboratory_model import (
+    LaboratoryAnalysisEvidence,
+)
 
 
 # Inline para evaluations
@@ -24,6 +26,7 @@ class LaboratoryAnalysisEvidenceInline(StackedInline):
     ]
 
     readonly_fields = ("creation_date", "updated_date")
+
 
 @admin.register(LaboratoryAnalysis)
 class LaboratoryAnalysisAdmin(ImportExportModelAdmin, ModelAdmin):
