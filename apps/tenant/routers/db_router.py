@@ -1,33 +1,15 @@
 from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from config.settings import DJANGO_APPS, LOCAL_APPS
+from django.conf import settings
 import logging
 
 logger = logging.getLogger(__name__)
 
-APPS_ON_DEFAULT = [
-    "auth",
-    "contenttypes",
-    "sessions",
-    "admin",
-    "tenant",
-    "easyaudit",
-]
+def app_labels(app_list):
+    return [app.split(".")[-1] for app in app_list]
 
-APPS_ON_TENANTS = [
-    "auth",
-    "contenttypes",
-    "sessions",
-    "admin",
-    "common",
-    "enterprise",
-    "rrhh",
-    "sma",
-    "training",
-    "easyaudit",
-    "delivery",
-    "supply",
-    "requirement",
-]
-
+APPS_ON_DEFAULT = app_labels(settings.DJANGO_APPS + ["apps.tenant", "easyaudit"])
+APPS_ON_TENANTS = app_labels(settings.DJANGO_APPS + settings.LOCAL_APPS + ["easyaudit"])
 
 class TenantRouter:
     def db_for_read(self, model, **hints):
