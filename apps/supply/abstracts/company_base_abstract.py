@@ -1,7 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.town_model import Town
-from apps.supply.enums.condition_choice_enum import ConditionChoice
+from apps.supply.enums.condition_code_choice_enum import ConditionCodeChoice
 
 
 # Create your models here.
@@ -27,7 +27,7 @@ class AbstractCompany(AbstractAudit):
         verbose_name="condición tributaria",
         max_length=2,
         default="RI",
-        choices=ConditionChoice.choices,
+        choices=ConditionCodeChoice.choices,
         blank=True,
         null=True,
     )

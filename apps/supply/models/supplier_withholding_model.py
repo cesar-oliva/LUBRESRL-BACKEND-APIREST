@@ -7,8 +7,8 @@ class SupplierWithholding(AbstractAudit):
 
     class Meta:
         app_label = "supply"
-        verbose_name = "supplier"
-        verbose_name_plural = "suppliers"
+        verbose_name = "supplier withholding"
+        verbose_name_plural = "supplier withholdings"
         unique_together = ("supplier", "withholding_type")
 
     def __str__(self):

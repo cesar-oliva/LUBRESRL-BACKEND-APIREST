@@ -1,3 +1,5 @@
 from .supplier_withholding_model import SupplierWithholding
 from .supplier_model import Supplier
 from .withholding_type_model import WithholdingType
+from .gross_income_tax_withholding_model import GrossIncomeTaxWithholding
+from .income_tax_withholding_model import IncomeTaxWithholding

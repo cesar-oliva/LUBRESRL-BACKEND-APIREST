@@ -352,13 +352,6 @@ UNFOLD = {
                             "admin:enterprise_department_changelist"
                         ),
                     },
-                    {
-                        "title": _("Compania"),
-                        "icon": "domain",
-                        "link": reverse_lazy(
-                            "admin:enterprise_enterprise_changelist"
-                        ),
-                    },
                 ],
             },
             {
