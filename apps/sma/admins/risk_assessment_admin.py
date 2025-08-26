@@ -21,7 +21,7 @@ class RiskAssessmentAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [RiskAssessmentResource]
     list_display = (
         "date_of_discovery",
-        "enterprise",
+        #"enterprise",
         "type_of_risk",
         "description",
         "risk_level",

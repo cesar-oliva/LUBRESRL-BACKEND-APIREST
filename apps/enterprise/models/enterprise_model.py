@@ -1,4 +1,4 @@
-from django.db import models
+""" from django.db import models
 from apps.common.abstracts.company_base_abstract import AbstractCompany
 
 
@@ -13,4 +13,4 @@ class Enterprise(AbstractCompany):
         ]
 
     def __str__(self):
-        return f"{self.name}"
+        return f"{self.name}" """

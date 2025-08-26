@@ -471,6 +471,20 @@ UNFOLD = {
                             "admin:requirement_requirementregulatory_changelist"
                         ),
                     },
+                    {
+                        "title": _("Evidencia Matafuegos"),
+                        "icon": "assured_workload",
+                        "link": reverse_lazy(
+                            "admin:requirement_fireextinguisherevidence_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Evidencia analisis"),
+                        "icon": "assured_workload",
+                        "link": reverse_lazy(
+                            "admin:requirement_laboratoryanalysisevidence_changelist"
+                        ),
+                    },
                 ],
             },
             {
