@@ -74,21 +74,20 @@ DJANGO_APPS = [
 
 # Aplicaciones de terceros
 THIRD_PARTY_APPS = [
-    "unfold",  # before django.contrib.admin
-    "unfold.contrib.filters",  # optional, if special filters are needed
-    "unfold.contrib.inlines",  # optional, if special inlines are needed
-    "unfold.contrib.import_export",  # optional, if django-import-export package is used
-    "unfold.contrib.guardian",  # optional, if django-guardian package is used
-    # optional, if django-simple-history package is used
+    "unfold",
+    "unfold.contrib.filters",
+    "unfold.contrib.inlines",
+    "unfold.contrib.import_export",  
+    "unfold.contrib.guardian",
     "unfold.contrib.simple_history",
     "rest_framework",
     "behave_django",
     "rest_framework_simplejwt",
     "import_export",
     "drf_yasg",
-    "easyaudit",
     "corsheaders",
     "django_static_fontawesome",
+    "easyaudit",
 ]
 
 # Aplicaciones propias del proyecto
@@ -102,6 +101,7 @@ LOCAL_APPS = [
     "apps.sma",
     "apps.supply",
     "apps.requirement",
+    "apps.maintenance",
 ]
 
 # Combinar todas las aplicaciones
@@ -471,6 +471,20 @@ UNFOLD = {
                             "admin:requirement_requirementregulatory_changelist"
                         ),
                     },
+                    {
+                        "title": _("Evidencia Matafuegos"),
+                        "icon": "assured_workload",
+                        "link": reverse_lazy(
+                            "admin:requirement_fireextinguisherevidence_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Evidencia analisis"),
+                        "icon": "assured_workload",
+                        "link": reverse_lazy(
+                            "admin:requirement_laboratoryanalysisevidence_changelist"
+                        ),
+                    },
                 ],
             },
             {
@@ -524,6 +538,18 @@ UNFOLD = {
                         "link": reverse_lazy(
                             "admin:training_course_changelist"
                         ),
+                    },
+                ],
+            },
+            {
+                "title": _("MANTENIMIENTO"),
+                "separator": True,  # Top border
+                "collapsible": True,  # Collapsible group of links
+                "items": [
+                    {
+                        "title": _("Equipamiento"),
+                        "icon": "tools_power_drill",  # Supported icon set: https://fonts.google.com/icons
+                        "link": reverse_lazy("admin:maintenance_equipment_changelist"),
                     },
                 ],
             },

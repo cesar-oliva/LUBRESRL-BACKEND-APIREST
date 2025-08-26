@@ -277,15 +277,31 @@ class Supplier #LightGreen{
     + __str__()
 }
 
+class WithholdingType #LightGreen{
+    - name : string
+    - description : string
+    --
+    + __str__()
+}
+
+class Supplier_Withholding #LightGreen{
+    - condition : string
+    - tax : decimal
+    --
+    + __str__()
+}
+
 
 'herencia
 Supplier --|>  AbstractCompany : es un >
 
 'asociación
 Supplier "1" --> "0..*" ReportSupplier : asociado >
+Supplier "1" --> "0..*" Supplier_Withholding : tiene >  
 
 'agregación
 Supplier "1" o-- "0..*" AbstractReport : gestionado por <
+Supplier_Withholding "1" o-- "0..*" WithholdingType : clasificado por >
 
 'composición
 

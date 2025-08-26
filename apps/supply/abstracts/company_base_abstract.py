@@ -1,8 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.common.services.person_service import PersonService
-from apps.common.utils.media_path_builder_util import MediaPathBuilder
 from apps.common.models.town_model import Town
+from apps.supply.enums.condition_choice_enum import ConditionChoice
 
 
 # Create your models here.
@@ -10,7 +9,7 @@ class AbstractCompany(AbstractAudit):
 
     class Meta:
         abstract = True
-        app_label = "common"
+        app_label = "supply"
         verbose_name = "company"
         verbose_name_plural = "companies"
         ordering = [
@@ -22,6 +21,15 @@ class AbstractCompany(AbstractAudit):
 
     cuit = models.CharField(
         primary_key=True, verbose_name="cuit", editable=True, max_length=11
+    )
+   
+    condition = models.CharField(
+        verbose_name="condición tributaria",
+        max_length=2,
+        default="RI",
+        choices=ConditionChoice.choices,
+        blank=True,
+        null=True,
     )
     name = models.CharField(
         max_length=190, blank=False, null=False, verbose_name="nombre"
