@@ -1,7 +1,6 @@
 from django.db import models
 from datetime import date
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-#from apps.enterprise.models.enterprise_model import Enterprise
 from apps.enterprise.models.department_model import Department
 from apps.rrhh.models.employee_model import Employee
 from django.core.exceptions import ValidationError
@@ -23,9 +22,6 @@ class RiskAssessment(AbstractAudit):
     def __str__(self):
         return str(self.description)
 
-    # enterprise = models.ForeignKey(
-    #     Enterprise, on_delete=models.CASCADE, null=True, blank=False
-    # )
     date_of_discovery = models.DateField(
         verbose_name="fecha", blank=False, null=True
     )
