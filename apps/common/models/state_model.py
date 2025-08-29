@@ -7,20 +7,31 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class State(AbstractAudit):
     class Meta:
         app_label = "common"
-        verbose_name = "State"
-        verbose_name_plural = "States"
-        ordering = ["description"]
+        verbose_name = "state"
+        verbose_name_plural = "states"
+        ordering = ["name"]
 
     def __str__(self):
-        return self.description
+        return self.name
 
     country = models.ForeignKey(
         Country,
         on_delete=models.CASCADE,
         verbose_name="pais",
         blank=True,
-        null=True,
+        null=True
     )
-    description = models.CharField(
-        verbose_name="provincia", max_length=40, blank=False, null=False
+    name = models.CharField(
+        verbose_name="nombre", max_length=40, blank=True, null=True
     )
+    full_name = models.CharField(
+        verbose_name="nombre completo", max_length=100, blank=True, null=True
+    )
+    iso_id = models.CharField(
+        verbose_name="iso id", max_length=10, blank=True, null=True
+    )
+    iso_name = models.CharField(
+        verbose_name="iso nombre", max_length=100, blank=True, null=True
+    )
+
+   

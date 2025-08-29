@@ -8,6 +8,6 @@ from apps.common.resources.state_resource import StateResource
 @admin.register(State)
 class StateAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [StateResource]
-    list_display = ("id", "description", "code")
-    ordering = ("description",)
-    search_fields = ("description", "code")
+    list_display = ("id", "name", "iso_id", "iso_name")
+    ordering = ("name",)
+    search_fields = ("name", "iso_id", "iso_name")

@@ -2,7 +2,7 @@ from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 from apps.supply.abstracts.withholding_base_abstract import AbstractWithholding
 from apps.supply.enums.tax_code_choice_enum import TaxCodeChoice  
-from apps.supply.enums.condition_code_choice_enum import ConditionCodeChoice 
+from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice 
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 
@@ -46,14 +46,14 @@ class IncomeTaxWithholding(AbstractWithholding):
             verbose_name="código de operación",
             blank=True
     )
-    condition_code = models.IntegerField(
-            choices=ConditionCodeChoice.choices,
-            default=ConditionCodeChoice.CONTRACT_MONTHLY,
+    tax_condition = models.IntegerField(
+            choices=TaxConditionChoice.choices,
+            default=TaxConditionChoice.CONTRACT_MONTHLY,
             validators=[
                 MinValueValidator(0),
                 MaxValueValidator(99)
             ],
-            verbose_name="código de operación",
+            verbose_name="condición tributaria",
             blank=True
     )
     suspended_subjects = models.IntegerField(

@@ -1,6 +1,5 @@
 from django.db import models
 from apps.common.models.city_model import City
-from apps.common.models.zipcode_model import ZipCode
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
 
@@ -8,9 +7,12 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class Town(AbstractAudit):
     class Meta:
         app_label = "common"
-        verbose_name = "Town"
+        verbose_name = "town"
         verbose_name_plural = "Towns"
-        ordering = ["description", "code"]
+        ordering = ["name", "code"]
+
+    def __str__(self):
+        return self.name
 
     city = models.ForeignKey(
         City,
@@ -19,13 +21,7 @@ class Town(AbstractAudit):
         blank=True,
         null=True,
     )
-    code = models.ForeignKey(
-        ZipCode,
-        on_delete=models.CASCADE,
-        verbose_name="codigo postal",
-        blank=True,
-        null=True,
-    )
-    description = models.CharField(
-        verbose_name="localidad", max_length=60, blank=False, null=False
+    code = models.CharField(verbose_name="codigo postal", max_length=10, blank=True, null=True)
+    name = models.CharField(
+        verbose_name="localidad", max_length=60, blank=True, null=True
     )

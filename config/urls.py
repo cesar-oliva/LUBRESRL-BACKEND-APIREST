@@ -34,6 +34,7 @@ urlpatterns = [
     path("api/tenant/", include("tenant.urls")),
     path("api/rrhh/", include("rrhh.urls")),
     path("api/sma/", include("sma.urls")),
+    path("api/supply/", include("supply.urls")),
     path("api/training/", include("training.urls")),
     path(
         "api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"

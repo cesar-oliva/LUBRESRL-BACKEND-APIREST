@@ -6,13 +6,25 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 class Country(AbstractAudit):
     class Meta:
         app_label = "common"
-        verbose_name = "Country"
-        verbose_name_plural = "Countries"
-        ordering = ["description"]
+        verbose_name = "country"
+        verbose_name_plural = "countries"
+        ordering = ["name"]
 
     def __str__(self):
-        return self.description
+        return self.name
 
-    description = models.CharField(
-        verbose_name="país", max_length=40, blank=False, null=False
+    name = models.CharField(
+        verbose_name="nombre", max_length=40, blank=True, null=True
+    )
+    full_name = models.CharField(
+        verbose_name="nombre", max_length=100, blank=True, null=True
+    )
+    iso_alpha_2 = models.CharField(
+        verbose_name="iso alpha-2", max_length=2, blank=True, null=True
+    )
+    iso_alpha_3 = models.CharField(
+        verbose_name="iso alpha-3", max_length=3, blank=True, null=True
+    )
+    iso_numeric = models.CharField(
+        verbose_name="iso numérico", max_length=3, blank=True, null=True
     )

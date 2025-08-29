@@ -1,6 +1,6 @@
 from django.db import models
 
-class ConditionCodeChoice(models.IntegerChoices):
+class TaxConditionChoice(models.IntegerChoices):
     NONE = 0, "NINGUNA"
     REGISTERED = 1, "INSCRIPTO"
     NOT_REGISTERED = 2, "NO INSCRIPTO"

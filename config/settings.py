@@ -169,12 +169,15 @@ GHERKIN_TEST_RUNNER = "aloe_django.runner.GherkinTestRunner"
 
 ROOT_URLCONF = "config.urls"
 
-CORS_ORIGIN_ALLOW_ALL = False
+CORS_ORIGIN_ALLOW_ALL = True
 
 CORS_ALLOWED_ORIGINS = (
     "http://localhost:3000",
     "http://192.168.20.253:3000",
     "http://192.168.20.253:5173",
+    "http://tenant.local:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
 )
 
 CORS_ALLOW_HEADERS = list(default_headers) + [

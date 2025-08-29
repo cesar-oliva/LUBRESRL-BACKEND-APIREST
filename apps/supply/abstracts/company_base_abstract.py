@@ -1,7 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.town_model import Town
-from apps.supply.enums.condition_code_choice_enum import ConditionCodeChoice
+from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 
 
 # Create your models here.
@@ -23,11 +23,10 @@ class AbstractCompany(AbstractAudit):
         primary_key=True, verbose_name="cuit", editable=True, max_length=11
     )
    
-    condition = models.CharField(
+    tax_condition = models.IntegerField(
         verbose_name="condición tributaria",
-        max_length=2,
-        default="RI",
-        choices=ConditionCodeChoice.choices,
+        default=0,
+        choices=TaxConditionChoice.choices,
         blank=True,
         null=True,
     )
@@ -47,11 +46,11 @@ class AbstractCompany(AbstractAudit):
         blank=True,
         null=True,
     )
+    website = models.URLField(verbose_name="website", blank=True, null=True)
     phone = models.CharField(
         max_length=15, verbose_name="telefono", blank=True, null=True
     )
     email = models.EmailField(verbose_name="email", blank=True, null=True)
-    website = models.URLField(verbose_name="website", blank=True, null=True)
     contact_person = models.CharField(
         max_length=255, verbose_name="contacto", blank=True, null=True
     )

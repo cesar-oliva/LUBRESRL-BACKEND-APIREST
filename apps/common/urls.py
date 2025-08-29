@@ -3,10 +3,12 @@ from apps.common.views.gender_view import GenderViewSet
 from apps.common.views.address_view import AddressViewSet
 from rest_framework import routers
 from apps.common.views.swagger_view import schema_view
+from apps.common.views.town_list_view import TownViewSet
 
 router = routers.DefaultRouter()
 router.register(r"gender", GenderViewSet)
 router.register(r"address", AddressViewSet)
+router.register(r"towns", TownViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),
