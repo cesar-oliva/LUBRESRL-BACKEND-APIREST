@@ -1,6 +1,6 @@
 from django.db import models
 from apps.supply.abstracts.company_base_abstract import AbstractCompany
-from .withholding_type_model import WithholdingType
+from .withholding_model import Withholding
 
 
 class Supplier(AbstractCompany):
@@ -17,7 +17,7 @@ class Supplier(AbstractCompany):
         return f"{self.name}"
     
     withholdings = models.ManyToManyField(
-        WithholdingType,
+        Withholding,
         through='supply.SupplierWithholding',
         related_name='suppliers'
     )

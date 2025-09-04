@@ -272,36 +272,45 @@ Enterprise "1" *-- "1..*" BusinessUnit : contine >
 
 '/*APP: SUPPLY*/
 
-class Supplier #LightGreen{
+class Supplier #LightGreen {
     --
     + __str__()
 }
 
-class WithholdingType #LightGreen{
-    - name : string
-    - description : string
-    --
-    + __str__()
+class Withholding #LightGreen {
+    +id: int
+    +name: string
+    +description: string
+    +default_tax_rate: decimal
 }
 
-class Supplier_Withholding #LightGreen{
-    - condition : string
-    - tax : decimal
-    --
-    + __str__()
+class SupplierWithholding #LightGreen {
+    +id: int
+    +applied_tax_rate: decimal
 }
 
+abstract class AbstractWithholdingDocument #LightGreen {
+    +id: int
+    +date: Date
+    +amount: decimal
+    +applied_tax_rate: decimal
+}
 
-'herencia
-Supplier --|>  AbstractCompany : es un >
+class GrossIncomeTaxWithholding #LightGreen {
+}
 
-'asociación
-Supplier "1" --> "0..*" ReportSupplier : asociado >
-Supplier "1" --> "0..*" Supplier_Withholding : tiene >  
+class IncomeTaxWithholding #LightGreen {
+}
 
-'agregación
-Supplier "1" o-- "0..*" AbstractReport : gestionado por <
-Supplier_Withholding "1" o-- "0..*" WithholdingType : clasificado por >
+' Herencia
+AbstractWithholdingDocument <|-- GrossIncomeTaxWithholding : es un <
+AbstractWithholdingDocument <|-- IncomeTaxWithholding : es un <
+
+' Asociación
+Supplier "1" -- "0..*" SupplierWithholding : asociado >
+Withholding "1" -- "0..*" SupplierWithholding : asociado >
+Withholding "1" -- "0..*" AbstractWithholdingDocument : tiene un >
+Supplier "1" -- "0..*" AbstractWithholdingDocument : tiene un >
 
 'composición
 

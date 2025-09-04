@@ -17,7 +17,7 @@ class Country(AbstractAudit):
         verbose_name="nombre", max_length=40, blank=True, null=True
     )
     full_name = models.CharField(
-        verbose_name="nombre", max_length=100, blank=True, null=True
+        verbose_name="nombre completo", max_length=100, blank=True, null=True
     )
     iso_alpha_2 = models.CharField(
         verbose_name="iso alpha-2", max_length=2, blank=True, null=True

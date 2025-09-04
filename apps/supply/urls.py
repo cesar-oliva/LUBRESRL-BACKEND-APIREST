@@ -7,6 +7,8 @@ from apps.supply.views.letter_type_view import LetterTypeViewSet
 from apps.supply.views.receipt_type_view import ReceiptTypeViewSet
 from apps.supply.views.tax_code_view import TaxCodeViewSet
 from apps.supply.views.suspended_subjects_view import SuspendedSubjectsViewSet
+from apps.supply.views.supplier_withholding_view import SupplierWithholdingViewSet
+from apps.supply.views.payment_view import PaymentViewSet
 
 
 router = routers.DefaultRouter()
@@ -16,6 +18,8 @@ router.register(r"tax-condition", TaxConditionViewSet, basename="tax-condition")
 router.register(r"letter-types", LetterTypeViewSet, basename="letter-types")
 router.register(r"receipt-types", ReceiptTypeViewSet, basename="receipt-types")
 router.register(r"tax-codes", TaxCodeViewSet, basename="tax-codes")
+router.register(r"payments", PaymentViewSet, basename="payments")
 router.register(r"suspended-subjects", SuspendedSubjectsViewSet, basename="suspended-subjects")
+router.register(r"supplier-withholdings", SupplierWithholdingViewSet, basename="supplier-withholdings")
 
 urlpatterns = [path("", include(router.urls))]

@@ -1,12 +1,12 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
-from apps.supply.abstracts.withholding_base_abstract import AbstractWithholding
+from apps.supply.abstracts.withholding_document_base_abstract import AbstractWithholdingDocument
 from apps.supply.enums.tax_code_choice_enum import TaxCodeChoice  
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice 
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 
-class IncomeTaxWithholding(AbstractWithholding):
+class IncomeTaxWithholding(AbstractWithholdingDocument):
 
     class Meta:
         app_label = "supply"

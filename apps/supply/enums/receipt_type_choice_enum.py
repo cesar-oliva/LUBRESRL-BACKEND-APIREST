@@ -1,25 +1,25 @@
 from django.db import models
 
 class ReceiptTypeChoice(models.IntegerChoices):
-    INVOICE = 1, "FACTURA"
-    RECEIPT = 2, "RECIBO"
-    CREDIT_NOTE = 3, "NOTA DE CRÉDITO"
-    DEBIT_NOTE = 4, "NOTA DE DÉBITO"
-    OTHER_DOCUMENT = 5, "OTRO COMPROBANTE"
-    PAYMENT_ORDER = 6, "ORDEN DE PAGO"
-    PAYSLIP = 7, "RECIBO DE SUELDO"
-    PAYSLIP_REFUND = 8, "RECIBO DE SUELDO - DEVOLUCIÓN"
-    PUBLIC_DEED = 9, "ESCRITURA PÚBLICA"
+    INVOICE = 1, "Factura"
+    RECEIPT = 2, "Recibo"
+    CREDIT_NOTE = 3, "Nota De Crédito"
+    DEBIT_NOTE = 4, "Nota De Débito"
+    OTHER_DOCUMENT = 5, "Otro Comprobante"
+    PAYMENT_ORDER = 6, "Orden De Pago"
+    PAYSLIP = 7, "Recibo De Sueldo"
+    PAYSLIP_REFUND = 8, "Recibo De Sueldo - Devolución"
+    PUBLIC_DEED = 9, "Escritura Pública"
     C_1116 = 10, "C.1116"
-    INVOICE_16_DIGITS = 11, "FACTURA (16 DÍGITOS)"
-    EARNINGS_RECEIPT = 12, "RECIBO DE HABERES"
-    EARNINGS_RECEIPT_REFUND = 13, "RECIBO DE HABERES - DEVOLUCIÓN"
-    UTILITY_BILL_A = 17, "LIQUIDACIÓN DE SERVICIOS PÚBLICOS - CLASE A"
-    UTILITY_BILL_B = 18, "LIQUIDACIÓN DE SERVICIOS PÚBLICOS - CLASE B"
-    UTILITY_BILL_A_NEG = 19, "LIQUIDACIÓN DE SERVICIOS PÚBLICOS - CLASE A - VALOR NEGATIVO"
-    UTILITY_BILL_B_NEG = 20, "LIQUIDACIÓN DE SERVICIOS PÚBLICOS - CLASE B - VALOR NEGATIVO"
-    PRIMARY_PURCHASE_A_FISHING = 23, 'COMPROBANTE "A" DE COMPRA PRIMARIA (PESQUERO MARÍTIMO)'
-    PRIMARY_CONSIGNMENT_A_FISHING = 24, 'COMPROBANTE "A" DE CONSIGNACIÓN PRIMARIA (PESQUERO MARÍTIMO)'
-    PRIMARY_PURCHASE_B_FISHING = 25, 'COMPROBANTE "B" DE COMPRA PRIMARIA (PESQUERO MARÍTIMO)'
-    PRIMARY_CONSIGNMENT_B_FISHING = 26, 'COMPROBANTE "B" DE CONSIGNACIÓN PRIMARIA (PESQUERO MARÍTIMO)'
-    OTHER_DOCUMENTS = 99, "OTROS COMPROBANTES"
+    INVOICE_16_DIGITS = 11, "Factura (16 Dígitos)"
+    EARNINGS_RECEIPT = 12, "Recibo De Haberes"
+    EARNINGS_RECEIPT_REFUND = 13, "Recibo De Haberes - Devolución"
+    UTILITY_BILL_A = 17, "Liquidación De Servicios Públicos - Clase A"
+    UTILITY_BILL_B = 18, "Liquidación De Servicios Públicos - Clase B"
+    UTILITY_BILL_A_NEG = 19, "Liquidación De Servicios Públicos - Clase A - Valor Negativo"
+    UTILITY_BILL_B_NEG = 20, "Liquidación De Servicios Públicos - Clase B - Valor Negativo"
+    PRIMARY_PURCHASE_A_FISHING = 23, 'Comprobante "A" De Compra Primaria (Pesquero Marítimo)'
+    PRIMARY_CONSIGNMENT_A_FISHING = 24, 'Comprobante "A" De Consignación Primaria (Pesquero Marítimo)'
+    PRIMARY_PURCHASE_B_FISHING = 25, 'Comprobante "B" De Compra Primaria (Pesquero Marítimo)'
+    PRIMARY_CONSIGNMENT_B_FISHING = 26, 'Comprobante "B" De Consignación Primaria (Pesquero Marítimo)'
+    OTHER_DOCUMENTS = 99, "Otros Comprobantes"

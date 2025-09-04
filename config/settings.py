@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import timedelta
 from django.utils.translation import gettext_lazy as _
 from django.urls import reverse_lazy
 from django.templatetags.static import static
@@ -293,6 +294,19 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
     ],
+}
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=120),  # Duración del access token
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),    # Duración del refresh token
+    'ROTATE_REFRESH_TOKENS': False,                  # No rotar refresh tokens automáticamente
+    'BLACKLIST_AFTER_ROTATION': False,               # No bloquear el refresh token después de usarlo
+    'ALGORITHM': 'HS256',                            # Algoritmo de firma (por defecto HS256)
+    'SIGNING_KEY': SECRET_KEY,                       # Clave secreta
+    'VERIFYING_KEY': None,                           # Clave para verificar si usas JWT con clave pública
+    'AUTH_HEADER_TYPES': ('Bearer',),                # Tipo de autenticación en el header
+    'USER_ID_FIELD': 'id',                           # ID del usuario
+    'USER_ID_CLAIM': 'user_id',                      # Reemplaza user_id en los claims si es necesario
 }
 
 SWAGGER_SETTINGS = {

@@ -1,15 +1,15 @@
 from django.db import models
+from decimal import Decimal
 from datetime import datetime
 from django.core.validators import MinLengthValidator, RegexValidator
 from django.core.validators import MinValueValidator, MaxValueValidator
-from apps.supply.models.supplier_model import Supplier
-from apps.common.abstracts.audit_base_abstract import AbstractAudit
+from apps.supply.models.withholding_model import Withholding
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.receipt_type_choice_enum import ReceiptTypeChoice
 from apps.supply.models.supplier_withholding_model import SupplierWithholding
 
 
-class AbstractWithholding(AbstractAudit):
+class AbstractWithholdingDocument(Withholding):
     class Meta:
         abstract = True
         ordering = ["-number"]
@@ -20,7 +20,9 @@ class AbstractWithholding(AbstractAudit):
     supplier_withholding = models.ForeignKey(
         SupplierWithholding,
         on_delete=models.CASCADE,
-        related_name="%(class)s_withholdings"
+        related_name="%(class)s_supplier_withholdings",
+        blank=True, null=True,
+
     )
     number = models.CharField(
         max_length=16,
@@ -30,7 +32,8 @@ class AbstractWithholding(AbstractAudit):
         validators=[
             MinLengthValidator(16),
             RegexValidator(r'^\d{16}$', message="El número debe tener exactamente 16 dígitos numéricos.")
-        ]
+        ],
+
     )
     issue_date = models.DateField(default=datetime.now, verbose_name="fecha de emisión")
     document_type = models.IntegerField(
@@ -43,7 +46,6 @@ class AbstractWithholding(AbstractAudit):
         verbose_name="tipo de documento",
         blank=False
     )
-    cuit = models.ForeignKey(Supplier, db_column="cuit", on_delete=models.CASCADE, verbose_name="proveedor")
     receipt_type = models.IntegerField(
         choices=ReceiptTypeChoice.choices,
         default=ReceiptTypeChoice.OTHER_DOCUMENTS,
@@ -70,6 +72,9 @@ class AbstractWithholding(AbstractAudit):
         null=False,
         verbose_name="base de cálculo",
     )
+    applied_tax_rate = models.DecimalField(
+        default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name="alícuota aplicada"
+    )
     total_tax = models.DecimalField(
         default=0.00,
         max_digits=15,
@@ -88,6 +93,11 @@ class AbstractWithholding(AbstractAudit):
 
             sequence = f"{count:04d}"  
             self.number = f"{branch_code}{year}{sequence}"
+
+        if self.base_calculation and self.supplier_withholding:
+            self.total_tax = (self.base_calculation * self.supplier_withholding.applied_tax_rate) / Decimal("100.0")
+        else:
+            self.total_tax = Decimal("0.00")
 
         super().save(*args, **kwargs)
 
