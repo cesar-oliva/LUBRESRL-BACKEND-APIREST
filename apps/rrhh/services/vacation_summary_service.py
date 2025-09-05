@@ -29,7 +29,7 @@ def get_current_period():
     """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
     today = date.today()
     year = today.year
-    if today < date(year, 10, 1):
+    if today < date(year, 8, 1):
         return str(year - 1)
     return str(year)
 
@@ -56,7 +56,7 @@ class VacationSummaryService(VacationSummaryCalculator):
         y para el periodo en que se ejecuta calculando al 31/12 del año evaluado
         """
         calculator = StandardVacationCalculator()
-        period = VacationSummaryService.get_current_period()
+        period = get_current_period()
         active_contracts = VacationSummaryRepository.get_active_contracts()
 
         for contract in active_contracts:

@@ -1,6 +1,7 @@
 from import_export import resources, fields
 from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.rrhh.services.vacation_summary_service import VacationSummaryService
+from apps.common.utils.formatting_util import Formatter
 
 
 class VacationSummaryResource(resources.ModelResource):
@@ -22,13 +23,13 @@ class VacationSummaryResource(resources.ModelResource):
         )
 
     def get_full_name(self, obj):
-        return VacationSummaryService.get_employee_full_name(obj)
+        return Formatter.title_case(obj.contract.employee.get_full_name())
 
     def get_total_requested_days(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_value(obj)
+        return obj.calculate_total_requested_days_value(obj)
 
     def get_total_taken_days(self, obj):
-        return VacationSummaryService.calculate_total_days_taken_value(obj)
+        return obj.calculate_total_days_taken_value(obj)
 
     def get_total_remaining_days(self, obj):
         return VacationSummaryService.calculate_remaining_days_value(obj)
