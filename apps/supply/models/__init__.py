@@ -3,5 +3,5 @@ from .supplier_model import Supplier
 from .withholding_model import Withholding
 from .gross_income_tax_withholding_model import GrossIncomeTaxWithholding
 from .income_tax_withholding_model import IncomeTaxWithholding
-from .payment_withholding_model import PaymentWithholding
 from .payment_model import Payment
+from .tax_exemption_model import TaxExemption

@@ -20,12 +20,13 @@ class SupplierWithholding(AbstractAudit):
     applied_tax_rate = models.DecimalField(
         default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name="alícuota aplicada"
     )
+    start_date = models.DateField(verbose_name="vigencia desde", blank=False, null=True)
     valid_until = models.DateField(
         verbose_name="vigente hasta",
         null=True,
         blank=True,
-        editable=False 
     )
+    is_exclusion = models.BooleanField(default=False)
 
     def save(self, *args, **kwargs):
         if not self.valid_until:

@@ -11,11 +11,19 @@ class Formatter:
 
     @staticmethod
     def capitalize_fields(data: dict, fields: list, mode='capitalize') -> dict:
-        """Aplica capitalización a una lista de campos en un diccionario."""
-        for field in fields:
-            if field in data and isinstance(data[field], str):
+        """Aplica capitalización a una lista de campos en un diccionario, soporta paths con puntos."""
+        for field_path in fields:
+            keys = field_path.split('.')
+            d = data
+            for key in keys[:-1]:
+                d = d.get(key)
+                if not isinstance(d, dict):
+                    d = None
+                    break
+            last_key = keys[-1]
+            if d and last_key in d and isinstance(d[last_key], str):
                 if mode == 'capitalize':
-                    data[field] = Formatter.capitalize_first(data[field])
+                    d[last_key] = Formatter.capitalize_first(d[last_key])
                 elif mode == 'title':
-                    data[field] = Formatter.title_case(data[field])
+                    d[last_key] = Formatter.title_case(d[last_key])
         return data

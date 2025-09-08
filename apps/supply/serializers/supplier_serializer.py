@@ -1,34 +1,64 @@
 from rest_framework import serializers
 from apps.supply.models.supplier_model import Supplier
 from apps.common.models.town_model import Town
+from apps.common.models.city_model import City
+from apps.common.models.state_model import State
+from apps.common.models.country_model import Country
 from apps.common.utils.formatting_util import Formatter
 
 
+
+class CountryNestedSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Country
+        fields = ["id", "name"]
+
+class StateNestedSerializer(serializers.ModelSerializer):
+    country = CountryNestedSerializer(read_only=True)
+
+    class Meta:
+        model = State
+        fields = ["id", "name", "country"]
+
+class CityNestedSerializer(serializers.ModelSerializer):
+    state = StateNestedSerializer(read_only=True)
+
+    class Meta:
+        model = City
+        fields = ["id", "name", "state"]
+
+class TownNestedSerializer(serializers.ModelSerializer):
+    city = CityNestedSerializer(read_only=True)
+    class Meta:
+        model = Town
+        fields = ["id", "code", "name", "city"]
 class SupplierSerializer(serializers.ModelSerializer):
     tax_condition = serializers.SerializerMethodField()
-    #town = serializers.PrimaryKeyRelatedField(queryset=Town.objects.all(), allow_null=True, required=False)
-    # town_detail = TownNestedSerializer(source="town", read_only=True)
+    town = serializers.PrimaryKeyRelatedField(
+        queryset=Town.objects.all(),
+        allow_null=True,
+        required=False
+    )
+    town_detail = TownNestedSerializer(source="town", read_only=True)
 
     class Meta:
         model = Supplier
         fields = "__all__"
-        depth = 3
-
-    def create(self, validated_data):
-        # town viene en validated_data como un objeto Town
-        print(validated_data)
-        town = validated_data.pop('town', None)
-        supplier = Supplier.objects.create(**validated_data)
-        if town:
-            supplier.town = town
-            supplier.save()
-        return supplier
+        depth = 2
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
         Formatter.capitalize_fields(data, ['name', 'street'], mode='capitalize')
         Formatter.capitalize_fields(data, ['name','contact_person','town_detail.name'], mode='title')
+
+        Formatter.capitalize_fields(data, [
+            'town_detail.name',          # Localidad
+            'town_detail.city.name',     # Ciudad
+            'town_detail.city.state.name' # Provincia
+            ], mode='title')
         return data
+
+        print(town_detail.name)
 
     def get_tax_condition(self, obj):
         return {
