@@ -5,3 +5,4 @@ from .gross_income_tax_withholding_model import GrossIncomeTaxWithholding
 from .income_tax_withholding_model import IncomeTaxWithholding
 from .payment_model import Payment
 from .tax_exemption_model import TaxExemption
+from .supplier_file_model import SupplierFile

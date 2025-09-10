@@ -34,6 +34,9 @@ class TownNestedSerializer(serializers.ModelSerializer):
         fields = ["id", "code", "name", "city"]
 class SupplierSerializer(serializers.ModelSerializer):
     tax_condition = serializers.SerializerMethodField()
+    document_type = serializers.SerializerMethodField()
+    regime_code = serializers.SerializerMethodField()
+    
     town = serializers.PrimaryKeyRelatedField(
         queryset=Town.objects.all(),
         allow_null=True,
@@ -64,4 +67,16 @@ class SupplierSerializer(serializers.ModelSerializer):
         return {
             "id": obj.tax_condition,
             "name": obj.get_tax_condition_display()
+        }
+    
+    def get_document_type(self, obj):
+        return {
+            "id": obj.document_type,
+            "name": obj.get_document_type_display()
+        }
+    
+    def get_regime_code(self, obj):
+        return {
+            "id": obj.regime_code,
+            "name": obj.get_regime_code_display()
         }

@@ -15,6 +15,7 @@ class PaymentSerializer(serializers.ModelSerializer):
             'payment_method', 'document_type', 'receipt_type',
             'letter_type', 'place_of_issue', 'number_receipt',
         ]
+        depth = 3
 
     def create(self, validated_data):
         # Extraer campos adicionales
