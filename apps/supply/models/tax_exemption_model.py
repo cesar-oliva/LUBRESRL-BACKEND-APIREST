@@ -11,7 +11,7 @@ class TaxExemption(AbstractAudit):
         verbose_name_plural = "tax exemptions"
 
     def __str__(self):
-        return self.name
+        return self.exclusion_percentage
     
     supplier_withholding = models.ForeignKey(SupplierWithholding, on_delete=models.CASCADE, verbose_name="proveedor")
     exclusion_percentage = models.DecimalField(

@@ -3,7 +3,6 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.town_model import Town
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
-from apps.supply.enums.tax_regime_choice_enum import TaxRegimeChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from django.core.validators import MinValueValidator, MaxValueValidator
 
@@ -63,16 +62,7 @@ class AbstractCompany(AbstractAudit):
     contact_person = models.CharField(
         max_length=255, verbose_name="contacto", blank=True, null=True
     )
-    regime_code = models.IntegerField(
-            choices=TaxRegimeChoice.choices,
-            default=TaxRegimeChoice.ALIENATION_OF_BS_CHANGE_AND_BS_FURNITURE,
-            validators=[
-                MinValueValidator(0),
-                MaxValueValidator(999)
-            ],
-            verbose_name="código de régimen",
-            blank=True
-    )
+
     suspended_subjects = models.IntegerField(
             choices=SuspendedSubjectsChoice.choices,
             default=SuspendedSubjectsChoice.NONE,

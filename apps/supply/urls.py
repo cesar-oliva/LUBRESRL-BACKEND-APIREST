@@ -10,6 +10,7 @@ from apps.supply.views.suspended_subjects_view import SuspendedSubjectsViewSet
 from apps.supply.views.supplier_withholding_view import SupplierWithholdingViewSet
 from apps.supply.views.payment_view import PaymentViewSet
 from apps.supply.views.supplier_file_upload_view import SupplierFileViewSet
+from apps.supply.views.tax_regimen_view import TaxRegimenViewSet
 
 
 router = routers.DefaultRouter()
@@ -23,5 +24,6 @@ router.register(r"payments", PaymentViewSet, basename="payments")
 router.register(r"suspended-subjects", SuspendedSubjectsViewSet, basename="suspended-subjects")
 router.register(r"supplier-withholdings", SupplierWithholdingViewSet, basename="supplier-withholdings")
 router.register(r"supplier-files", SupplierFileViewSet, basename="supplier-files")
+router.register(r"tax-regimen", TaxRegimenViewSet, basename="tax-regimen")
 
 urlpatterns = [path("", include(router.urls))]

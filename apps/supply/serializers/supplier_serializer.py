@@ -5,7 +5,7 @@ from apps.common.models.city_model import City
 from apps.common.models.state_model import State
 from apps.common.models.country_model import Country
 from apps.common.utils.formatting_util import Formatter
-
+from apps.supply.serializers.supplier_withholding_serializer import SupplierWithholdingSerializer
 
 
 class CountryNestedSerializer(serializers.ModelSerializer):
@@ -35,7 +35,9 @@ class TownNestedSerializer(serializers.ModelSerializer):
 class SupplierSerializer(serializers.ModelSerializer):
     tax_condition = serializers.SerializerMethodField()
     document_type = serializers.SerializerMethodField()
-    regime_code = serializers.SerializerMethodField()
+    withholdings = SupplierWithholdingSerializer(
+        source='supplierwithholding_set', many=True, read_only=True
+    )
     
     town = serializers.PrimaryKeyRelatedField(
         queryset=Town.objects.all(),
@@ -61,7 +63,6 @@ class SupplierSerializer(serializers.ModelSerializer):
             ], mode='title')
         return data
 
-        print(town_detail.name)
 
     def get_tax_condition(self, obj):
         return {
@@ -75,8 +76,3 @@ class SupplierSerializer(serializers.ModelSerializer):
             "name": obj.get_document_type_display()
         }
     
-    def get_regime_code(self, obj):
-        return {
-            "id": obj.regime_code,
-            "name": obj.get_regime_code_display()
-        }
