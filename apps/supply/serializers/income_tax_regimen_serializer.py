@@ -1,11 +1,12 @@
 from rest_framework import serializers
-from apps.supply.models.tax_regimen_model import TaxRegimen
+from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 from apps.common.utils.formatting_util import Formatter
 
-class TaxRegimenSerializer(serializers.ModelSerializer):
+
+class IncomeTaxRegimenSerializer(serializers.ModelSerializer):
     class Meta:
-        model = TaxRegimen
-        fields = ["id", "code_regimen", "description","exclusion_value"]
+        model = IncomeTaxRegimen
+        fields = ["code_regimen", "description"]
         
     def to_representation(self, instance):
         data = super().to_representation(instance)

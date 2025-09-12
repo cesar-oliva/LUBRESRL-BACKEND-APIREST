@@ -3,7 +3,7 @@ import calendar
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from .withholding_model import Withholding
 from .supplier_model import Supplier    
-from .tax_regimen_model import TaxRegimen
+
 
 class SupplierWithholding(AbstractAudit):
 
@@ -18,7 +18,6 @@ class SupplierWithholding(AbstractAudit):
     
     supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor")
     withholding = models.ForeignKey(Withholding, on_delete=models.CASCADE, verbose_name="retención",blank=True, null=True)
-    tax_regimen = models.ForeignKey(TaxRegimen, on_delete=models.CASCADE, verbose_name="Régimen",blank=True, null=True)
     applied_tax_rate = models.DecimalField(
         default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name="alícuota aplicada"
     )

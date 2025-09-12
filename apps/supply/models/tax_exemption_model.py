@@ -1,8 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.supply.enums.tax_code_choice_enum import TaxCodeChoice  
 from apps.supply.models.supplier_withholding_model import SupplierWithholding
-from django.core.validators import MinValueValidator, MaxValueValidator
+
 
 class TaxExemption(AbstractAudit):
     class Meta:
