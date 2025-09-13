@@ -27,11 +27,11 @@ class State(AbstractAudit):
     full_name = models.CharField(
         verbose_name="nombre completo", max_length=100, blank=True, null=True
     )
-    iso_id = models.CharField(
-        verbose_name="iso id", max_length=10, blank=True, null=True
-    )
-    iso_name = models.CharField(
+    iso_alpha_2 = models.CharField(
         verbose_name="iso nombre", max_length=100, blank=True, null=True
+    )
+    iso_numeric = models.CharField(
+        verbose_name="iso id", max_length=10, blank=True, null=True
     )
 
    

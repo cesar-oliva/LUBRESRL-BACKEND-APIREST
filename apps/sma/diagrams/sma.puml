@@ -16,17 +16,17 @@ skinparam classAttributeIconSize 0
 '/*APP: REQUIREMENT*/
 
 enum ComplianceChoice #LightBlue{
-    co, 'CUMPLE'
-    nc, 'NO CUMPLE'
-    na, 'NO APLICA'
-    ip, 'EN PROGRESO'
+    1, 'CUMPLE'
+    2, 'NO CUMPLE'
+    3, 'NO APLICA'
+    4, 'EN PROGRESO'
 }
 
 enum JurisdictionChoice #LightBlue{
-    na, 'NACIONAL'
-    pr, 'PROVINCIAL'
-    mu, 'MUNICIPAL'
-    in, 'INTERNACIONAL'
+    1, 'NACIONAL'
+    2, 'PROVINCIAL'
+    3, 'MUNICIPAL'
+    4, 'INTERNACIONAL'
 }
 
 class RequirementAuthority #LightGreen{
@@ -229,20 +229,6 @@ RiskAnalysis --> LevelChoice: usa
 
 '/*APP: ENTERPRISE*/
 
-abstract AbstractCompany #LightYellow{
-    - cuit : string
-    - name : string
-    - street : string
-    - number : number
-    - town : string
-    - contact_person : string
-    - phone : string
-    - email : string
-    - website: string
-    --
-    + __str__()
-}
-
 class Enterprise #LightGreen{
     --
     + __str__()
@@ -272,28 +258,157 @@ Enterprise "1" *-- "1..*" BusinessUnit : contine >
 
 '/*APP: SUPPLY*/
 
-class Supplier #LightGreen {
+enum DocumentTypeChoice #LightBlue{
+    80, 'CUIT'
+    86, 'CUIL'
+    87, 'CDI'
+    83, 'Identificación Tributaria Del Exterior'
+    84, 'Documento Del Exterior'
+    89, 'LE'
+    90, 'LC'
+    91, 'CI Extranjera'
+    94, 'Pasaporte'
+    96, 'DNI'
+    92, 'En Trámite'
+    93, 'Acta De Nacimiento'
+    99, 'Otro'
+}
+
+enum LetterTypeChoice #LightBlue{
+    A, 'Letra A'
+    B, 'Letra B'
+    C, 'Letra C'
+}
+
+enum ReceiptTypeChoice #LightBlue{
+    1, 'Factura'
+    2, 'Recibo'
+    3, 'Nota De Crédito'
+    4, 'Nota De Débito'
+    5, 'Otro Comprobante'
+    6, 'Orden De Pago'
+    7, 'Recibo De Sueldo'
+    8, 'Recibo De Sueldo - Devolución'
+    9, 'Escritura Pública'
+    10, 'C.1116'
+    11, 'Factura (16 Dígitos)'
+    12, 'Recibo De Haberes'
+    13, 'Recibo De Haberes - Devolución'
+    17, 'Liquidación De Servicios Públicos - Clase A'
+    18, 'Liquidación De Servicios Públicos - Clase B'
+    19, 'Liquidación De Servicios Públicos - Clase A - Valor Negativo'
+    20, 'Liquidación De Servicios Públicos - Clase B - Valor Negativo'
+    23, 'Comprobante "A" De Compra Primaria (Pesquero Marítimo)'
+    24, 'Comprobante "A" De Consignación Primaria (Pesquero Marítimo)'
+    25, 'Comprobante "B" De Compra Primaria (Pesquero Marítimo)'
+    26, 'Comprobante "B" De Consignación Primaria (Pesquero Marítimo)'
+    99, 'Otros Comprobantes'
+}
+
+enum SuspendedSubjectsChoice #LightBlue{
+    0, 'Ninguno'
+    1, 'Artículo 40 - Inciso A'
+    2, 'Artículo 40 - Inciso B'
+}
+
+class TaxCodeChoice #LightBlue{
+    64, 'Fondo Nacional De Incentivo Docente'
+    172, 'Impuesto A La Transferencia De Inmuebles'
+    210, 'Ganancias Régimen Especial De Ingreso R.G. 830'
+    217, 'Impuesto A Las Ganancias'
+    218, 'Impuesto A Las Ganancias - Beneficiarios Del Exterior'
+    219, 'Impuesto Sobre Los Bienes Personales'
+    66, 'Gravamen De Emergencia A Premios De Juegos Y Concursos'
+    767, 'Impuesto Al Valor Agregado'
+}
+
+class TaxConditionChoice #LightBlue{
+    0, 'Ninguna'
+    1, 'Inscripto'
+    2, 'No Inscripto'
+    3, 'No Categorizado'
+    6, 'Contratación Hora Día Estadía'
+    7, 'Contratación Mensual'
+    8, 'Incluido En El Registro Fiscal De Granos'
+    9, 'No Incluido En El Registro Fiscal De Granos'
+    10, 'Inscripto Demás Sujetos'
+    11, 'Inscripto Retenciones IVA Estaciones De Servicio'
+    12, 'Servicios Públicos'
+    13, 'Venta De Cosas Muebles Y Locación - Alícuota General'
+    14, 'Venta De Cosas Muebles Y Locación - Alícuota Reducida'
+    15, 'Retención Sustitutiva'
+    16, 'Sujetos Suspendidos Según Artículo 40 Inc. A'
+    17, 'Sujetos Suspendidos Según Artículo 40 Inc. B'
+    18, 'Aplica Convenio De Doble Imposición'
+    19, 'No Aplica Convenio De Doble Imposición'
+}
+
+class TaxRegimeChoice  #LightBlue{
+    78, 'Enajenación Bs. de Cambio y Bs. Muebles'
+    94, 'Locaciones de Obra y/o Servicios no Ejecutados en Relación de Dependencia'
+}
+
+abstract AbstractCompany #LightYellow{
+    - document_type: enum
+    - document_number : string
+    - tax_condition: enum
+    - name : string
+    - street : string
+    - number : number
+    - town : string
+    - contact_person : string
+    - phone : string
+    - email : string
+    - website: string
     --
     + __str__()
 }
 
+class Supplier #LightGreen {
+    - regime_code: enum
+    - DocumentTypeChoice: enum
+    - TaxConditionChoice: enum
+    - SuspendedSubjectsChoice: enum
+    + __str__()
+}
+
 class Withholding #LightGreen {
-    +id: int
-    +name: string
-    +description: string
-    +default_tax_rate: decimal
+    - id: int
+    - tax_code:int
+    - name: string
+    - default_tax_rate: decimal
+}
+
+class Payment #LightGreen {
+    - id: int
+    - issue_date : date
+    - voucher_number: string
+    - receipt_type: number
+    - letter_type : string
+    - code_place_of_issue: number
+    - amount: decimal
+    - taxable_base:decimal
+    - net_amount:decimal
+    - payment_method:string
+    - is_processed:boolean
+}
+
+class PaymentWithholding #LightGreen {
+    - id: int
+    - amount: string
 }
 
 class SupplierWithholding #LightGreen {
-    +id: int
-    +applied_tax_rate: decimal
+    - id: int
+    - applied_tax_rate: decimal
+    - valid_until: date
 }
 
-abstract class AbstractWithholdingDocument #LightGreen {
-    +id: int
-    +date: Date
-    +amount: decimal
-    +applied_tax_rate: decimal
+abstract class AbstractWithholdingDocument #LightYellow {
+    - id: int
+    - voucher_number: string
+    - applied_tax_rate: decimal
+    - total_tax: decimal
 }
 
 class GrossIncomeTaxWithholding #LightGreen {
@@ -305,14 +420,33 @@ class IncomeTaxWithholding #LightGreen {
 ' Herencia
 AbstractWithholdingDocument <|-- GrossIncomeTaxWithholding : es un <
 AbstractWithholdingDocument <|-- IncomeTaxWithholding : es un <
+Supplier --|>  AbstractCompany : es un >
 
 ' Asociación
-Supplier "1" -- "0..*" SupplierWithholding : asociado >
+
+Withholding --> TaxCodeChoice : usa >
+Supplier --> TaxRegimeChoice : usa >
+Supplier --> DocumentTypeChoice : usa >
+Supplier --> DocumentTypeChoice : usa >
+Supplier --> DocumentTypeChoice : usa >
+Supplier --> TaxConditionChoice: usa >
+Supplier --> SuspendedSubjectsChoice: usa >
+Payment --> LetterTypeChoice: usa >
+Payment --> ReceiptTypeChoice: usa >
+PaymentWithholding --> Withholding : aplica >
 Withholding "1" -- "0..*" SupplierWithholding : asociado >
 Withholding "1" -- "0..*" AbstractWithholdingDocument : tiene un >
 Supplier "1" -- "0..*" AbstractWithholdingDocument : tiene un >
 
+
+'agregación
+Payment o-- "0..*" PaymentWithholding : incluye
+
+
 'composición
+Supplier *-- SupplierWithholding
+Supplier "1" *-- "0..*" Payment : recibe >
+
 
 
 '/*APP: RRHH*/

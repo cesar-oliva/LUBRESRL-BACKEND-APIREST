@@ -2,7 +2,6 @@ from unicodedata import category
 from django.db import models
 from apps.common.models.state_model import State
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.common.models.centroid_model import Centroid
 from apps.common.enums.city_category_choice_enum import CityCategoryChoice
 
 
@@ -30,17 +29,13 @@ class City(AbstractAudit):
     full_name = models.CharField(
         verbose_name="nombre completo", max_length=100, blank=True, null=True
     )
+    iso_alpha_2 = models.CharField(
+        verbose_name="iso nombre", max_length=100, blank=True, null=True
+    )
     category = models.CharField(
         max_length=2,
         choices=CityCategoryChoice.choices,
         default=CityCategoryChoice.DEPARTMENT,
         verbose_name="categoria",
         blank=True
-    )
-    centroid = models.ForeignKey(
-        Centroid,
-        on_delete=models.CASCADE,
-        verbose_name="coordenadas",
-        blank=True,
-        null=True,
     )

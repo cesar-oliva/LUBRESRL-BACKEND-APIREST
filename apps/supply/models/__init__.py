@@ -3,5 +3,11 @@ from .supplier_model import Supplier
 from .withholding_model import Withholding
 from .gross_income_tax_withholding_model import GrossIncomeTaxWithholding
 from .income_tax_withholding_model import IncomeTaxWithholding
-from .payment_withholding_model import PaymentWithholding
 from .payment_model import Payment
+from .tax_exemption_model import TaxExemption
+from .supplier_file_model import SupplierFile
+from .income_tax_model import IncomeTax
+from .income_tax_regimen_model import IncomeTaxRegimen
+from .supplier_regimen_model import SupplierRegimen
+from .gross_tax_model import GrossTax
+from .tax_model import Tax

@@ -1,7 +1,10 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.town_model import Town
+from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
+from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 # Create your models here.
@@ -19,14 +22,19 @@ class AbstractCompany(AbstractAudit):
     def __str__(self):
         return "{}, {}".format(self.last_name, self.first_name)
 
-    cuit = models.CharField(
-        primary_key=True, verbose_name="cuit", editable=True, max_length=11
+    document_type = models.IntegerField(
+        choices=DocumentTypeChoice.choices,
+        default=DocumentTypeChoice.CUIT,
+        verbose_name="tipo de documento"
+    )
+    document_number = models.CharField(
+        primary_key=True, verbose_name="número de documento", editable=True, max_length=11
     )
    
     tax_condition = models.IntegerField(
         verbose_name="condición tributaria",
-        default=0,
         choices=TaxConditionChoice.choices,
+        default=TaxConditionChoice.REGISTERED,
         blank=True,
         null=True,
     )
@@ -54,3 +62,15 @@ class AbstractCompany(AbstractAudit):
     contact_person = models.CharField(
         max_length=255, verbose_name="contacto", blank=True, null=True
     )
+
+    suspended_subjects = models.IntegerField(
+            choices=SuspendedSubjectsChoice.choices,
+            default=SuspendedSubjectsChoice.NONE,
+            validators=[
+                MinValueValidator(0),
+                MaxValueValidator(9)
+            ],
+            verbose_name="sujeto suspendido",
+            blank=True
+    )
+    

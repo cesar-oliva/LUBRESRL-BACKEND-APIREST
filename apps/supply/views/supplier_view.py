@@ -9,6 +9,7 @@ from apps.supply.serializers.supplier_serializer import SupplierSerializer
 class SupplierViewSet(viewsets.ModelViewSet):
     queryset = Supplier.objects.all().order_by('name')
     serializer_class = SupplierSerializer
+    lookup_field = 'document_number'
     pagination_class = LimitOffsetPagination
 
     def list(self, request, *args, **kwargs):
