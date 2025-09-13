@@ -8,6 +8,6 @@ from apps.common.resources.city_resource import CityResource
 @admin.register(City)
 class CityAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [CityResource]
-    list_display = ("id", "name", "full_name", "centroid", "category", "state_id")
+    list_display = ("id", "name", "full_name", "category", "state_id")
     ordering = ("name",)
     search_fields = ("name","category","state_id")
