@@ -1,11 +1,11 @@
 from django.db import models
-from apps.supply.abstracts.tax_base_abstract import AbstractTax
+from apps.supply.models.tax_model import Tax
 from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from .withholding_model import Withholding
 
 
-class IncomeTax(AbstractTax):
+class IncomeTax(Tax):
     class Meta:
         app_label = "supply"
         verbose_name = "income tax"

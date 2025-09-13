@@ -7,3 +7,4 @@ from .payment_admin import *
 from .income_tax_regimen_admin import *
 from .income_tax_admin import *
 from .supplier_regimen_admin import *
+from .gross_tax_admin import *

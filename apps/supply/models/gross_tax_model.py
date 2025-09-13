@@ -1,10 +1,10 @@
 from django.db import models
-from apps.supply.abstracts.tax_base_abstract import AbstractTax
+from apps.supply.models.tax_model import Tax
 from apps.supply.models.supplier_model import Supplier
 from apps.supply.enums.taxpayer_type_choice_enum import TaxPayerTypeChoice
 
 
-class GrossTax(AbstractTax):
+class GrossTax(Tax):
     class Meta:
         app_label = "supply"
         verbose_name = "gross tax"
@@ -28,6 +28,7 @@ class GrossTax(AbstractTax):
     
     supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor")
     tax_payer = models.CharField(
+        max_length=2,
         verbose_name="Tipo de convenio",
         choices=TaxPayerTypeChoice.choices,
         default=TaxPayerTypeChoice.LOCAL_AGREEMENT,

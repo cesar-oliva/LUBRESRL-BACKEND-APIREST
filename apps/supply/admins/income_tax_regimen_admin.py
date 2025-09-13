@@ -15,4 +15,4 @@ class IncomeTaxInline(StackedInline):
 class IncomeTaxRegimenAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [IncomeTaxRegimenResource]
     inlines = [IncomeTaxInline]
-    list_display = ("id","code_regimen","description","is_active")
+    list_display = ("code_regimen","description","is_active")

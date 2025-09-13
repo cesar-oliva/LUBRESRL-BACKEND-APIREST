@@ -9,3 +9,5 @@ from .supplier_file_model import SupplierFile
 from .income_tax_model import IncomeTax
 from .income_tax_regimen_model import IncomeTaxRegimen
 from .supplier_regimen_model import SupplierRegimen
+from .gross_tax_model import GrossTax
+from .tax_model import Tax

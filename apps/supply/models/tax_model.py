@@ -3,16 +3,12 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.supply.models.withholding_model import Withholding
 
 
-
-# Create your models here.
-class AbstractTax(AbstractAudit):
-
+class Tax(AbstractAudit):
+    
     class Meta:
-        abstract = True
         app_label = "supply"
         verbose_name = "tax"
         verbose_name_plural = "taxes"
-
 
     def __str__(self):
         return "{}".format(self.default_tax_rate)
@@ -27,3 +23,6 @@ class AbstractTax(AbstractAudit):
         null=True,
         blank=True,
     )
+
+ 
+    
