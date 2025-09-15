@@ -1,1 +1,1 @@
-import apps
+from .vehicle_model import *

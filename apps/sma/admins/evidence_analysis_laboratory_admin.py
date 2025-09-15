@@ -4,12 +4,12 @@ from apps.common.utils.pdf_link_util import pdf_link
 from django.forms import Textarea
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline, TabularInline
-from apps.requirement.models.evidence_analysis_laboratory_model import (
+from apps.sma.models.evidence_analysis_laboratory_model import (
     LaboratoryAnalysisEvidence,
 )
-from apps.requirement.enums.analysis_choice_enum import AnalysisChoice
+from apps.sma.enums.analysis_choice_enum import AnalysisChoice
 
-from apps.requirement.resources.evidence_laboratory_analysis_resource import (
+from apps.sma.resources.evidence_laboratory_analysis_resource import (
     LaboratoryAnalysisEvidenceResource,
 )
 

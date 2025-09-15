@@ -57,7 +57,7 @@ class RiskAnalysis(AbstractAudit):
         on_delete=models.CASCADE,
         verbose_name="analista",
         null=True,
-        blank=False,
+        blank=True,
     )
     closing_analisis_date = models.DateField(
         verbose_name="cierre", blank=True, null=True

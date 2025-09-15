@@ -49,7 +49,7 @@ class RiskAssessment(AbstractAudit):
         on_delete=models.CASCADE,
         verbose_name="area afectada",
         null=True,
-        blank=False,
+        blank=True,
     )
     origin = models.CharField(
         verbose_name="origen",

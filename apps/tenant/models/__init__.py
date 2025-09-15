@@ -1,1 +1,1 @@
-import apps
+from .tenant_model import *

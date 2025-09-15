@@ -15,5 +15,5 @@ class SupplierRegimenInline(StackedInline):
 @admin.register(Supplier)
 class SupplierAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [SupplierResource]
-    list_display = ("name", "is_active")
+    list_display = ("name", "tax_payer","is_active")
     inlines = [SupplierRegimenInline]

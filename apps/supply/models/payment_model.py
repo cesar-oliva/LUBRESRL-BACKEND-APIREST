@@ -1,14 +1,10 @@
 # apps/supply/models/payment_model.py
-
-from datetime import timezone
 from django.db import models
-from decimal import Decimal
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.supply.models.supplier_model import Supplier
-from django.core.validators import MinLengthValidator, RegexValidator
+from .supplier_model import Supplier
 from apps.supply.enums.letter_type_choice_enum import LetterTypeChoice
 from apps.supply.enums.receipt_type_choice_enum import ReceiptTypeChoice
-from apps.supply.models.supplier_withholding_model import SupplierWithholding
+
 
 
 class Payment(AbstractAudit):
@@ -59,12 +55,18 @@ class Payment(AbstractAudit):
             w.total_tax for w in self.gross_income_withholdings.all()
         )
         self.net_amount = (self.amount or 0) - total_withholdings
-        self.save(update_fields=["net_amount"])
-
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)  # primero guardamos el pago
-        
- 
-        
-        
     
+    def save(self, *args, **kwargs):
+        # Guardar inicialmente para obtener ID si es nuevo
+        super().save(*args, **kwargs)
+
+        # Calcular net_amount
+        total_withholdings = sum(w.total_tax for w in self.gross_income_withholdings.all())
+        self.net_amount = (self.amount or 0) - total_withholdings
+
+        # Guardar solo net_amount
+        super().save(update_fields=["net_amount"])
+    
+            
+            
+        

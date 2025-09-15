@@ -5,7 +5,7 @@ from apps.sma.models.laboratory_analysis_model import LaboratoryAnalysis
 from apps.sma.resources.laboratory_analysis_resource import (
     LaboratoryAnalysisResource,
 )
-from apps.requirement.models.evidence_analysis_laboratory_model import (
+from apps.sma.models.evidence_analysis_laboratory_model import (
     LaboratoryAnalysisEvidence,
 )
 

@@ -4,13 +4,14 @@
 # python migrate.py sma --database lubresrl
 # python migrate.py sma --fake
 # python migrate.py --fake
-
-from django.core.management import call_command
-from django.conf import settings
+# migrate.py
 import os
 import sys
 import django
 import argparse
+import traceback
+from django.core.management import call_command
+from django.conf import settings
 
 # Configuración base
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,9 +24,8 @@ django.setup()
 
 def migrate(app_label=None, db_aliases=None, fake=False):
     print("✅ Django setup completado")
-    from apps.tenant.services.dynamic_db_loader_service import (
-        loadDynamicDatabases,
-    )
+
+    from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
 
     # Cargar bases dinámicas (multitenant)
     loadDynamicDatabases(force_reload=True)
@@ -46,12 +46,14 @@ def migrate(app_label=None, db_aliases=None, fake=False):
         apps_to_migrate = [app_label]
         print(f"🚀 Migrando solo la app: {app_label}")
 
+    # Lista para acumular errores reales
+    errors = []
+
     for db in dbs_to_use:
         print(f"\n=== Migrando base: '{db}' ===")
         for app in apps_to_migrate:
             print(
-                f"→ Migrando app '{app}' en base '{db}'{
-                    ' con --fake' if fake else ''}..."
+                f"→ Migrando app '{app}' en base '{db}'{' con --fake' if fake else ''}..."
             )
             try:
                 call_command(
@@ -62,11 +64,33 @@ def migrate(app_label=None, db_aliases=None, fake=False):
                     stdout=sys.stdout,
                     fake=fake,
                 )
-                print(
-                    f"✔️ Migración completada para app '{app}' en base '{db}'"
-                )
+                print(f"✔️ Migración completada para app '{app}' en base '{db}'")
             except Exception as e:
-                print(f"❌ Error migrando app '{app}' en base '{db}': {e}")
+                msg = str(e)
+                # Ignorar apps que no tienen migraciones o no están instaladas
+                if (
+                    "does not have migrations" in msg
+                    or "No installed app with label" in msg
+                ):
+                    print(f"ℹ️ App '{app}' en base '{db}' no tiene migraciones, se omite.")
+                    continue
+
+                # Guardar errores reales
+                errors.append({
+                    "db": db,
+                    "app": app,
+                    "error": traceback.format_exc()
+                })
+                print(f"❌ Error migrando app '{app}' en base '{db}': {msg}")
+
+    # Mostrar resumen final de errores
+    if errors:
+        print("\n\n=== RESUMEN DE ERRORES REALES ===")
+        for err in errors:
+            print(f"\n[Base: {err['db']}] App: {err['app']}")
+            print(err["error"])
+    else:
+        print("\n🎉 Todas las migraciones aplicadas correctamente.")
 
 
 if __name__ == "__main__":
@@ -95,3 +119,4 @@ if __name__ == "__main__":
     dbs = [args.database] if args.database else None
 
     migrate(app_label=args.app, db_aliases=dbs, fake=args.fake)
+

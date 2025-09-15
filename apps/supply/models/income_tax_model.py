@@ -1,6 +1,6 @@
 from django.db import models
-from apps.supply.models.tax_model import Tax
-from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
+from .tax_model import Tax
+from .income_tax_regimen_model import IncomeTaxRegimen
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from .withholding_model import Withholding
 
@@ -10,18 +10,6 @@ class IncomeTax(Tax):
         app_label = "supply"
         verbose_name = "income tax"
         verbose_name_plural = "income taxes"
-        constraints = [
-            models.UniqueConstraint(
-                fields=["code_regimen", "tax_condition"],
-                name="unique_regimen_condition"
-            )
-        ]
-        indexes = [
-            models.Index(
-                fields=["code_regimen", "tax_condition"],
-                name="idx_regimen_condition"
-            )
-        ]
 
     def __str__(self):
         return f"{self.code_regimen} - {self.get_tax_condition_display()}"
@@ -44,3 +32,9 @@ class IncomeTax(Tax):
         default=0.00,
         verbose_name="monto no sujeto"
     )
+
+    @property
+    def is_active(self):
+        from django.utils.timezone import now
+        today = now().date()
+        return (self.start_date <= today) and (self.valid_until is None or today <= self.valid_until)

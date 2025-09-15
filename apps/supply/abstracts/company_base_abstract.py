@@ -5,6 +5,7 @@ from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from django.core.validators import MinValueValidator, MaxValueValidator
+from apps.supply.enums.taxpayer_type_choice_enum import TaxPayerTypeChoice
 
 
 # Create your models here.
@@ -37,6 +38,12 @@ class AbstractCompany(AbstractAudit):
         default=TaxConditionChoice.REGISTERED,
         blank=True,
         null=True,
+    )
+    tax_payer = models.CharField(
+        max_length=2,
+        verbose_name="Tipo de convenio",
+        choices=TaxPayerTypeChoice.choices,
+        default=TaxPayerTypeChoice.LOCAL_AGREEMENT,
     )
     name = models.CharField(
         max_length=190, blank=False, null=False, verbose_name="nombre"

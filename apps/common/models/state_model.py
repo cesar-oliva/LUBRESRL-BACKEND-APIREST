@@ -22,7 +22,7 @@ class State(AbstractAudit):
         null=True
     )
     name = models.CharField(
-        verbose_name="nombre", max_length=40, blank=True, null=True
+        verbose_name="nombre", max_length=70, blank=True, null=True
     )
     full_name = models.CharField(
         verbose_name="nombre completo", max_length=100, blank=True, null=True

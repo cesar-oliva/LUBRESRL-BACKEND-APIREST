@@ -1,12 +1,11 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.utils.media_path_builder_util import MediaPathBuilder
-from apps.requirement.enums.approval_choice_enum import ApprovalChoice
+from apps.common.enums.approval_choice_enum import ApprovalChoice
 from apps.supply.models.supplier_model import Supplier
 from django.core.exceptions import ValidationError
 from django.utils import timezone
 from datetime import timedelta
-
 
 class AbstractEvidence(AbstractAudit):
 

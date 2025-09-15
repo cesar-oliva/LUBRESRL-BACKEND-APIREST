@@ -25,5 +25,9 @@ class Withholding(AbstractAudit):
         blank=True,
     )
 
- 
+    @property
+    def is_active(self):
+        from django.utils.timezone import now
+        today = now().date()
+        return (self.start_date <= today) and (self.valid_until is None or today <= self.valid_until)
     

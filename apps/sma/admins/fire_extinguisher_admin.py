@@ -6,7 +6,7 @@ from apps.sma.enums.extinguisher_choice_enum import FireExtinguisherChoice
 from apps.sma.resources.fire_extinguisher_resource import (
     FireExtinguisherResource,
 )
-from apps.requirement.models.evidence_fire_extinguisher_model import (
+from apps.sma.models.evidence_fire_extinguisher_model import (
     FireExtinguisherEvidence,
 )
 from django.utils.html import format_html

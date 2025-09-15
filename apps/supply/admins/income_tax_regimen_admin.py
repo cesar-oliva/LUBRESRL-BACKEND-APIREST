@@ -9,7 +9,7 @@ from unfold.admin import (ModelAdmin, StackedInline)
 class IncomeTaxInline(StackedInline):
     model = IncomeTax
     extra = 0
-    fields = ("id", "code_regimen", "tax_condition","default_tax_rate","start_date","valid_until","amount_not_subject")
+    fields = ("code_regimen", "tax_condition","default_tax_rate","start_date","valid_until","amount_not_subject")
 
 @admin.register(IncomeTaxRegimen)
 class IncomeTaxRegimenAdmin(ImportExportModelAdmin, ModelAdmin):

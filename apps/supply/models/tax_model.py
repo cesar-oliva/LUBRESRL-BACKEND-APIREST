@@ -1,6 +1,6 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.supply.models.withholding_model import Withholding
+from .withholding_model import Withholding
 
 
 class Tax(AbstractAudit):
@@ -24,5 +24,9 @@ class Tax(AbstractAudit):
         blank=True,
     )
 
- 
+    @property
+    def is_active(self):
+        from django.utils.timezone import now
+        today = now().date()
+        return (self.start_date <= today) and (self.valid_until is None or today <= self.valid_until)
     

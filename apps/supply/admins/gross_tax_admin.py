@@ -8,4 +8,4 @@ from unfold.admin import ModelAdmin
 @admin.register(GrossTax)
 class GrossTaxAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [GrossTaxResource]
-    list_display = ("id","withholding","supplier","tax_payer","start_date","valid_until")
+    list_display = ("id","withholding","supplier","start_date","valid_until")

@@ -1,8 +1,8 @@
 from django.db import models
-from apps.common.abstracts.document_base_abstract import AbstractDocument
+from apps.common.abstracts.audit_base_abstract import AbstractAudit
 
 
-class LaboratoryAnalysis(AbstractDocument):
+class LaboratoryAnalysis(AbstractAudit):
     def __str__(self):
         return f"{self.description}"
 

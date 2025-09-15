@@ -1,1 +1,10 @@
-import apps
+from .absence_type_model import *
+from .contract_model import *
+from .employee_model import *
+from .employment_agreement_model import *
+from .medical_absence_model import *
+from .social_security_model import *
+from .type_of_contract_model import *
+from .vacation_summary_model import *
+from .vacation_trip_model import *
+from .work_calendar_model import *

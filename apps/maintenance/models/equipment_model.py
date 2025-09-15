@@ -1,9 +1,9 @@
 from django.db import models
-from apps.common.abstracts.asset_base_abstract import AbstractAsset  
+from apps.common.abstracts.audit_base_abstract import AbstractAudit 
 from apps.maintenance.enums.equipment_status_enum import StatusChoice
 from apps.maintenance.enums.equipment_criticality_enum import CriticalityChoice
 
-class Equipment(AbstractAsset):
+class Equipment(AbstractAudit):
     class Meta:
         app_label = "maintenance"
         verbose_name = "equipment"

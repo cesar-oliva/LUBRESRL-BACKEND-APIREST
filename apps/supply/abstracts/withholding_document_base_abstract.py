@@ -1,5 +1,4 @@
 from django.db import models
-from decimal import Decimal
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.supply.models.payment_model import Payment
 from apps.supply.models.withholding_model import Withholding
@@ -14,12 +13,17 @@ class AbstractWithholdingDocument(AbstractAudit):
         return str(self.number)
 
     
+    payment = models.ForeignKey(
+        Payment,
+        on_delete=models.CASCADE,
+        related_name='%(class)s_payments',
+        null=True, blank=True
+    )
+    
     withholding = models.OneToOneField(
         Withholding,
         on_delete=models.CASCADE,
         related_name='%(class)s_withholdings',
-        primary_key=True,
-        default=1 
     )
     
     original_certificate_number = models.CharField(
@@ -27,13 +31,6 @@ class AbstractWithholdingDocument(AbstractAudit):
         verbose_name="certificado original",
         blank=True,
         null=True
-    )
-    
-    payment = models.ForeignKey(
-        Payment,
-        on_delete=models.CASCADE,
-        related_name='%(class)s_payments',
-        null=True, blank=True
     )
 
     applied_tax_rate = models.DecimalField(

@@ -1,6 +1,6 @@
 from django.db import models
 from apps.sma.models.fire_extinguisher_model import FireExtinguisher
-from apps.requirement.abstracts.evidence_abstract import AbstractEvidence
+from apps.sma.abstracts.evidence_abstract import AbstractEvidence
 
 
 class FireExtinguisherEvidence(AbstractEvidence):

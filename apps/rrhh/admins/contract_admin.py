@@ -1,9 +1,9 @@
 from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from unfold.admin import ModelAdmin, StackedInline
-from apps.enterprise.models.workstation_rotation_model import (
-    WorkstationRotation,
-)
+# from apps.enterprise.models.workstation_rotation_model import (
+#     WorkstationRotation,
+# )
 from apps.rrhh.resources.contract_resource import ContractResource
 from apps.rrhh.admins.mixins_admin import (
     ContractAdminMixin,
@@ -15,10 +15,10 @@ from apps.rrhh.services.contract_service import ContractService
 from apps.rrhh.models.contract_model import Contract
 
 
-class WorkstationRotationInlineContract(StackedInline):
-    model = WorkstationRotation
-    extra = 0
-    fk_name = "contract"
+# class WorkstationRotationInlineContract(StackedInline):
+#     model = WorkstationRotation
+#     extra = 0
+#     fk_name = "contract"
 
 
 @admin.register(Contract)
@@ -26,7 +26,7 @@ class ContractAdmin(
     ImportExportModelAdmin, ModelAdmin, ContractAdminMixin, PersonAdminMixin
 ):
     resource_classes = [ContractResource]
-    inlines = [WorkstationRotationInlineContract]
+    # inlines = [WorkstationRotationInlineContract]
     list_display = (
         "number_file",
         "type_contract",

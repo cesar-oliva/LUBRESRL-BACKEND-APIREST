@@ -1,5 +1,5 @@
 from import_export import resources, fields
-from apps.requirement.models.evidence_analysis_laboratory_model import (
+from apps.sma.models.evidence_analysis_laboratory_model import (
     LaboratoryAnalysisEvidence,
 )
 

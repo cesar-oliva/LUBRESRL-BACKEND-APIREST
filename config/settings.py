@@ -96,13 +96,13 @@ LOCAL_APPS = [
     "apps.tenant",
     "apps.common",
     "apps.enterprise",
-    "apps.delivery",
     "apps.rrhh",
-    "apps.training",
-    "apps.sma",
     "apps.supply",
+    "apps.sma",
     "apps.requirement",
+    "apps.training",
     "apps.maintenance",
+    "apps.delivery",
 ]
 
 # Combinar todas las aplicaciones

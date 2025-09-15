@@ -1,0 +1,148 @@
+@startuml lubresrl  
+
+' Clases abstractas
+
+abstract class AbstractAudit {
+  +id : UUID
+  +created_at : DateTime
+  +updated_at : DateTime
+  ' Campos comunes de auditoría
+}
+
+abstract class AbstractCompany {
+  +document_type : int
+  +document_number : string
+  +tax_condition : int
+  +name : string
+  +street : string
+  +number : int
+  +town : Town
+  +website : string
+  +phone : string
+  +email : string
+  +contact_person : string
+  +suspended_subjects : int
+  ' Representa una empresa base para Supplier y otras
+}
+
+abstract class AbstractWithholdingDocument {
+  +withholding : Withholding
+  +original_certificate_number : string
+  +payment : Payment
+  +supplier : Supplier [optional]
+  +applied_tax_rate : decimal
+  +total_tax : decimal
+  ' Base para documentos de retención vinculados a pagos y proveedores
+}
+
+' Clases concretas
+
+class Supplier {
+  +document_type : int
+  +document_number : string
+  +tax_condition : int
+  +name : string
+  +street : string
+  +number : int
+  +town : Town
+  +website : string
+  +phone : string
+  +email : string
+  +contact_person : string
+  +suspended_subjects : int
+}
+
+class Withholding {
+  +tax_code : int
+  +name : string
+  +default_tax_rate : decimal
+  +start_date : date
+  +valid_until : date
+}
+
+class Tax {
+  +withholding : Withholding
+  +default_tax_rate : decimal
+  +start_date : date
+  +valid_until : date
+}
+
+class GrossTax {
+  +supplier : Supplier
+  +default_tax_rate : decimal
+  +start_date : date
+  +valid_until : date
+}
+
+class IncomeTax {
+  +code_regimen : IncomeTaxRegimen
+  +tax_condition : int
+  +amount_not_subject : decimal
+}
+
+class IncomeTaxRegimen {
+  +code_regimen : string
+  +description : string
+}
+
+class SupplierWithholding {
+  +supplier : Supplier
+  +withholding : Withholding
+}
+
+class SupplierRegimen {
+  +supplier : Supplier
+  +income_tax_regimen : IncomeTaxRegimen
+}
+
+class Payment {
+  +supplier : Supplier
+  +issue_date : date
+  +voucher_number : string
+  +receipt_type : int
+  +letter_type : string
+  +code_place_of_issue : int
+  +amount : decimal
+  +taxable_base : decimal
+  +net_amount : decimal
+  +payment_method : string
+  +is_processed : bool
+}
+
+class TaxExemption {
+  +supplier_withholding : SupplierWithholding
+  +exclusion_percentage : decimal
+  +exclusion_start_date : date
+  +exclusion_expiration_date : date
+}
+
+' Relaciones con acciones como comentarios
+
+AbstractCompany <|-- Supplier
+
+AbstractAudit <|-- Tax
+Tax <|-- GrossTax
+Tax <|-- IncomeTax
+
+Supplier "1" <-- "many" GrossTax : "posee tasas de impuesto bruto"
+Supplier "1" -- "many" SupplierWithholding : "asigna retenciones a"
+Withholding "1" -- "many" SupplierWithholding : "se aplica a proveedores"
+
+Supplier "1" -- "many" SupplierRegimen : "asigna regímenes a"
+IncomeTaxRegimen "1" -- "many" SupplierRegimen : "describe regímenes de"
+
+Supplier "1" -- "many" Payment : "registra pagos de"
+
+Payment "1" -- "many" AbstractWithholdingDocument : "documenta retenciones en"
+
+Withholding "1" -- "many" Tax : "define impuestos para"
+
+SupplierWithholding "1" -- "many" TaxExemption : "aplica exclusiones a"
+
+IncomeTaxRegimen "1" -- "many" IncomeTax : "regula impuestos de"
+
+' Relación directa opcional para acelerar consultas (opcional)
+AbstractWithholdingDocument --> Supplier : "relaciona con proveedor"
+
+@enduml
+

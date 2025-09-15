@@ -1,5 +1,5 @@
 from django.db import models
-from apps.requirement.abstracts.evidence_abstract import AbstractEvidence
+from apps.sma.abstracts.evidence_abstract import AbstractEvidence
 from apps.sma.models.laboratory_analysis_model import LaboratoryAnalysis
 
 
