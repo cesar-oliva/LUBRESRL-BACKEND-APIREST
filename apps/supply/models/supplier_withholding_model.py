@@ -14,7 +14,7 @@ class SupplierWithholding(AbstractAudit):
         unique_together = ("supplier", "withholding", "tax")
 
     def __str__(self):
-        return f"{self.supplier} - {self.withholding.name})"
+        return f"{self.supplier} - {self.withholding.name}"
     
     supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor")
     withholding = models.ForeignKey(Withholding, on_delete=models.CASCADE, verbose_name="retención")

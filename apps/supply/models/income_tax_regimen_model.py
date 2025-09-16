@@ -10,7 +10,8 @@ class IncomeTaxRegimen(AbstractAudit):
         verbose_name_plural = " income tax regimens"
 
     def __str__(self):
-        return self.description
+        return f"{self.code_regimen} - {self.description}"
+    
     
     withholding = models.ForeignKey(Withholding, on_delete=models.CASCADE, related_name="withholding", verbose_name="retención")
     resolution = models.CharField(max_length=50, verbose_name="resolución",blank=False, null=True)

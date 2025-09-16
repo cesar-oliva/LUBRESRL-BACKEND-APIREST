@@ -6,4 +6,5 @@ class IncomeTaxRegimenResource(resources.ModelResource):
 
     class Meta:
         model = IncomeTaxRegimen
+        import_id_fields = ["code_regimen"]
 
