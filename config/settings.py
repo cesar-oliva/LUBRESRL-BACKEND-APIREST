@@ -355,20 +355,6 @@ UNFOLD = {
                         "link": reverse_lazy("admin:index"),
                         "permission": lambda request: request.user.is_superuser,
                     },
-                    {
-                        "title": _("Unidad de Negocio"),
-                        "icon": "corporate_fare",
-                        "link": reverse_lazy(
-                            "admin:enterprise_businessunit_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Departamento"),
-                        "icon": "domain_add",
-                        "link": reverse_lazy(
-                            "admin:enterprise_department_changelist"
-                        ),
-                    },
                 ],
             },
             {
@@ -485,14 +471,14 @@ UNFOLD = {
                         "title": _("Evidencia Matafuegos"),
                         "icon": "assured_workload",
                         "link": reverse_lazy(
-                            "admin:requirement_fireextinguisherevidence_changelist"
+                            "admin:sma_fireextinguisherevidence_changelist"
                         ),
                     },
                     {
                         "title": _("Evidencia analisis"),
                         "icon": "assured_workload",
                         "link": reverse_lazy(
-                            "admin:requirement_laboratoryanalysisevidence_changelist"
+                            "admin:sma_laboratoryanalysisevidence_changelist"
                         ),
                     },
                 ],

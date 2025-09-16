@@ -31,5 +31,5 @@ class LaboratoryAnalysisEvidenceInline(StackedInline):
 @admin.register(LaboratoryAnalysis)
 class LaboratoryAnalysisAdmin(ImportExportModelAdmin, ModelAdmin):
     resource_classes = [LaboratoryAnalysisResource]
-    list_display = ("id", "description", "requirement_regulatory")
+    list_display = ("id", "description")
     inlines = [LaboratoryAnalysisEvidenceInline]
