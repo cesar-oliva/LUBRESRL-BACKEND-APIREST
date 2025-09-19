@@ -69,8 +69,8 @@ class SupplierFileViewSet(viewsets.ModelViewSet):
             content_type="application/json"
         )
     
-    @action(detail=False, methods=["get"], url_path="search-by-cuil/(?P<cuil>[^/]+)")
-    def search_by_cuil(self, request, cuil=None):
+    @action(detail=False, methods=["get"], url_path="search-by-cuit/(?P<cuit>[^/]+)")
+    def search_by_cuit(self, request, cuit=None):
         """
         Busca dentro del JSON del mes más reciente o de un mes específico.
         """
@@ -88,10 +88,10 @@ class SupplierFileViewSet(viewsets.ModelViewSet):
                 continue
             with open(json_file_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                matches = [r for r in data if r.get("CUIT") == cuil]
+                matches = [r for r in data if r.get("CUIT") == cuit]
                 results.extend(matches)
 
         if not results:
-            return Response({"detail": "CUIL no encontrado"}, status=status.HTTP_404_NOT_FOUND)
+            return Response({"detail": "CUIT no encontrado"}, status=status.HTTP_404_NOT_FOUND)
 
         return Response(results, status=status.HTTP_200_OK)

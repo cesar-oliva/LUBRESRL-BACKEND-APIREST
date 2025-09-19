@@ -20,10 +20,6 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def get_all_vacation_Summary():
-    """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
-    return VacationSummaryRepository.get_all()
-
 
 def get_current_period():
     """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
@@ -49,6 +45,12 @@ class VacationSummaryCalculator(ABC):
 
 
 class VacationSummaryService(VacationSummaryCalculator):
+
+
+    @staticmethod
+    def get_all_vacation_Summary():
+        """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
+        return VacationSummaryRepository.get_all()
 
     @staticmethod
     def update_vacation_summaries_period():

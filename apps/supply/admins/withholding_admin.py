@@ -6,7 +6,7 @@ from unfold.admin import ModelAdmin
 
 @admin.register(Withholding)
 class WithholdingAdmin(ImportExportModelAdmin, ModelAdmin):
-    list_display = ("tax_code","name", "default_tax_rate","start_date","valid_until","is_active")
+    list_display = ("tax_code","name", "default_tax_rate","is_active")
 
 
     

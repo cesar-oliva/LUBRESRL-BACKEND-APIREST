@@ -6,7 +6,7 @@ from apps.rrhh.tests.acceptance.factories.contract_factory import (
 from apps.rrhh.tests.acceptance.factories.type_contract_factory import (
     TypeOfContractFactory,
 )
-from apps.rrhh.services.vacationCalculatorService import (
+from apps.rrhh.services.vacation_calculator_service import (
     StandardVacationCalculator,
 )
 from apps.rrhh.models.contract_model import Contract
@@ -19,8 +19,8 @@ def step_given_contract_initial(context, fecha_inicio, is_active):
     start_date = datetime.strptime(fecha_inicio, "%Y-%m-%d").date()
     Contract.objects.filter(
         start_date=start_date
-    ).delete()  # 🔥 Limpiar antes de crear
-    type_contract = TypeOfContractFactory()  # 👈 Crear tipo de contrato válido
+    ).delete()  
+    type_contract = TypeOfContractFactory() 
     contract = ContractFactory(
         start_date=start_date, type_contract=type_contract
     )

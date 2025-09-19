@@ -29,5 +29,22 @@ class Supplier(AbstractCompany):
         through='supply.SupplierRegimen',
         related_name='%(class)s_regimens',
     )
-    
+
+    def get_withholding_tax_rates(self):
+        """
+        Devuelve un diccionario con las retenciones y sus alícuotas (porcentajes)
+        asociados a este proveedor.
+        """
+        retenciones = self.supplierwithholding_set.select_related("withholding", "tax")
+
+        resultado = []
+        for sw in retenciones:
+            resultado.append({
+                "withholding": sw.withholding.name,
+                "default_tax_rate": sw.tax.default_tax_rate if sw.tax else None,
+                "valid_until": sw.tax.valid_until if sw.tax else None, 
+            })
+
+        return resultado
+        
    

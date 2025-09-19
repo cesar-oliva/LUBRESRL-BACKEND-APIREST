@@ -1,6 +1,6 @@
 from django.db import models
 
 class TaxPayerTypeChoice(models.TextChoices):
-    LOCAL_AGREEMENT = "CL", "Convenio Local"
-    MULTILATERAL_AGREEMENT = "CM", "Convenio Multilateral"
+    LOCAL_AGREEMENT = "cl", "Convenio Local"
+    MULTILATERAL_AGREEMENT = "cm", "Convenio Multilateral"
 
