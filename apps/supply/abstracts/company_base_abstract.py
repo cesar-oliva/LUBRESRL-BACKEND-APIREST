@@ -17,7 +17,7 @@ class AbstractCompany(AbstractAudit):
         verbose_name = "company"
         verbose_name_plural = "companies"
         ordering = [
-            "cuit",
+            "document_number",
         ]
 
     def __str__(self):

@@ -18,7 +18,12 @@ class Payment(AbstractAudit):
     def __str__(self):
         return f"Pago {self.id} - {self.supplier.name}"
 
-    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, related_name="payments")
+    supplier = models.ForeignKey(
+        Supplier,
+        on_delete=models.CASCADE,
+        to_field="document_number",  
+        related_name="payments"
+    )
     issue_date = models.DateField(verbose_name="fecha de emisión", null=True, blank=True)
     voucher_number = models.CharField(
         max_length=16,
@@ -40,7 +45,7 @@ class Payment(AbstractAudit):
         blank=True
     )
 
-    code_place_of_issue = models.IntegerField(default=0, verbose_name="lugar de emisión")
+    place_of_issue = models.IntegerField(default=0, verbose_name="lugar de emisión")
     amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="monto total", null=True, blank=True)
     taxable_base = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="base imponible", null=True, blank=True)
     net_amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="importe neto", null=True, blank=True, editable=False )
