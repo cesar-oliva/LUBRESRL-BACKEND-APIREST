@@ -89,5 +89,5 @@ def process_uploaded_supplier_file_to_json(raw: bytes, uploaded_file):
         "encoding": "utf-8",
         "txt_file": txt_path,
         "json_file": json_path,
-        "records": records[:5],  # primeros 5 registros para debug
+        "records": records,  # primeros 5 registros para debug
     }

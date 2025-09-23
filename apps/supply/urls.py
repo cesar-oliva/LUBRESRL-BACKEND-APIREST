@@ -1,3 +1,4 @@
+from . import views
 from django.urls import path, include
 from rest_framework import routers
 from apps.supply.views.supplier_view import SupplierViewSet
@@ -15,6 +16,8 @@ from apps.supply.views.supplier_choice_option_views import SupplierChoicesViewSe
 
 
 router = routers.DefaultRouter()
+
+
 router.register(r"suppliers", SupplierViewSet, basename="supplier")
 router.register(r"document-types", DocumentTypeViewSet, basename="document-types")
 router.register(r"tax-condition", TaxConditionViewSet, basename="tax-condition")
@@ -29,4 +32,7 @@ router.register(r"tax-regimen", IncomeTaxRegimenViewSet, basename="tax-regimen")
 router.register(r'supplier-options', SupplierChoicesViewSet, basename='supplier-choices')
 
 
-urlpatterns = [path("", include(router.urls))]
+urlpatterns = [
+    path("", include(router.urls)),
+]
+

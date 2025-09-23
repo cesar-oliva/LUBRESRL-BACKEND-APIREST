@@ -1,5 +1,4 @@
 from .gross_income_tax_withholding_model import *
-from .gross_tax_model import *
 from .income_tax_model import *
 from .income_tax_regimen_model import *
 from .income_tax_withholding_model import *
@@ -9,5 +8,4 @@ from .supplier_model import *
 from .supplier_regimen_model import *
 from .supplier_withholding_model import *
 from .tax_exemption_model import *
-from .tax_model import *
 from .withholding_model import *

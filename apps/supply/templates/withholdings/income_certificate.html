@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Certificado de Retención</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS adicional -->
+    <link
+      href="file:///C:/Projects/rest-lubresrl-develop/apps/supply/static/css/report.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="mb-3">
+      <div class="d-flex align-items-center justify-content-center gap-3">
+        <div class="logo-placeholder">
+          <img
+            src="file:///C:/Projects/rest-lubresrl-develop/apps/supply/static/assets/jpg/afip.jpg"
+            alt="Logo AFIP"
+            class="logo-afip img-fluid"
+          />
+        </div>
+        <div class="titulo-sicore text-center">
+          <h1 class="titulo-principal m-0">SICORE - Sistema de Control</h1>
+          <h1 class="titulo-secundario m-0">de Retenciones</h1>
+        </div>
+      </div>
+
+      <div class="meta text-end mt-2">
+        <div class="meta-line">
+          <strong>Certificado N°: </strong><span class="cert-number">{{certificate.voucher_number}}</span>
+        </div>
+        <div class="meta-line"><strong>Fecha: </strong> <span>{{certificate.issue_date}}</span></div>
+      </div>
+    </header>
+
+    <section class="section no-break">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="field-label">A. - Datos del Agente de Retención</div>
+          <div class="mt-2">
+            <div class="meta-line">
+              <strong>Apellido y Nombre o Denominación:</strong> {{agent.name}}
+            </div>
+            <div class="meta-line"><strong>C.U.I.T. N°:</strong> {{agent.document_number}}</div>
+            <div class="meta-line">
+              <strong>Domicilio:</strong> Calle: {{agent.address.street}} Nro: {{agent.address.number}} - Localidad: {{agent.address.locality}} -
+              Provincia: {{agent.town.name}} - C.P.: {{agent.town.code}}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="field-label">B. - Datos del Sujeto Retenido</div>
+          <div class="mt-2">
+            <div class="meta-line">
+              <strong>Apellido y Nombre o Denominación:</strong> {{subject.name}} 
+            </div>
+            <div class="meta-line"><strong>C.U.I.T. N°:</strong> {{subject.document_number}}</div>
+            <div class="meta-line">
+              <strong>Domicilio:</strong> {{subject.address.street}} Nro: {{subject.address.number}} - Localidad: {{subject.town.name}} -
+              Provincia: {{subject.town.city.name}} - C.P.: {{subject.towncode}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section no-break mt-3">
+        <div class="field-label">C. - Datos de la Retención Practicada</div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold"><strong>Impuesto:</strong></div>
+          <div class="col-8">{{ withholding.tax_name }}</div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold"><strong>Régimen:</strong></div>
+          <div class="col-8">{{ withholding.regime }}</div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold">
+            <strong>Comprobante que origina la Retención:</strong>
+          </div>
+          <div class="col-8">{{ withholding.origin_doc }}</div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold"><strong>Monto del Comprobante:</strong></div>
+          <div class="col-8">$ {{ withholding.document_amount }}</div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold"><strong>Monto de la Retención:</strong></div>
+          <div class="col-8">$ {{ withholding.total_tax }}</div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="meta-line col-4 fw-bold"><strong>Imposibilidad de Retención:</strong></div>
+          <div class="col-8">{{ withholding.impossible }}</div>
+        </div>
+      </section>
+
+      <p class="small mt-3">
+        <img
+          src="file:///C:/Projects/rest-lubresrl-develop/apps/supply/static/assets/jpg/firma.jpg"
+          alt="firma"
+          class="firma img-fluid"
+        />
+      </p>
+
+      <div class="signature-block mt-4">
+        <div class="mx-auto"></div>
+        <div class="meta-line"><strong>Firma del Agente de Retención</strong></div>
+
+        <div class="d-flex mt-2 gap-4">
+          <div class="meta-line"><strong>Aclaración: </strong>C.P.N. Verónica Tan Jun</div>
+          <div class="meta-line"><strong>Cargo:</strong> Contadora</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center small mt-3">
+      Declaro que los datos consignados en este Formulario son correctos y completos y que he
+      confeccionado la presente utilizando la aplicación (software) entregada y aprobada por la AFIP
+      sin omitir ni falsear dato alguno que deba contener, siendo fiel expresión de la verdad.
+    </footer>
+
+    <!-- Bootstrap JS (opcional, solo si necesitas componentes interactivos) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

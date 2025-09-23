@@ -1,5 +1,8 @@
+import calendar
 import json
 from django.conf import settings
+import datetime
+from decimal import Decimal
 from rest_framework.decorators import action
 from rest_framework import viewsets, status
 from rest_framework.response import Response
@@ -9,6 +12,10 @@ from apps.supply.models.supplier_file_model import SupplierFile
 from apps.supply.serializers.supplier_file_serializer import SupplierFileSerializer
 from apps.supply.services.process_uploaded_supplier_service import process_uploaded_supplier_file_to_json
 import os
+from apps.supply.models.withholding_model import Withholding
+from apps.supply.models.supplier_withholding_model import SupplierWithholding
+from apps.supply.models.supplier_model import Supplier
+from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 
 class SupplierFileViewSet(viewsets.ModelViewSet):
     queryset = SupplierFile.objects.all().order_by("-uploaded_at")
@@ -28,6 +35,8 @@ class SupplierFileViewSet(viewsets.ModelViewSet):
             raw = uploaded_file.read()
             result = process_uploaded_supplier_file_to_json(raw, uploaded_file)
 
+            print(f"Total registros en JSON: {len(result['records'])}")
+
             # Guardamos en DB solo la referencia, no el archivo original
             record = SupplierFile.objects.create(
                 file=f"documents/supply/{result['txt_file'].split('supply/')[-1]}"
@@ -36,8 +45,15 @@ class SupplierFileViewSet(viewsets.ModelViewSet):
             record.processing_log = f"Filas: {result.get('rows')} | Encoding: {result.get('encoding')}"
             record.save()
 
+            # # Actualizamos retención 924 sin ensuciar el view
+            withholding_updates = update_supplier_withholding_924(result.get("records", []))
+
             return Response(
-                {"detail": "Archivo procesado", "result": result},
+                {
+                    "detail": "Archivo procesado y tasas actualizadas",
+                    "result": result,
+                    "withholding_updates": withholding_updates
+                },
                 status=status.HTTP_201_CREATED
             )
 
@@ -95,3 +111,49 @@ class SupplierFileViewSet(viewsets.ModelViewSet):
             return Response({"detail": "CUIT no encontrado"}, status=status.HTTP_404_NOT_FOUND)
 
         return Response(results, status=status.HTTP_200_OK)
+    
+
+def update_supplier_withholding_924(records: list) -> dict:
+    """
+    Actualiza o crea registros de SupplierWithholding (retención 924) según los datos del JSON.
+    :param records: lista de dicts con datos de cada proveedor
+    :return: dict con cantidad de registros actualizados y creados
+    """
+    try:
+        gross_income_wh = Withholding.objects.get(pk=924)
+    except Withholding.DoesNotExist:
+        return {"updated": 0, "created": 0}
+
+    updated_count, created_count = 0, 0
+
+    for supplier in Supplier.objects.all():
+        # Buscar el proveedor en el JSON
+        match = next((r for r in records if r.get("CUIT") == str(supplier.document_number)), None)
+        if not match:
+            print(f"No se encontró match para {supplier.document_number}")
+            continue
+
+        rate = Decimal(match.get("PORCENTAJE", "0").replace(",", "."))
+        start_date = datetime.date.today().replace(day=1)
+        last_day = calendar.monthrange(datetime.date.today().year, datetime.date.today().month)[1]
+        valid_until = datetime.date.today().replace(day=last_day)
+        print(f"Procesando {supplier.document_number}: tasa {rate}, desde {start_date} hasta {valid_until}")
+        obj, was_created = SupplierWithholding.objects.update_or_create(
+            supplier=supplier,
+            withholding=gross_income_wh,
+            income_tax_regimen=IncomeTaxRegimen.objects.get(pk='00'),
+            defaults={
+                "default_tax_rate": rate,
+                "start_date": start_date,
+                "valid_until": valid_until,
+            }
+        )
+
+        if was_created:
+            created_count += 1
+            print(f"Creado SupplierWithholding para {supplier.document_number}")
+        else:
+            updated_count += 1
+            print(f"Actualizado SupplierWithholding para {supplier.document_number}")
+
+    return {"updated": updated_count, "created": created_count}

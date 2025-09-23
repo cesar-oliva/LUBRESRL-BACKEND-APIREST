@@ -28,6 +28,7 @@ htmlcov/
 .hypothesis/
 env/
 venv/
+.lubre/
 ENV/
 env.bak/
 venv.bak/

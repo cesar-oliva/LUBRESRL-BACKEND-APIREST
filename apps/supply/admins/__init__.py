@@ -1,5 +1,4 @@
 from .gross_income_tax_withholding_admin import *
-from .gross_tax_admin import *
 from .income_tax_admin import *
 from .income_tax_regimen_admin import *
 from .income_tax_withholding_admin import *
