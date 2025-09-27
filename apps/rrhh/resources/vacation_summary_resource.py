@@ -13,6 +13,7 @@ class VacationSummaryResource(resources.ModelResource):
     class Meta:
         model = VacationSummary
         fields = (
+            "id",
             "contract",
             "full_name",
             "period",
@@ -21,6 +22,8 @@ class VacationSummaryResource(resources.ModelResource):
             "total_requested_days",
             "total_remaining_days",
         )
+        export_order = fields  # mantiene el orden
+        
 
     def get_full_name(self, obj):
         return Formatter.title_case(obj.contract.employee.get_full_name())

@@ -7,7 +7,9 @@ from apps.supply.models.supplier_model import Supplier
 from apps.supply.serializers.supplier_serializer import SupplierSerializer
 
 class SupplierViewSet(viewsets.ModelViewSet):
-    queryset = Supplier.objects.all().order_by('name')
+    queryset = Supplier.objects.all().prefetch_related(
+        "addresses__town__city__state__country"
+    ).order_by('name')
     serializer_class = SupplierSerializer
     lookup_field = 'document_number'
     pagination_class = LimitOffsetPagination
@@ -33,7 +35,7 @@ class SupplierViewSet(viewsets.ModelViewSet):
         if not town_id:
             return Response({"error": "town_id is required"}, status=status.HTTP_400_BAD_REQUEST)
         
-        suppliers = self.get_queryset().filter(town_id=town_id)
+        suppliers = self.get_queryset().filter(addresses__town_id=town_id)
         serializer = self.get_serializer(suppliers, many=True)
         return Response(serializer.data)
 

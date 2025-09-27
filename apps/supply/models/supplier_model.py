@@ -1,6 +1,7 @@
 from django.db import models
 from apps.supply.abstracts.company_base_abstract import AbstractCompany
 from .income_tax_regimen_model import IncomeTaxRegimen
+from apps.common.models.address_model import Address
 from .withholding_model import Withholding
 
 
@@ -17,6 +18,11 @@ class Supplier(AbstractCompany):
     def __str__(self):
         return f"{self.name}"
     
+    addresses = models.ManyToManyField(
+        Address,
+        through="supply.SupplierAddress",
+        related_name="supplier_addresses",
+    )
     
     withholdings = models.ManyToManyField(
         Withholding,

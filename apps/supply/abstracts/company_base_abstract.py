@@ -1,6 +1,7 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.town_model import Town
+from apps.common.models.address_model import Address
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
@@ -48,18 +49,10 @@ class AbstractCompany(AbstractAudit):
     name = models.CharField(
         max_length=190, blank=False, null=False, verbose_name="nombre"
     )
-    street = models.CharField(
-        max_length=40, blank=False, null=False, verbose_name="dirección"
-    )
-    number = models.IntegerField(
-        default=0, blank=True, null=True, verbose_name="número"
-    )
-    town = models.ForeignKey(
-        Town,
-        on_delete=models.CASCADE,
-        verbose_name="localidad",
-        blank=True,
-        null=True,
+    addresses = models.ManyToManyField(
+        Address,
+        through="CompanyAddress",   # tabla intermedia
+        related_name="%(class)s_addresses"
     )
     website = models.URLField(verbose_name="website", blank=True, null=True)
     phone = models.CharField(

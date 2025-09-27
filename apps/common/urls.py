@@ -4,11 +4,15 @@ from apps.common.views.address_view import AddressViewSet
 from rest_framework import routers
 from apps.common.views.swagger_view import schema_view
 from apps.common.views.town_list_view import TownViewSet
+from apps.common.views.street_choice_views import StreetChoicesViewSet
+from apps.common.views.address_choice_views import AddressChoicesViewSet
 
 router = routers.DefaultRouter()
 router.register(r"gender", GenderViewSet)
 router.register(r"address", AddressViewSet)
 router.register(r"towns", TownViewSet)
+router.register(r'street-options', StreetChoicesViewSet, basename='street-choices')
+router.register(r'address-options', AddressChoicesViewSet, basename='address-choices')
 
 urlpatterns = [
     path("", include(router.urls)),

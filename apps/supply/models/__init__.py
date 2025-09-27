@@ -9,3 +9,4 @@ from .supplier_regimen_model import *
 from .supplier_withholding_model import *
 from .tax_exemption_model import *
 from .withholding_model import *
+from .supplier_address_model import *

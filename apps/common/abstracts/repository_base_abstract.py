@@ -1,47 +1,23 @@
-from abc import ABCMeta
 from abc import ABC, abstractmethod
-from apps.common.abstracts.audit_base_abstract import AbstractAudit
+from typing import Generic, TypeVar
 
+T = TypeVar("T")  # Tipo genérico para el modelo
 
-class CustomMeta(ABCMeta, type(AbstractAudit)):
-    pass
-
-
-class AbstractRepositoryInterface(AbstractAudit, ABC, metaclass=CustomMeta):
-    class Meta:
-        abstract = True
-        app_label = "common"
-        verbose_name = "repository"
-        verbose_name_plural = "repositories"
+class BaseRepository(ABC, Generic[T]):
+    """Interfaz genérica para repositorios."""
 
     @abstractmethod
-    def create(self, entity):
+    def create(self, data: dict) -> T:
         pass
 
     @abstractmethod
-    def update(self, entity):
+    def update(self, instance: T, data: dict) -> T:
         pass
 
     @abstractmethod
-    def deactivate(self, entity):
+    def get_by_id(self, id: int) -> T:
         pass
 
     @abstractmethod
-    def get_by_id(self, id: int):
-        pass
-
-    @abstractmethod
-    def get_all(self) -> list:
-        pass
-
-    @abstractmethod
-    def get_by_status(self, status):
-        pass
-
-    @abstractmethod
-    def get_between_dates(self, start_date, end_date):
-        pass
-
-    @abstractmethod
-    def count_active(self):
+    def delete(self, instance: T) -> None:
         pass
