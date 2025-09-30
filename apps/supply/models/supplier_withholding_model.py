@@ -3,6 +3,7 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from .withholding_model import Withholding
 from .supplier_model import Supplier  
 from .income_tax_regimen_model import IncomeTaxRegimen  
+from .tax_exemption_model import TaxExemption
 
 
 class SupplierWithholding(AbstractAudit):
@@ -28,6 +29,9 @@ class SupplierWithholding(AbstractAudit):
         null=True,
         blank=True,
     )
+    tax_exemption = models.ForeignKey(TaxExemption, on_delete=models.CASCADE, verbose_name="excepción",null=True,
+        blank=True,)
+
 
     @property
     def is_active(self):

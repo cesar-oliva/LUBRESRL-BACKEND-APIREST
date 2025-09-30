@@ -89,6 +89,7 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "django_static_fontawesome",
     "easyaudit",
+    "graphene_django",
 ]
 
 # Aplicaciones propias del proyecto
@@ -107,6 +108,10 @@ LOCAL_APPS = [
 
 # Combinar todas las aplicaciones
 INSTALLED_APPS = THIRD_PARTY_APPS + DJANGO_APPS + LOCAL_APPS
+
+GRAPHENE = {
+    "SCHEMA": "config.schema.schema",  # ruta al schema raíz
+}
 
 MIDDLEWARE = [
     # 🔧 CORS puede quedarse arriba si no afecta lógica de tenant

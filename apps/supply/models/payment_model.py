@@ -53,6 +53,7 @@ class Payment(AbstractAudit):
 
     place_of_issue = models.IntegerField(default=0, verbose_name="lugar de emisión")
     amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="monto total", null=True, blank=True)
+    subtotal_net_of_tax = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="subtotal sin impuesto", null=True, blank=True)
     taxable_base = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="base imponible", null=True, blank=True)
     net_amount = models.DecimalField(max_digits=12, decimal_places=2, verbose_name="importe neto", null=True, blank=True, editable=False )
     payment_method = models.CharField(max_length=50, verbose_name="forma de pago", blank=True, null=True)

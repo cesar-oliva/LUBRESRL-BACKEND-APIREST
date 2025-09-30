@@ -1,6 +1,5 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from .supplier_withholding_model import SupplierWithholding
 from django.core.exceptions import ValidationError
 
 class TaxExemption(AbstractAudit):
@@ -9,10 +8,6 @@ class TaxExemption(AbstractAudit):
         verbose_name = "tax exemption"
         verbose_name_plural = "tax exemptions"
 
-
-    supplier_withholding = models.ForeignKey(
-        SupplierWithholding, on_delete=models.CASCADE, verbose_name="proveedor"
-    )
     exclusion_percentage = models.DecimalField(
         max_digits=6,
         decimal_places=2,

@@ -9,7 +9,26 @@ class SupplierRepository(DjangoRepository[Supplier]):
         return self.model.objects.get(document_number=document_number)
     
     def add_regimen(self, supplier: Supplier, regimen_code: str):
-        return supplier.supplierregimen_set.create(income_tax_regimen_id=regimen_code)
+        return supplier.supplier_regimens.create(income_tax_regimen_id=regimen_code)
+    
+    def add_address(
+        self,
+        supplier: Supplier,
+        address_data: dict,
+        address_type: str = "FI",  # Default 'Fiscal'
+        is_primary: bool = False
+    ):
+        # 1. Crear Address
+        address = Address.objects.create(**address_data)
+
+        # 2. Asociarla al Supplier
+        return SupplierAddress.objects.create(
+            supplier=supplier,
+            address=address,
+            address_type=address_type,
+            is_primary=is_primary
+        )
 
     def clear_regimens(self, supplier: Supplier):
-        supplier.supplierregimen_set.all().delete()
+        supplier.supplier_regimens.all().delete()
+    

@@ -1,9 +1,12 @@
 from rest_framework import serializers
 from apps.supply.models.supplier_withholding_model import SupplierWithholding
+from apps.supply.serializers.withholding_serializer import WithholdingSerializer
+from apps.supply.serializers.tax_exemption_serializer import TaxExemptionSerializer
 
 
 class SupplierWithholdingSerializer(serializers.ModelSerializer):
-    tax_detail = serializers.SerializerMethodField()
+    withholding = WithholdingSerializer(read_only=True)
+    tax_exemption = TaxExemptionSerializer(read_only=True)
 
     class Meta:
         model = SupplierWithholding
@@ -11,22 +14,10 @@ class SupplierWithholdingSerializer(serializers.ModelSerializer):
             "id",
             "supplier",
             "withholding",
-            "tax",
-            "tax_detail",   # acá incluimos lo expandido
+            "income_tax_regimen",
+            "default_tax_rate",
+            "start_date",
+            "valid_until",
+            "tax_exemption",
         ]
-        depth = 1
 
-    def get_tax_detail(self, obj):
-        from apps.supply.serializers.tax_serializer import (
-            GrossTaxSerializer,
-            IncomeTaxSerializer,
-            BaseTaxSerializer,
-        )
-        tax = obj.tax
-        if tax is None:
-            return None
-        if hasattr(tax, "grosstax"):  # si es GrossTax
-            return GrossTaxSerializer(tax.grosstax).data
-        elif hasattr(tax, "incometax"):  # si es IncomeTax
-            return IncomeTaxSerializer(tax.incometax).data
-        return BaseTaxSerializer(tax).data

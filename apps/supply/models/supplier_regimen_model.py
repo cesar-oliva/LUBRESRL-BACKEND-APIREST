@@ -15,6 +15,6 @@ class SupplierRegimen(AbstractAudit):
     def __str__(self):
         return f"{self.supplier} - {self.income_tax_regimen.description}"
     
-    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor")
+    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor",related_name='supplier_regimens')
     income_tax_regimen = models.ForeignKey(IncomeTaxRegimen, on_delete=models.CASCADE, verbose_name="régimen",blank=True, null=True)
     

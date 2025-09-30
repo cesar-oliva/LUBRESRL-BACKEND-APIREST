@@ -103,3 +103,25 @@ class Address(AbstractAudit):
         null=True,
         help_text="Texto completo como fue ingresado",
     )
+
+    def save(self, *args, **kwargs):
+        """Arma la dirección completa en raw_address antes de guardar"""
+        fields = [
+            (self.get_street_type_display() if self.street_type else "", "{}"),
+            (self.street, "{}"),
+            (self.number, "N° {}"),
+            (self.floor, "Piso {}"),
+            (self.apartment, "Dpto {}"),
+            (self.block, "Manzana {}"),
+            (self.lot, "Lote {}"),
+            (self.house, "Casa {}"),
+            (self.neighborhood, "Barrio {}"),
+            (self.intersection, "Esq. {}"),
+            (str(self.town) if self.town else "", "{}"),
+            (self.additional_reference, "Ref: {}"),
+        ]
+
+        # Construcción en una sola línea
+        self.raw_address = ", ".join(fmt.format(val) for val, fmt in fields if val)
+
+        super().save(*args, **kwargs)

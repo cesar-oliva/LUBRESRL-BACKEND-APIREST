@@ -10,7 +10,7 @@ class SupplierService:
         self.repo = SupplierRepository()
 
     @transaction.atomic
-    def create_supplier(self, validated_data, regimens_data, withholdings_data):
+    def create_supplier(self, validated_data, regimens_data, withholdings_data, addresses_data):
         supplier = self.repo.create(**validated_data)
 
         # Procesar regímenes
@@ -24,23 +24,28 @@ class SupplierService:
         return supplier
 
     @transaction.atomic
-    def update_supplier(self, instance, validated_data, regimens_data=None, withholdings_data=None):
-        # Llamada correcta al repositorio usando **validated_data
+    def update_supplier(self, instance, validated_data, regimens_data=None, withholdings_data=None, addresses_data=None):
         supplier = self.repo.update(instance, **validated_data)
 
-        # Manejo de regímenes
         if regimens_data is not None:
             self.repo.clear_regimens(supplier)
             for regimen_code in regimens_data:
+                print(regimen_code)
                 self.repo.add_regimen(supplier, regimen_code)
+        
+        if addresses_data is not None:
+            print(addresses_data)
+            self.repo.clear_addresses(supplier)
+            for address in addresses_data:
+                print(address)
+                self.repo.add_address(supplier, address)
 
-        if withholdings_data is not None:
-            self.repo.clear_withholdings(supplier)
-            for withholding_id in withholdings_data:
-                self.repo.add_withholding(supplier, withholding_id)
-
-        # Procesamiento adicional
-        self._process_gross(supplier)
+        # if withholdings_data is not None:
+        #     self.repo.clear_withholdings(supplier)
+        #     for withholding_id in withholdings_data:
+        #         self.repo.add_withholding(supplier, withholding_id)
+                
+        #self._process_gross(supplier)
         return supplier
 
     # Métodos auxiliares

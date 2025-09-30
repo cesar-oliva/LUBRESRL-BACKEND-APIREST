@@ -34,6 +34,7 @@ class TownNestedSerializer(serializers.ModelSerializer):
 
 class AddressSerializer(serializers.ModelSerializer):
     town_detail = TownNestedSerializer(read_only=True, source='town')
+    street_type_detail = serializers.SerializerMethodField()  
 
     class Meta:
         model = Address  # o el modelo real de Address
@@ -47,6 +48,15 @@ class AddressSerializer(serializers.ModelSerializer):
             "house",
             "neighborhood",
             "additional_reference",
-            "town",
+            "raw_address",
+            "street_type_detail",
             "town_detail",  # <-- ahora incluye detalle
         ]
+    
+    def get_street_type_detail(self, obj):
+        if obj.street_type:
+            return {
+                "id": obj.street_type,
+                "name": obj.get_street_type_display()
+            }
+        return None
