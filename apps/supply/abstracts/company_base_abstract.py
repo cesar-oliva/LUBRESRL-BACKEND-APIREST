@@ -1,12 +1,12 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.common.models.town_model import Town
 from apps.common.models.address_model import Address
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from django.core.validators import MinValueValidator, MaxValueValidator
 from apps.supply.enums.taxpayer_type_choice_enum import TaxPayerTypeChoice
+from django.core.exceptions import ValidationError
 
 
 # Create your models here.
@@ -37,8 +37,6 @@ class AbstractCompany(AbstractAudit):
         verbose_name="condición tributaria",
         choices=TaxConditionChoice.choices,
         default=TaxConditionChoice.REGISTERED,
-        blank=True,
-        null=True,
     )
     tax_payer = models.CharField(
         max_length=2,
@@ -74,3 +72,16 @@ class AbstractCompany(AbstractAudit):
             blank=True
     )
     
+    
+    def clean(self):
+        super().clean()
+        if self.addresses.count() == 0:
+            raise ValidationError("Se requiere al menos un domicilio")
+    
+
+# blank
+# blank=False → obligatorio en formularios / validaciones de Django (no se puede dejar vacío).
+# blank=True → se permite dejar vacío en formularios y validaciones.
+# null
+# null=False → el campo no puede ser NULL en la base de datos.
+# null=True → se permite que sea NULL en la base de datos.

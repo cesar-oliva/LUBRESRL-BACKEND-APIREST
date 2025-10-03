@@ -3,6 +3,7 @@ from apps.supply.abstracts.company_base_abstract import AbstractCompany
 from .income_tax_regimen_model import IncomeTaxRegimen
 from apps.common.models.address_model import Address
 from .withholding_model import Withholding
+from rest_framework import serializers
 
 
 class Supplier(AbstractCompany):
@@ -53,5 +54,10 @@ class Supplier(AbstractCompany):
             })
 
         return result
+    
+    def validate_addresses(self, value):
+        if not value or len(value) == 0:
+            raise serializers.ValidationError("At least one address is required.")
+        return value
         
    

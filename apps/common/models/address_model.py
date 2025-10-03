@@ -21,7 +21,7 @@ class Address(AbstractAudit):
 
     # 🔹 Relación
     town = models.ForeignKey(
-        Town, on_delete=models.CASCADE, blank=True, null=True
+        Town, on_delete=models.CASCADE,
     )
 
     # 🔹 Datos de calle    
@@ -35,15 +35,13 @@ class Address(AbstractAudit):
     street = models.CharField(
         verbose_name="nombre de calle",
         max_length=100,
-        blank=True,
-        null=False,
     )
+    
     number = models.CharField(
         verbose_name="número",
         max_length=10,
-        blank=True,
-        null=True,
     )
+    
     floor = models.CharField(          # Piso (ej: "PB", "3", "10A")
         verbose_name="piso",
         max_length=10,
