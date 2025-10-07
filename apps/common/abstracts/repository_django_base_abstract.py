@@ -10,12 +10,15 @@ class DjangoRepository(BaseRepository[T]):
         self.model = model
 
     def create(self, **data: dict) -> T:
-        return self.model.objects.create(**data)
+        instance = self.model(**data)
+        instance.full_clean()  # Validación de Django (campos obligatorios, formatos, etc)
+        instance.save()
+        return instance
 
     def update(self, instance: T, **data: dict) -> T:
-        print("data",data)
         for attr, value in data.items():
             setattr(instance, attr, value)
+        instance.full_clean()
         instance.save()
         return instance
 

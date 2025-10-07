@@ -72,21 +72,11 @@ class SupplierSerializer(serializers.ModelSerializer):
     # CREATE / UPDATE delegados al service
     # ------------------------------
     def create(self, validated_data):
-        regimens_data = validated_data.pop("regimens_input", [])
-        addresses_data = validated_data.pop("addresses_input", [])
-        withholdings_data = validated_data.pop("withholdings_input", [])
         service = SupplierService()
-        return service.create_supplier(validated_data, regimens_data, withholdings_data,addresses_data )
+        return service.create_supplier(validated_data)
 
     def update(self, instance, validated_data):
-        print("valid",validated_data)
-        regimens_data = validated_data.pop("regimens_input", [])
-        addresses_data = validated_data.pop("addresses_input", [])
-        withholdings_data = validated_data.pop("withholdings_input", [])
         return SupplierService().update_supplier(
             instance,
             validated_data,
-            regimens_data,
-            withholdings_data,
-            addresses_data 
         )

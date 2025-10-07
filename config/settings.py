@@ -59,6 +59,7 @@ ALLOWED_HOSTS = [
     "lubresrl.local",
     "tenant.local",
     "::1",
+    "testserver",
 ]
 
 SESSION_COOKIE_PATH = "/"
@@ -218,25 +219,38 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+# para produccion se debe decomentar el router + database
+
+# DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+
+# DATABASES = {
+#     "default": {
+#         "NAME": os.getenv("DB_MYSQL_NAME"),
+#         "ENGINE": os.getenv("DB_MYSQL_ENGINE"),
+#         "USER": os.getenv("DB_MYSQL_USER"),
+#         "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
+#         "HOST": os.getenv("DB_MYSQL_HOST"),
+#         "PORT": os.getenv("DB_MYSQL_PORT"),
+#     },
+#     "tenant": {
+#         "ENGINE": "django.db.backends.mysql",
+#         "NAME": "dummy_for_tests",  
+#         "USER": "",
+#         "PASSWORD": "",
+#         "HOST": "",
+#         "PORT": "",
+#         "TEST": {
+#             "NAME": "test_tenant_db",
+#         }
+#     },
+# }
 
 DATABASES = {
-    "default": {
-        "NAME": os.getenv("DB_MYSQL_NAME"),
-        "ENGINE": os.getenv("DB_MYSQL_ENGINE"),
-        "USER": os.getenv("DB_MYSQL_USER"),
-        "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
-        "HOST": os.getenv("DB_MYSQL_HOST"),
-        "PORT": os.getenv("DB_MYSQL_PORT"),
-    }
-}
-
-""" DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
     }
-} """
+} 
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators

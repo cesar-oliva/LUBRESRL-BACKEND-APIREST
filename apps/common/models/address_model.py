@@ -54,13 +54,7 @@ class Address(AbstractAudit):
         blank=True,
         null=True,
     )
-    # 🔹 Extras
-    intersection = models.CharField(
-        verbose_name="intersección",
-        max_length=150,
-        blank=True,
-        null=True,
-    )
+
     neighborhood = models.CharField(
         verbose_name="barrio",
         max_length=100,
@@ -114,7 +108,6 @@ class Address(AbstractAudit):
             (self.lot, "Lote {}"),
             (self.house, "Casa {}"),
             (self.neighborhood, "Barrio {}"),
-            (self.intersection, "Esq. {}"),
             (str(self.town) if self.town else "", "{}"),
             (self.additional_reference, "Ref: {}"),
         ]

@@ -49,7 +49,7 @@ def loadDynamicDatabases(force_reload=False):
                     "ATOMIC_REQUESTS": False,
                     "AUTOCOMMIT": True,
                     "TEST": {
-                        "NAME": f"test_{tenant.db_name}",
+                        "NAME": tenant.db_name,
                         "CHARSET": "utf8mb4",
                         "COLLATION": "utf8mb4_unicode_ci",
                         "MIGRATE": True,

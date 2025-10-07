@@ -1,67 +1,39 @@
 import os
 import sys
 import django
+from django.contrib.auth import get_user_model
+from rest_framework.test import APIClient
 
-project_root = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "../../../../..")
-)
+# --- Configuración Django ---
+project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../.."))
 sys.path.insert(0, project_root)
-
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
-
 django.setup()
 
-from apps.tenant.utils.tenant_context_util import setCurrentTenant
 from apps.tenant.services.dynamic_db_loader_service import loadDynamicDatabases
-from apps.rrhh.models.contract_model import Contract
-from apps.rrhh.models.vacation_summary_model import VacationSummary
-from apps.rrhh.models.vacation_trip_model import VacationTrip
-from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
-from apps.rrhh.models.social_security_model import SocialSecurity
-from apps.rrhh.models.type_of_contract_model import TypeOfContract
-from apps.rrhh.models.employee_model import Employee
+from apps.tenant.utils.tenant_context_util import setCurrentTenant
+from apps.supply.models.supplier_model import Supplier
 
-from django.conf import settings
-import logging
-
-logger = logging.getLogger(__name__)
+User = get_user_model()
 
 
 def before_all(context):
-    logger.debug(f"[Enviroment] Ejecutando loadDynamicDatabases...")
+    # Cargar tenants y DB dinámicas
     loadDynamicDatabases(force_reload=True)
-
-    logger.debug(f"[Enviroment] Seteando conexiones de base de datos...")
-    databases_env = os.getenv("DATABASES_LIST", "")
-    context.databases = [
-        db.strip() for db in databases_env.split(",") if db.strip()
-    ]
-
-    for db_name in context.databases:
-        if db_name not in settings.DATABASES:
-            raise Exception(
-                logger.debug(
-                    f"[Enviroment] La conexión '{db_name}' NO está registrada en settings.DATABASES"
-                )
-            )
-
-    logger.debug(
-        f"[Enviroment] Conexiones de DB cargadas: {list(settings.DATABASES.keys())}"
-    )
-
-    tenants = [db for db in context.databases if db != "default"]
-    if tenants:
-        setCurrentTenant(tenants[0])
-        logger.debug(f"[Enviroment] Tenant actual seteado a: {tenants[0]}")
-    else:
-        logger.debug(f"[Enviroment] No se encontró ningún tenant para setear.")
-
+    setCurrentTenant("tenant")
+    context.databases = ["default", "tenant"]
 
 def before_scenario(context, scenario):
-    VacationTrip.objects.all().delete()
-    VacationSummary.objects.all().delete()
-    Contract.objects.all().delete()
-    SocialSecurity.objects.all().delete()
-    TypeOfContract.objects.all().delete()
-    EmploymentAgreement.objects.all().delete()
-    Employee.objects.all().delete()
+    # Crear cliente DRF autenticado
+    context.client = APIClient()
+    try:
+        admin_user = User.objects.get(username="admin")
+    except User.DoesNotExist:
+        admin_user = User.objects.create_superuser(username="admin", password="admin", email="admin@admin.com")
+    context.client.force_authenticate(user=admin_user)
+
+    # Forzar el host correcto para el middleware de tenant
+    context.client.defaults['HTTP_HOST'] = 'tenant.local:9000'
+
+    # Limpiar proveedores antes de cada escenario
+    Supplier.objects.using('tenant').all().delete()

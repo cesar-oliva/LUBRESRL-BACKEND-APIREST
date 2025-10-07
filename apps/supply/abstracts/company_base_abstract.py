@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.common.models.address_model import Address
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
@@ -30,7 +31,7 @@ class AbstractCompany(AbstractAudit):
         verbose_name="tipo de documento"
     )
     document_number = models.CharField(
-        primary_key=True, verbose_name="número de documento", editable=True, max_length=11
+        primary_key=True, verbose_name="número de documento", max_length=11
     )
    
     tax_condition = models.IntegerField(
@@ -54,7 +55,7 @@ class AbstractCompany(AbstractAudit):
     )
     website = models.URLField(verbose_name="website", blank=True, null=True)
     phone = models.CharField(
-        max_length=15, verbose_name="telefono", blank=True, null=True
+        max_length=10, verbose_name="telefono", blank=True, null=True
     )
     email = models.EmailField(verbose_name="email", blank=True, null=True)
     contact_person = models.CharField(
@@ -71,13 +72,22 @@ class AbstractCompany(AbstractAudit):
             verbose_name="sujeto suspendido",
             blank=True
     )
-    
-    
+      
     def clean(self):
         super().clean()
-        if self.addresses.count() == 0:
-            raise ValidationError("Se requiere al menos un domicilio")
-    
+        
+        if self.document_number is None:
+            raise ValidationError({'document_number' :'The document number is mandatory'})
+        
+        if len(self.document_number) != 11:
+            raise ValidationError({'document_number': 'The document number must have exactly 11 characters.'})
+        
+        if len(self.phone) != 10:
+            raise ValidationError({'phone': 'The phone number must have exactly 10 characters example: 3814192479'})
+
+
+
+
 
 # blank
 # blank=False → obligatorio en formularios / validaciones de Django (no se puede dejar vacío).

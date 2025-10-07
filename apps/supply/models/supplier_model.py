@@ -55,9 +55,4 @@ class Supplier(AbstractCompany):
 
         return result
     
-    def validate_addresses(self, value):
-        if not value or len(value) == 0:
-            raise serializers.ValidationError("At least one address is required.")
-        return value
-        
-   
+    

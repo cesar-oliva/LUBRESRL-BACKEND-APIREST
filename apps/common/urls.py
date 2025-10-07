@@ -8,9 +8,9 @@ from apps.common.views.street_choice_views import StreetChoicesViewSet
 from apps.common.views.address_choice_views import AddressChoicesViewSet
 
 router = routers.DefaultRouter()
-router.register(r"gender", GenderViewSet)
-router.register(r"address", AddressViewSet)
-router.register(r"towns", TownViewSet)
+router.register(r"gender", GenderViewSet, basename='gender')
+router.register(r"address", AddressViewSet, basename='address')
+router.register(r"towns", TownViewSet, basename='town')
 router.register(r'street-options', StreetChoicesViewSet, basename='street-choices')
 router.register(r'address-options', AddressChoicesViewSet, basename='address-choices')
 
