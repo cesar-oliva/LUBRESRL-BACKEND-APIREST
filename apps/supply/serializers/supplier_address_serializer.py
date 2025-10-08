@@ -1,21 +1,21 @@
 from apps.supply.models.supplier_address_model import SupplierAddress
 from apps.common.serializers.address_serializer import AddressSerializer
+from apps.common.enums.address_type_choice_enum import AddressTypeChoice
 from rest_framework import serializers
 
 class SupplierAddressSerializer(serializers.ModelSerializer):
-    address = AddressSerializer(read_only=True)  # nested address
-    address_type_detail = serializers.SerializerMethodField() 
-    is_primary = serializers.BooleanField()   
+    address = AddressSerializer()
+    is_primary = serializers.BooleanField(default=False)
+
 
     class Meta:
         model = SupplierAddress
-        fields = ["address", "address_type_detail", "is_primary"]
+        fields = '__all__'
         
-    
-    def get_address_type_detail(self, obj):
-        if obj.address_type:
-            return {
-                "id": obj.address_type,
-                "name": obj.get_address_type_display()
-            }
-        return None
+    # ------------------------------
+    # REPRESENTACIÓN
+    # ------------------------------
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['address_type'] = AddressTypeChoice.choices(instance.address_type).label
+        return data

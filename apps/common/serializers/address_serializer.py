@@ -1,62 +1,59 @@
-from apps.common.models.city_model import City
-from apps.common.models.state_model import State
-from apps.common.models.country_model import Country
-from apps.common.models.town_model import Town
-from apps.common.models.address_model import Address
 from rest_framework import serializers
+from apps.common.models.address_model import Address
+from apps.common.enums.street_type_choice_enum import StreetTypeChoice
+from apps.common.utils.formatting_util import Formatter
 
-# ------------------------------
-# SERIALIZERS ANIDADOS
-# ------------------------------
-class CountryNestedSerializer(serializers.ModelSerializer):
+class AddressSerializer(serializers.ModelSerializer):    
+    
     class Meta:
-        model = Country
-        fields = ["id", "name"]
-
-class StateNestedSerializer(serializers.ModelSerializer):
-    country = CountryNestedSerializer(read_only=True)
-    class Meta:
-        model = State
-        fields = ["id", "name", "country"]
-
-class CityNestedSerializer(serializers.ModelSerializer):
-    state = StateNestedSerializer(read_only=True)
-    class Meta:
-        model = City
-        fields = ["id", "name", "state"]
-
-class TownNestedSerializer(serializers.ModelSerializer):
-    city = CityNestedSerializer(read_only=True)
-    class Meta:
-        model = Town
-        fields = ["id", "code", "name", "city"]
-
-
-class AddressSerializer(serializers.ModelSerializer):
-    town_detail = TownNestedSerializer(read_only=True, source='town')
-    street_type_detail = serializers.SerializerMethodField()  
-
-    class Meta:
-        model = Address  # o el modelo real de Address
+        model = Address
         fields = [
+            "id",
+            "town",
+            "street_type",
             "street",
             "number",
             "floor",
             "apartment",
+            "neighborhood",
             "block",
             "lot",
             "house",
-            "neighborhood",
             "additional_reference",
-            "raw_address",
-            "street_type_detail",
-            "town_detail",  # <-- ahora incluye detalle
+            "raw_address",  
         ]
-    
-    def get_street_type_detail(self, obj):
-        if obj.street_type:
-            return {
-                "id": obj.street_type,
-                "name": obj.get_street_type_display()
-            }
-        return None
+        
+    # ------------------------------
+    # REPRESENTACIÓN
+    # ------------------------------
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['street_type'] = StreetTypeChoice(instance.street_type).label
+        data['town'] = { "state":Formatter.title_case(instance.town.city.state.name) if instance.town.city and instance.town.city.state else None,
+                         "town":Formatter.title_case(instance.town.name),
+                         "code":instance.town.code}
+        if instance.floor is None: data.pop('floor', None)
+        if instance.apartment is None: data.pop('apartment', None)
+        if instance.neighborhood is None: data.pop('neighborhood', None)
+        if instance.block is None: data.pop('block', None)
+        if instance.lot is None: data.pop('lot', None)
+        if instance.house is None: data.pop('house', None)
+        if instance.additional_reference is None: data.pop('additional_reference', None)
+        Formatter.capitalize_fields(data, ["street"], mode="title")
+        Formatter.capitalize_fields(data, ["street_type"], mode="title")
+        Formatter.capitalize_fields(data, ["apartment"], mode="title")
+        Formatter.capitalize_fields(data, ["neighborhood"], mode="title")
+        Formatter.capitalize_fields(data, ["additional_reference"], mode="title")
+        Formatter.capitalize_fields(data, ["raw_address"], mode="title")
+        return data
+        
+    # ------------------------------
+    # CREATE / UPDATE delegados al service
+    # ------------------------------
+    def create(self, validated_data):
+        for address_data in validated_data:
+            Address.objects.create(**address_data)
+        return Address
+
+
+

@@ -6,7 +6,7 @@ from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from django.core.validators import MinValueValidator, MaxValueValidator
-from apps.supply.enums.taxpayer_type_choice_enum import TaxPayerTypeChoice
+from apps.supply.enums.tax_payer_choice_enum import TaxPayerChoice
 from django.core.exceptions import ValidationError
 
 
@@ -33,7 +33,9 @@ class AbstractCompany(AbstractAudit):
     document_number = models.CharField(
         primary_key=True, verbose_name="número de documento", max_length=11
     )
-   
+    name = models.CharField(
+        max_length=190, blank=False, null=False, verbose_name="nombre"
+    )
     tax_condition = models.IntegerField(
         verbose_name="condición tributaria",
         choices=TaxConditionChoice.choices,
@@ -42,26 +44,9 @@ class AbstractCompany(AbstractAudit):
     tax_payer = models.CharField(
         max_length=2,
         verbose_name="Tipo de convenio",
-        choices=TaxPayerTypeChoice.choices,
-        default=TaxPayerTypeChoice.LOCAL_AGREEMENT,
+        choices=TaxPayerChoice.choices,
+        default=TaxPayerChoice.LOCAL_AGREEMENT,
     )
-    name = models.CharField(
-        max_length=190, blank=False, null=False, verbose_name="nombre"
-    )
-    addresses = models.ManyToManyField(
-        Address,
-        through="CompanyAddress",   # tabla intermedia
-        related_name="%(class)s_addresses"
-    )
-    website = models.URLField(verbose_name="website", blank=True, null=True)
-    phone = models.CharField(
-        max_length=10, verbose_name="telefono", blank=True, null=True
-    )
-    email = models.EmailField(verbose_name="email", blank=True, null=True)
-    contact_person = models.CharField(
-        max_length=255, verbose_name="contacto", blank=True, null=True
-    )
-
     suspended_subjects = models.IntegerField(
             choices=SuspendedSubjectsChoice.choices,
             default=SuspendedSubjectsChoice.NONE,
@@ -72,6 +57,20 @@ class AbstractCompany(AbstractAudit):
             verbose_name="sujeto suspendido",
             blank=True
     )
+    addresses = models.ManyToManyField(
+        Address,
+        through="CompanyAddress",   # tabla intermedia
+        related_name="%(class)s_addresses"
+    )
+    contact_person = models.CharField(
+        max_length=255, verbose_name="contacto", blank=True, null=True
+    )
+    phone = models.CharField(
+        max_length=10, verbose_name="telefono", blank=True, null=True
+    )
+    email = models.EmailField(verbose_name="email", blank=True, null=True)
+    website = models.URLField(verbose_name="website", blank=True, null=True)
+    
       
     def clean(self):
         super().clean()

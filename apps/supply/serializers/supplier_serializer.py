@@ -2,55 +2,41 @@ from rest_framework import serializers
 from apps.supply.models.supplier_model import Supplier
 from apps.supply.services.supplier_service import SupplierService
 from apps.common.utils.formatting_util import Formatter
-from apps.supply.serializers.supplier_withholding_serializer import SupplierWithholdingSerializer
-from apps.common.serializers.address_serializer import AddressSerializer   
+from apps.common.enums.address_type_choice_enum import AddressTypeChoice
+from apps.common.serializers.address_serializer import AddressSerializer
 from apps.supply.serializers.supplier_address_serializer import SupplierAddressSerializer
 from apps.supply.serializers.supplier_regimen_serializer import SupplierRegimenSerializer
-
+from apps.supply.serializers.income_tax_regimen_serializer import IncomeTaxRegimenSerializer
+from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
+from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
+from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
+from apps.supply.enums.tax_payer_choice_enum import TaxPayerChoice
+from rest_framework.exceptions import ValidationError
 
 # ------------------------------
 # SUPPLIER SERIALIZER
 # ------------------------------
 class SupplierSerializer(serializers.ModelSerializer):
-    # Lectura
-    tax_condition = serializers.SerializerMethodField(read_only=True)
-    document_type = serializers.SerializerMethodField(read_only=True)
-
-    # Relaciones nested
-    addresses = SupplierAddressSerializer(many=True, read_only=True, source="supplier_addresses")
-    withholdings = SupplierWithholdingSerializer(many=True, read_only=True, source="supplierwithholding_set")
-    regimens = SupplierRegimenSerializer(many=True, read_only=True, source="supplier_regimens")
-    # Escritura
-
-    withholdings_input = SupplierWithholdingSerializer(
-        many=True, write_only=True, required=False, source="withholdings"
-    ) 
-    regimens_input = serializers.ListField(
-        child=serializers.CharField(), write_only=True, required=False
-    )
-    addresses_input = serializers.ListField(
-        write_only=True, required=False, source="addresses"
-    )
+    addresses = SupplierAddressSerializer(many=True, write_only=True, required=False)
+    regimens = SupplierRegimenSerializer(many=True, write_only=True, required=False)
     
- 
-
     class Meta:
         model = Supplier
         fields = [
+            "document_type",
             "document_number",
             "name",
             "tax_condition",
-            "document_type",
-            "addresses_input",  # write
-            "addresses",       # nested read
-            "regimens_input",  # write
-            "regimens",        # nested read
-            "withholdings_input",  # write
-            "withholdings", # nested read
+            "tax_payer",
+            "suspended_subjects",
+            "regimens",
+            "addresses",
             "contact_person",
             "phone",
             "email",
             "website",
+            "creation_date",
+            "updated_date",
             "is_active",  
         ]
 
@@ -59,24 +45,44 @@ class SupplierSerializer(serializers.ModelSerializer):
     # ------------------------------
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        Formatter.capitalize_fields(data, ["name"], mode="title")
+        data['document_type'] = DocumentTypeChoice(instance.document_type).label
+        data['tax_condition'] = TaxConditionChoice(instance.tax_condition).label
+        data['tax_payer'] = TaxPayerChoice(instance.tax_payer).label
+        data['suspended_subjects'] = SuspendedSubjectsChoice(instance.suspended_subjects).label
+        supplier_addresses = instance.supplier_addresses.select_related('address')
+        data['addresses'] = [
+            {
+                "is_primary": sa.is_primary,
+                "address_type": AddressTypeChoice(sa.address_type).label,
+                "address": AddressSerializer(sa.address).data,
+            }
+            for sa in supplier_addresses
+        ]
+        supplier_regimens = instance.supplier_regimens.select_related('income_tax_regimen')
+        data['regimens'] = [
+            IncomeTaxRegimenSerializer(sa.income_tax_regimen).data
+            for sa in supplier_regimens
+        ]
+        Formatter.capitalize_fields(data, ["name", "contact_person"], mode="title")
         return data
 
-    def get_tax_condition(self, obj):
-        return {"id": obj.tax_condition, "name": obj.get_tax_condition_display()}
-
-    def get_document_type(self, obj):
-        return {"id": obj.document_type, "name": obj.get_document_type_display()}
 
     # ------------------------------
     # CREATE / UPDATE delegados al service
     # ------------------------------
     def create(self, validated_data):
-        service = SupplierService()
-        return service.create_supplier(validated_data)
+        supplier_addresses_data = validated_data.pop('addresses', [])
+        supplier_regimens_data = validated_data.pop('regimens', [])
+        return SupplierService.create_supplier(
+                                    validated_data, 
+                                    supplier_addresses_data, 
+                                    supplier_regimens_data)
 
     def update(self, instance, validated_data):
-        return SupplierService().update_supplier(
-            instance,
-            validated_data,
-        )
+        supplier_addresses_data = validated_data.pop('addresses', None)
+        instance = super().update(instance, validated_data)
+
+        if supplier_addresses_data is not None:
+            SupplierService.update_supplier_addresses(instance, supplier_addresses_data)
+
+        return instance

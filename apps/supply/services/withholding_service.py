@@ -1,59 +1,27 @@
-# class WithholdingService:
+from django.db import transaction
+from apps.supply.models.withholding_model import Withholding
+from apps.supply.utils.whithholding_util import WithholdingUtils
 
-#     @classmethod
-#     def create_withholding(cls, *, withholding_class, payment=None, context=None, withholding_id=None, applied_tax_rate=0, total_tax=0):
-#         """
-#         Crear retención usando Payment o un contexto completo.
-#         """
-#         if payment is None and context is None:
-#             raise ValueError("Debes pasar payment o context")
+class WithholdingService:
+    def __init__(self):
+        self.utils = WithholdingUtils(minimo_no_imponible=15000)
 
-#         # Si se pasó contexto, extraer Payment
-#         if payment is None:
-#             payment = context.get('payment')
-#             if payment is None:
-#                 raise ValueError("El contexto debe contener 'payment'")
+    @transaction.atomic
+    def crear_retencion_iibb(self, proveedor, base_imponible, fecha, user):
+        alicuota = proveedor.alicuota_iibb
+        monto_retencion = self.utils.calcular_retencion_iibb(base_imponible, alicuota)
 
-#         withholding = withholding_class.objects.create(
-#             payment=payment,
-#             withholding_id=withholding_id,
-#             applied_tax_rate=applied_tax_rate,
-#             total_tax=total_tax
-#         )
+        numero = self._generar_numero_incremental()
+        return Withholding.objects.create(
+            proveedor=proveedor,
+            base_imponible=base_imponible,
+            alicuota=alicuota,
+            monto_retencion=monto_retencion,
+            numero=numero,
+            fecha=fecha,
+            creado_por=user,
+        )
 
-#         # Guardar contexto si quieres usarlo para generar PDF
-#         withholding.context = context or {}
-#         return withholding
-
-#     @property
-#     def get_withholding_context(self, withholding):
-#         """
-#         Devuelve el contexto listo para pasar al template de la retención.
-#         'withholding' es una instancia de IncomeTaxWithholding o GrossIncomeTaxWithholding.
-#         """
-#         return {
-#             "certificate": {
-#                 "number": withholding.original_certificate_number,
-#                 "date": self.issue_date.strftime("%d/%m/%Y") if self.issue_date else "",
-#             },
-#             "agent": {
-#                 "name": "LUBRE SRL",
-#                 "tax_id": "30-71005185-9",
-#                 "address": "RUTA NAC 9 KM 1306 - LOS NOGALES - Tucumán - C.P. 4101",
-#                 "clarification": "C.P.N. Verónica Tan Jun",
-#                 "position": "Accountant",
-#             },
-#             "subject": {
-#                 "name": self.supplier.name,
-#                 "tax_id": self.supplier.document_number,
-#                 "address": getattr(self.supplier, "address", ""),
-#             },
-#             "withholding": {
-#                 "tax_name": withholding.__class__.__name__.replace("Withholding", "").replace("Tax", " Tax"),
-#                 "regime": "Sale of movable goods and inventory",  # o traer de otro campo si existe
-#                 "origin_doc": f"{self.voucher_number} - Payment Order",
-#                 "document_amount": f"{getattr(self, 'amount', 0):,.2f}",
-#                 "amount": f"{withholding.total_tax:,.2f}",
-#                 "impossible": "NO",
-#             },
-#         }
+    def _generar_numero_incremental(self):
+        last = Withholding.objects.order_by("-numero").first()
+        return (last.numero + 1) if last else 1

@@ -1,15 +1,25 @@
 import factory
+import random
+from faker import Faker
 from apps.supply.models.supplier_model import Supplier
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from apps.supply.enums.taxpayer_type_choice_enum import TaxPayerTypeChoice
-from faker import Faker
 from apps.common.tests.factories.address_factory import AddressFactory
 from apps.supply.tests.factories.withholding_factory import WithholdingFactory
 from apps.supply.tests.factories.income_tax_regimen_factory import IncomeTaxRegimenFactory
 
 fake = Faker()
+
+def fake_document_type()-> int:
+    return int(random.choice([choice.value for choice in DocumentTypeChoice]))
+
+def fake_tax_condition()-> int:
+    return int(random.choice([choice.value for choice in TaxConditionChoice]))
+
+def fake_tax_payer():
+    return random.choice([choice.value for choice in TaxPayerTypeChoice])
 
 class SupplierFactory(factory.django.DjangoModelFactory):
     class Meta:

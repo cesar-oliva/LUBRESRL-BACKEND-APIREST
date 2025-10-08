@@ -1,18 +1,18 @@
 from . import views
 from django.urls import path, include
 from rest_framework import routers
-from apps.supply.views.supplier_view import SupplierViewSet
-from apps.supply.views.document_type_view import DocumentTypeViewSet
-from apps.supply.views.tax_condition_view import TaxConditionViewSet
-from apps.supply.views.letter_type_view import LetterTypeViewSet
-from apps.supply.views.receipt_type_view import ReceiptTypeViewSet
-from apps.supply.views.tax_code_view import TaxCodeViewSet
-from apps.supply.views.suspended_subjects_view import SuspendedSubjectsViewSet
-from apps.supply.views.supplier_withholding_view import SupplierWithholdingViewSet
-from apps.supply.views.payment_view import PaymentViewSet
-from apps.supply.views.supplier_file_upload_view import SupplierFileViewSet
-from apps.supply.views.income_tax_regimen_view import IncomeTaxRegimenViewSet
-from apps.supply.views.supplier_choice_option_views import SupplierChoicesViewSet
+from apps.supply.views.supplier_viewset import SupplierViewSet
+from apps.supply.views.document_type_viewset import DocumentTypeViewSet
+from apps.supply.views.tax_condition_viewset import TaxConditionViewSet
+from apps.supply.views.letter_type_viewset import LetterTypeViewSet
+from apps.supply.views.receipt_type_viewset import ReceiptTypeViewSet
+from apps.supply.views.tax_code_viewset import TaxCodeViewSet
+from apps.supply.views.suspended_subjects_viewset import SuspendedSubjectsViewSet
+from apps.supply.views.supplier_withholding_viewset import SupplierWithholdingViewSet
+from apps.supply.views.payment_viewset import PaymentViewSet
+from apps.supply.views.supplier_file_upload_viewset import SupplierFileViewSet
+from apps.supply.views.income_tax_regimen_viewset import IncomeTaxRegimenViewSet
+from apps.supply.views.supplier_choice_option_viewset import SupplierChoicesViewSet
 
 
 router = routers.DefaultRouter()

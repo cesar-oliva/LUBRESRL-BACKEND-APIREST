@@ -40,18 +40,34 @@ def auth_client(client, create_user_with_permission, get_access_token):
 @pytest.fixture
 def valid_payload():
     return {
-        "name": "Proveedor S.A.",
-        "document_number": "12345678901",
         "document_type": 80,
+        "document_number": "12345678901",
+        "name": "Empresa SA",
         "tax_condition": 1,
         "tax_payer": "cl",
-        "email": "contacto@proveedor.com",
+        "suspended_subjects": 0,
         "addresses": [
             {
-                "street": "Calle Falsa 123",
-                "city": 1,
-                "postal_code": "1000",
-                "town": 1
+            "town": 1,
+            "street_type": "av",
+            "street": "Sarmiento",
+            "number": "785",
+            "floor": "5",
+            "apartment": "A",
+            "neighborhood": None,
+            "block": None,
+            "lot": None,
+            "house": None,
+            "additional_reference": None,
+            "raw_address": None,
             }
-        ]
+        ],
+        "contact_person": "Cesar Oscar Oliva",
+        "phone": "3814192479",
+        "email": "user@example.com",
+        "website": None,
+        "is_active": True
     }
+
+
+  

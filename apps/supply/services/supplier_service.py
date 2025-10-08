@@ -7,6 +7,7 @@ from django.forms import ValidationError
 from apps.supply.repositories.supplier_repository import SupplierRepository
 from apps.supply.repositories.supplier_address_repository import SupplierAddressRepository
 from apps.common.repositories.address_repository import AddressRepository
+from apps.supply.repositories.supplier_regimen_repository import SupplierRegimenRepository
 
 logger = logging.getLogger(__name__)
 
@@ -15,33 +16,26 @@ class SupplierService:
         self.repo_supplier = SupplierRepository()
         self.repo_address = AddressRepository()
         self.repo_supplier_address = SupplierAddressRepository()
+        self.repo_supplier_regimens = SupplierRegimenRepository()
 
     @transaction.atomic
-    def create_supplier(self, validated_data):
-        # regimens_data = validated_data.pop("regimens_input", [])
-        # withholdings_data = validated_data.pop("withholdings_input", [])
+    def create_supplier(self, validated_data, addresses_data, regimens_data = None):
+        created_supplier = self.repo_supplier.create(**validated_data)        
+        logger.info(f"addresses_data: {addresses_data}")
         
-        addresses_data = validated_data.pop("addresses", [])
         if not addresses_data:
             raise ValidationError({"addresses": "At least one address is required"})
-        logger.info(f"addresses_data: {addresses_data}")
-        created_supplier = self.repo_supplier.create(**validated_data)
-
-        # Procesar address
-        for address_data in addresses_data:  
-            created_address = self.repo_address.create(**address_data)
-            # self.repo_supplier_address.create(
-            # supplier=created_supplier,
-            # address=created_address
-        # )
-
-        # Procesar regímenes
-        # for regimen_code in regimens_data:
-        #     self.repo.add_regimen(supplier, regimen_code)
-        #     self._process_ganancias(supplier, regimen_code)
-
-        # Procesar ingresos brutos
-        # self._process_gross(supplier)
+        
+        for item in addresses_data:
+            address_data = item.pop('address')
+            created_address = self.repo_address.create(**address_data) 
+            self.repo_supplier_address.create(
+                supplier=created_supplier,
+                address=created_address,
+                **addresses_data)
+        
+        for regimen_code in regimens_data:
+            self.repo.add_regimen(created_supplier, regimen_code)
 
         return created_supplier
 
