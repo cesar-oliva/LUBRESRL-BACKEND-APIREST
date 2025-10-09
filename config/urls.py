@@ -31,7 +31,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("apps.sma.urls")),
     # Api
-    path("api/setting/", include("common.urls")),
+    path("api/common/", include("common.routers")),
     path("api/tenant/", include("tenant.urls")),
     path("api/rrhh/", include("rrhh.urls")),
     path("api/sma/", include("sma.urls")),

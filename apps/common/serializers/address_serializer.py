@@ -1,10 +1,11 @@
 from rest_framework import serializers
 from apps.common.models.address_model import Address
 from apps.common.enums.street_type_choice_enum import StreetTypeChoice
+from apps.common.services.address_service import AddressService
 from apps.common.utils.formatting_util import Formatter
 
 class AddressSerializer(serializers.ModelSerializer):    
-    
+    service = AddressService()
     class Meta:
         model = Address
         fields = [
@@ -51,9 +52,6 @@ class AddressSerializer(serializers.ModelSerializer):
     # CREATE / UPDATE delegados al service
     # ------------------------------
     def create(self, validated_data):
-        for address_data in validated_data:
-            Address.objects.create(**address_data)
-        return Address
-
+        return self.service.create_address(validated_data)
 
 

@@ -1,7 +1,5 @@
 from django.db import models
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
-from apps.supply.enums.tax_code_choice_enum import TaxCodeChoice  
-from django.core.validators import MinValueValidator, MaxValueValidator
 
 class Withholding(AbstractAudit):
     

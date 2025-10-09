@@ -30,12 +30,17 @@ class SupplierService:
             address_data = item.pop('address')
             created_address = self.repo_address.create(**address_data) 
             self.repo_supplier_address.create(
-                supplier=created_supplier,
-                address=created_address,
-                **addresses_data)
+                supplier = created_supplier,     
+                address = created_address,       
+                is_primary = item.get('is_primary', False),
+                address_type = item.get('address_type')
+            )
         
         for regimen_code in regimens_data:
-            self.repo.add_regimen(created_supplier, regimen_code)
+            logger.info(f"regimen_code: {regimen_code}")
+            self.repo_supplier_regimens.create(
+                supplier = created_supplier, 
+                income_tax_regimen = regimen_code)
 
         return created_supplier
 
@@ -49,14 +54,11 @@ class SupplierService:
         if regimens_data is not None:
             self.repo.clear_regimens(supplier)
             for regimen_code in regimens_data:
-                print(regimen_code)
                 self.repo.add_regimen(supplier, regimen_code)
         
         if addresses_data is not None:
-            print(addresses_data)
             self.repo.clear_addresses(supplier)
             for address in addresses_data:
-                print(address)
                 self.repo.add_address(supplier, address)
 
         # if withholdings_data is not None:

@@ -9,6 +9,7 @@ from apps.supply.serializers.supplier_regimen_serializer import SupplierRegimenS
 from apps.supply.serializers.income_tax_regimen_serializer import IncomeTaxRegimenSerializer
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
+from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 from apps.supply.enums.suspended_subjects_choice_enum import SuspendedSubjectsChoice
 from apps.supply.enums.tax_payer_choice_enum import TaxPayerChoice
 from rest_framework.exceptions import ValidationError
@@ -17,8 +18,14 @@ from rest_framework.exceptions import ValidationError
 # SUPPLIER SERIALIZER
 # ------------------------------
 class SupplierSerializer(serializers.ModelSerializer):
+    service = SupplierService()
     addresses = SupplierAddressSerializer(many=True, write_only=True, required=False)
-    regimens = SupplierRegimenSerializer(many=True, write_only=True, required=False)
+    regimens = serializers.PrimaryKeyRelatedField(
+        queryset=IncomeTaxRegimen.objects.all(),
+        many=True,
+        write_only=True,
+        required=False
+    )
     
     class Meta:
         model = Supplier
@@ -65,15 +72,14 @@ class SupplierSerializer(serializers.ModelSerializer):
         ]
         Formatter.capitalize_fields(data, ["name", "contact_person"], mode="title")
         return data
-
-
+    
     # ------------------------------
     # CREATE / UPDATE delegados al service
     # ------------------------------
     def create(self, validated_data):
         supplier_addresses_data = validated_data.pop('addresses', [])
         supplier_regimens_data = validated_data.pop('regimens', [])
-        return SupplierService.create_supplier(
+        return self.service.create_supplier(
                                     validated_data, 
                                     supplier_addresses_data, 
                                     supplier_regimens_data)
@@ -83,6 +89,6 @@ class SupplierSerializer(serializers.ModelSerializer):
         instance = super().update(instance, validated_data)
 
         if supplier_addresses_data is not None:
-            SupplierService.update_supplier_addresses(instance, supplier_addresses_data)
+            self.service.update_supplier_addresses(instance, supplier_addresses_data)
 
         return instance

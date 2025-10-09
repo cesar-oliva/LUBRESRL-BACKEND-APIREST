@@ -11,7 +11,7 @@ class DjangoRepository(BaseRepository[T]):
 
     def create(self, **data: dict) -> T:
         instance = self.model(**data)
-        instance.full_clean()  # Validación de Django (campos obligatorios, formatos, etc)
+        instance.full_clean()  
         instance.save()
         return instance
 

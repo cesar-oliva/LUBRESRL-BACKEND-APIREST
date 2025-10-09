@@ -10,7 +10,7 @@ class SupplierAddressSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = SupplierAddress
-        fields = '__all__'
+        exclude = ['supplier']
         
     # ------------------------------
     # REPRESENTACIÓN

@@ -8,9 +8,6 @@ from apps.supply.serializers.supplier_serializer import SupplierSerializer
 
 class SupplierViewSet(viewsets.ModelViewSet):
     permission_classes = [AllowAny]
-    # queryset = Supplier.objects.all().prefetch_related(
-    #     "addresses__town__city__state__country"
-    # ).order_by('name')
     serializer_class = SupplierSerializer
     queryset = SupplierSerializer.Meta.model.objects.filter(is_active = True)
     lookup_field = 'document_number'
