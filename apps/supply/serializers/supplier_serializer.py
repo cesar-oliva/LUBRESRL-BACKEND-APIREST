@@ -5,7 +5,7 @@ from apps.common.utils.formatting_util import Formatter
 from apps.common.enums.address_type_choice_enum import AddressTypeChoice
 from apps.common.serializers.address_serializer import AddressSerializer
 from apps.supply.serializers.supplier_address_serializer import SupplierAddressSerializer
-from apps.supply.serializers.supplier_regimen_serializer import SupplierRegimenSerializer
+from apps.supply.serializers.supplier_withholding_serializer import SupplierWithholdingSerializer
 from apps.supply.serializers.income_tax_regimen_serializer import IncomeTaxRegimenSerializer
 from apps.supply.enums.document_type_choice_enum import DocumentTypeChoice
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
@@ -19,6 +19,7 @@ from rest_framework.exceptions import ValidationError
 # ------------------------------
 class SupplierSerializer(serializers.ModelSerializer):
     service = SupplierService()
+    withholdings = SupplierWithholdingSerializer(source='supplier_withholdings', many=True, read_only=True)
     addresses = SupplierAddressSerializer(many=True, write_only=True, required=False)
     regimens = serializers.PrimaryKeyRelatedField(
         queryset=IncomeTaxRegimen.objects.all(),
@@ -38,6 +39,7 @@ class SupplierSerializer(serializers.ModelSerializer):
             "suspended_subjects",
             "regimens",
             "addresses",
+            "withholdings",
             "contact_person",
             "phone",
             "email",
@@ -52,15 +54,27 @@ class SupplierSerializer(serializers.ModelSerializer):
     # ------------------------------
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['document_type'] = DocumentTypeChoice(instance.document_type).label
-        data['tax_condition'] = TaxConditionChoice(instance.tax_condition).label
-        data['tax_payer'] = TaxPayerChoice(instance.tax_payer).label
+        data['document_type'] = {
+            "id": DocumentTypeChoice(instance.document_type).value, 
+            "name": DocumentTypeChoice(instance.document_type).label
+        }
+        data['tax_condition'] = {
+            "id": TaxConditionChoice(instance.tax_condition).value,
+            "name": TaxConditionChoice(instance.tax_condition).label,
+        }
+        data['tax_payer'] = {
+            "id": TaxPayerChoice(instance.tax_payer).value,
+            "name": TaxPayerChoice(instance.tax_payer).label
+        }
         data['suspended_subjects'] = SuspendedSubjectsChoice(instance.suspended_subjects).label
         supplier_addresses = instance.supplier_addresses.select_related('address')
         data['addresses'] = [
             {
                 "is_primary": sa.is_primary,
-                "address_type": AddressTypeChoice(sa.address_type).label,
+                "address_type": {
+                    "id": AddressTypeChoice(sa.address_type).value,
+                    "name": AddressTypeChoice(sa.address_type).label,
+                },
                 "address": AddressSerializer(sa.address).data,
             }
             for sa in supplier_addresses

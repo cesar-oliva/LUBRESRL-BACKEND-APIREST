@@ -17,7 +17,7 @@ class SupplierWithholding(AbstractAudit):
     def __str__(self):
         return f"{self.supplier} - {self.withholding.name}"
     
-    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor")
+    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, verbose_name="proveedor",related_name="supplier_withholdings")
     withholding = models.ForeignKey(Withholding, on_delete=models.CASCADE, verbose_name="retención")
     income_tax_regimen = models.ForeignKey(IncomeTaxRegimen, on_delete=models.CASCADE, verbose_name="régimen", null=True)
     default_tax_rate = models.DecimalField(

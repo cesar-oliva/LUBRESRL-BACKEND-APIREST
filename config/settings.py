@@ -221,36 +221,27 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # para produccion se debe decomentar el router + database
 
-# DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+DB_MODE = os.getenv("DB_MODE", "sqlite").lower()
 
-# DATABASES = {
-#     "default": {
-#         "NAME": os.getenv("DB_MYSQL_NAME"),
-#         "ENGINE": os.getenv("DB_MYSQL_ENGINE"),
-#         "USER": os.getenv("DB_MYSQL_USER"),
-#         "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
-#         "HOST": os.getenv("DB_MYSQL_HOST"),
-#         "PORT": os.getenv("DB_MYSQL_PORT"),
-#     },
-#     "tenant": {
-#         "ENGINE": "django.db.backends.mysql",
-#         "NAME": "dummy_for_tests",  
-#         "USER": "",
-#         "PASSWORD": "",
-#         "HOST": "",
-#         "PORT": "",
-#         "TEST": {
-#             "NAME": "test_tenant_db",
-#         }
-#     },
-# }
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+if DB_MODE == "mysql":
+    DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+    DATABASES = {
+        "default": {
+            "ENGINE": os.getenv("DB_MYSQL_ENGINE", "django.db.backends.mysql"),
+            "NAME": os.getenv("DB_MYSQL_NAME"),
+            "USER": os.getenv("DB_MYSQL_USER"),
+            "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
+            "HOST": os.getenv("DB_MYSQL_HOST", "localhost"),
+            "PORT": os.getenv("DB_MYSQL_PORT", "3306"),
+        }
     }
-} 
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators

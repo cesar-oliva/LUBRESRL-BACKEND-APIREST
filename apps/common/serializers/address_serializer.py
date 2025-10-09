@@ -29,10 +29,27 @@ class AddressSerializer(serializers.ModelSerializer):
     # ------------------------------
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['street_type'] = StreetTypeChoice(instance.street_type).label
-        data['town'] = { "state":Formatter.title_case(instance.town.city.state.name) if instance.town.city and instance.town.city.state else None,
-                         "town":Formatter.title_case(instance.town.name),
-                         "code":instance.town.code}
+        data['street_type'] = {
+            "id": StreetTypeChoice(instance.street_type).value,
+            "name": StreetTypeChoice(instance.street_type).label,
+        }
+        data['town'] = { 
+            "city": {
+                "id": instance.town.city.id,
+                "name": Formatter.title_case(instance.town.city.name),
+                "state":{
+                    "id": instance.town.city.state.id,
+                    "name": Formatter.title_case(instance.town.city.state.name),
+                    "country":{
+                        "id": instance.town.city.state.country.id,
+                        "name": Formatter.title_case(instance.town.city.state.country.name),
+                    }
+                },
+            },                           
+            "id": instance.town.id,                                     
+            "name": Formatter.title_case(instance.town.name),
+            "code": instance.town.code
+        }
         if instance.floor is None: data.pop('floor', None)
         if instance.apartment is None: data.pop('apartment', None)
         if instance.neighborhood is None: data.pop('neighborhood', None)

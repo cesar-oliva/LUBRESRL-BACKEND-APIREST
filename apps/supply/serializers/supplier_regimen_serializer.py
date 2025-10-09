@@ -9,3 +9,4 @@ class SupplierRegimenSerializer(serializers.ModelSerializer):
     class Meta:
         model = SupplierRegimen
         fields = ['code_regimen', 'description']
+        

@@ -7,7 +7,6 @@ class SupplierAddressSerializer(serializers.ModelSerializer):
     address = AddressSerializer()
     is_primary = serializers.BooleanField(default=False)
 
-
     class Meta:
         model = SupplierAddress
         exclude = ['supplier']
@@ -17,5 +16,8 @@ class SupplierAddressSerializer(serializers.ModelSerializer):
     # ------------------------------
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['address_type'] = AddressTypeChoice.choices(instance.address_type).label
+        data['address_type'] = {
+            "id": AddressTypeChoice.choices(instance.address_type).value,
+            "name": AddressTypeChoice.choices(instance.address_type).label,
+        }
         return data
