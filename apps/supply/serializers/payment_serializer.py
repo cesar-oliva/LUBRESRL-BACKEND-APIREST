@@ -40,6 +40,11 @@ class PaymentSerializer(serializers.ModelSerializer):
         ]
         depth = 0
 
+    
+    # ------------------------------
+    # REPRESENTACIÓN
+    # ------------------------------
+    
     # ===== Métodos para campos calculados =====
     def get_tax_condition(self, obj):
         if obj.supplier and obj.supplier.tax_condition is not None:

@@ -4,6 +4,7 @@ from rest_framework import routers
 from apps.supply.views.supplier_viewset import SupplierViewSet
 from apps.supply.views.document_type_viewset import DocumentTypeViewSet
 from apps.supply.views.tax_condition_viewset import TaxConditionViewSet
+from apps.supply.views.tax_payer_viewset import TaxPayerViewSet
 from apps.supply.views.letter_type_viewset import LetterTypeViewSet
 from apps.supply.views.receipt_type_viewset import ReceiptTypeViewSet
 from apps.supply.views.tax_code_viewset import TaxCodeViewSet
@@ -29,6 +30,7 @@ router.register(r"suspended-subjects", SuspendedSubjectsViewSet, basename="suspe
 router.register(r"supplier-withholdings", SupplierWithholdingViewSet, basename="supplier-withholdings")
 router.register(r"supplier-files", SupplierFileViewSet, basename="supplier-files")
 router.register(r"tax-regimen", IncomeTaxRegimenViewSet, basename="tax-regimen")
+router.register(r"tax-payer", TaxPayerViewSet, basename="tax-payer")
 router.register(r'supplier-options', SupplierChoicesViewSet, basename='supplier-choices')
 
 

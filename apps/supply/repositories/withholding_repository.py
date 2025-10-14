@@ -1,5 +1,5 @@
-from apps.supply.models import Withholding, SupplierWithholding
-from apps.common.repositories.django_repository import DjangoRepository
+from apps.supply.models import Withholding
+from apps.common.abstracts.repository_django_base_abstract import DjangoRepository
 
 
 class WithholdingRepository(DjangoRepository[Withholding]):
@@ -7,10 +7,3 @@ class WithholdingRepository(DjangoRepository[Withholding]):
         super().__init__(Withholding)
 
 
-    def upsert_supplier_withholding(self, supplier, withholding, regimen, defaults):
-        return SupplierWithholding.objects.update_or_create(
-            supplier=supplier,
-            withholding=withholding,
-            income_tax_regimen=regimen,
-            defaults=defaults,
-        )

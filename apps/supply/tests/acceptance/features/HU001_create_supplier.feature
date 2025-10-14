@@ -1,10 +1,3 @@
-# blank
-# blank=False → obligatorio en formularios / validaciones de Django (no se puede dejar vacío).
-# blank=True → se permite dejar vacío en formularios y validaciones.
-# null
-# null=False → el campo no puede ser NULL en la base de datos.
-# null=True → se permite que sea NULL en la base de datos.
-
 Feature: gestionar proveedor
   Como responsable de compras
   Quiero gestionar proveedores (alta, consulta, modificación y baja)

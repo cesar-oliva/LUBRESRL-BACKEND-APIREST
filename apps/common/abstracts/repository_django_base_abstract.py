@@ -1,6 +1,5 @@
-# apps/common/repositories/django_repository.py
 from django.db import models
-from typing import Type
+from typing import Type, List
 from .repository_base_abstract import BaseRepository, T
 
 class DjangoRepository(BaseRepository[T]):
@@ -26,4 +25,8 @@ class DjangoRepository(BaseRepository[T]):
         return self.model.objects.get(pk=id)
 
     def delete(self, instance: T) -> None:
-        instance.delete()
+        instance.is_status = False
+        instance.save(update_fields=["is_status"])
+
+    def list(self) -> List[T]:
+        return list(self.model.objects.all())

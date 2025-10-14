@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from apps.supply.models.supplier_model import Supplier
 from apps.supply.services.supplier_service import SupplierService
-from apps.common.utils.formatting_util import Formatter
+from apps.common.utils.formatting_text_util import FormatterText
 from apps.common.enums.address_type_choice_enum import AddressTypeChoice
 from apps.common.serializers.address_serializer import AddressSerializer
 from apps.supply.serializers.supplier_address_serializer import SupplierAddressSerializer
@@ -84,7 +84,7 @@ class SupplierSerializer(serializers.ModelSerializer):
             IncomeTaxRegimenSerializer(sa.income_tax_regimen).data
             for sa in supplier_regimens
         ]
-        Formatter.capitalize_fields(data, ["name", "contact_person"], mode="title")
+        FormatterText.capitalize_fields(data, ["name", "contact_person"], mode="title")
         return data
     
     # ------------------------------

@@ -1,6 +1,4 @@
 
-
-
 class WithholdingUtils:
     def __init__(self, non_taxable_minimum: float = 0):
         self.non_taxable_minimum = non_taxable_minimum
@@ -11,7 +9,6 @@ class WithholdingUtils:
 
     @staticmethod
     def calculate_iibb_withholding(base_amount: float, rate: float) -> float:
-        """Calculate IIBB withholding amount."""
         return round(base_amount * rate / 100, 2)
 
     @staticmethod
@@ -22,7 +19,7 @@ class WithholdingUtils:
     @staticmethod
     def calculate_net_amount(base_amount: float, withholding: float) -> float:
         return round(base_amount - withholding, 2)
-
+    
     # ------------------------------
     # Instance methods (with state)
     # ------------------------------

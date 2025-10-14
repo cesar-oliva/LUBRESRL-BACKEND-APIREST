@@ -51,7 +51,6 @@ class AbstractWithholdingDocument(AbstractAudit):
         verbose_name="Certificado PDF"
     )
   
-    
     def save(self, *args, **kwargs):
         creating = self._state.adding
         if not self.original_certificate_number:
@@ -79,3 +78,5 @@ class AbstractWithholdingDocument(AbstractAudit):
 
     def get_month(self):
         return self.date.month
+    
+   

@@ -1,4 +1,6 @@
 from django.db import models
+from django.utils import timezone
+from django.forms import ValidationError
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from .income_tax_regimen_model import IncomeTaxRegimen
 from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
@@ -28,11 +30,10 @@ class IncomeTax(AbstractAudit):
     default_tax_rate = models.DecimalField(
         default=0.00, max_digits=6, decimal_places=3, verbose_name="alícuota por defecto"
     )
-    start_date = models.DateField(verbose_name="vigencia desde", blank=False, null=True)
+    start_date = models.DateField(verbose_name="vigencia desde", default=timezone.now)
     valid_until = models.DateField(
         verbose_name="vigente hasta",
-        null=True,
-        blank=True,
+        default=timezone.now
     )
     amount_not_subject = models.DecimalField(
         max_digits=15,
@@ -69,3 +70,11 @@ class IncomeTax(AbstractAudit):
         if tax:
             return tax.default_tax_rate
         return None
+    
+        
+    def clean(self):
+        if self.tax_condition not in (
+            TaxConditionChoice.REGISTERED,
+            TaxConditionChoice.NOT_REGISTERED,
+        ):
+            raise ValidationError("Solo se permiten condiciones tributarias: Inscripto o No Inscripto.")

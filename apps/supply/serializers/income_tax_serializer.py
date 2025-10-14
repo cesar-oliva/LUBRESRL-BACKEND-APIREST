@@ -1,6 +1,5 @@
 from rest_framework import serializers
 from apps.supply.models.income_tax_model import IncomeTax
-from apps.common.utils.formatting_util import Formatter
 
 class IncomeTaxSerializer(serializers.ModelSerializer):
     class Meta:

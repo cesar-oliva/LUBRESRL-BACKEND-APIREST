@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
+from typing import Generic, TypeVar, List
 
 T = TypeVar("T")  # Tipo genérico para el modelo
 
@@ -20,4 +20,8 @@ class BaseRepository(ABC, Generic[T]):
 
     @abstractmethod
     def delete(self, instance: T) -> None:
+        pass
+    
+    @abstractmethod
+    def list(self) -> List[T]:
         pass

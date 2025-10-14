@@ -2,7 +2,7 @@ from rest_framework import serializers
 from apps.common.models.address_model import Address
 from apps.common.enums.street_type_choice_enum import StreetTypeChoice
 from apps.common.services.address_service import AddressService
-from apps.common.utils.formatting_util import Formatter
+from apps.common.utils.formatting_text_util import FormatterText
 
 class AddressSerializer(serializers.ModelSerializer):    
     service = AddressService()
@@ -36,18 +36,18 @@ class AddressSerializer(serializers.ModelSerializer):
         data['town'] = { 
             "city": {
                 "id": instance.town.city.id,
-                "name": Formatter.title_case(instance.town.city.name),
+                "name": FormatterText.title_case(instance.town.city.name),
                 "state":{
                     "id": instance.town.city.state.id,
-                    "name": Formatter.title_case(instance.town.city.state.name),
+                    "name": FormatterText.title_case(instance.town.city.state.name),
                     "country":{
                         "id": instance.town.city.state.country.id,
-                        "name": Formatter.title_case(instance.town.city.state.country.name),
+                        "name": FormatterText.title_case(instance.town.city.state.country.name),
                     }
                 },
             },                           
             "id": instance.town.id,                                     
-            "name": Formatter.title_case(instance.town.name),
+            "name": FormatterText.title_case(instance.town.name),
             "code": instance.town.code
         }
         if instance.floor is None: data.pop('floor', None)
@@ -57,12 +57,12 @@ class AddressSerializer(serializers.ModelSerializer):
         if instance.lot is None: data.pop('lot', None)
         if instance.house is None: data.pop('house', None)
         if instance.additional_reference is None: data.pop('additional_reference', None)
-        Formatter.capitalize_fields(data, ["street"], mode="title")
-        Formatter.capitalize_fields(data, ["street_type"], mode="title")
-        Formatter.capitalize_fields(data, ["apartment"], mode="title")
-        Formatter.capitalize_fields(data, ["neighborhood"], mode="title")
-        Formatter.capitalize_fields(data, ["additional_reference"], mode="title")
-        Formatter.capitalize_fields(data, ["raw_address"], mode="title")
+        FormatterText.capitalize_fields(data, ["street"], mode="title")
+        FormatterText.capitalize_fields(data, ["street_type"], mode="title")
+        FormatterText.capitalize_fields(data, ["apartment"], mode="title")
+        FormatterText.capitalize_fields(data, ["neighborhood"], mode="title")
+        FormatterText.capitalize_fields(data, ["additional_reference"], mode="title")
+        FormatterText.capitalize_fields(data, ["raw_address"], mode="title")
         return data
         
     # ------------------------------

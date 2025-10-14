@@ -35,6 +35,8 @@ class Supplier(AbstractCompany):
         IncomeTaxRegimen,
         through='supply.SupplierRegimen',
         related_name='%(class)s_regimens',
+        blank=True,
+        null=True,
     )
     
     

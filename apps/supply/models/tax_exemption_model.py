@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from django.core.exceptions import ValidationError
 
@@ -14,8 +15,8 @@ class TaxExemption(AbstractAudit):
         default=0.00,
         verbose_name="porcentaje de exclusión"
     )
-    exclusion_start_date = models.DateField(verbose_name="fecha de inicio de exclusión", null=True)
-    exclusion_expiration_date = models.DateField(verbose_name="fecha de expiración de exclusión", null=True)
+    exclusion_start_date = models.DateField(verbose_name="fecha de inicio de exclusión", default=timezone.now)
+    exclusion_expiration_date = models.DateField(verbose_name="fecha de expiración de exclusión", default=timezone.now)
 
     def __str__(self):
         return f"{self.exclusion_percentage}%"

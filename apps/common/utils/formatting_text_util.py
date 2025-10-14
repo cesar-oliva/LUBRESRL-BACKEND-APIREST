@@ -1,4 +1,4 @@
-class Formatter:
+class FormatterText:
     @staticmethod
     def capitalize_first(text):
         """Capitaliza solo la primera letra del string."""
@@ -23,7 +23,7 @@ class Formatter:
             last_key = keys[-1]
             if d and last_key in d and isinstance(d[last_key], str):
                 if mode == 'capitalize':
-                    d[last_key] = Formatter.capitalize_first(d[last_key])
+                    d[last_key] = FormatterText.capitalize_first(d[last_key])
                 elif mode == 'title':
-                    d[last_key] = Formatter.title_case(d[last_key])
+                    d[last_key] = FormatterText.title_case(d[last_key])
         return data

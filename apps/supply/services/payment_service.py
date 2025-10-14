@@ -1,17 +1,24 @@
-from apps.supply.models.payment_withholding_model import PaymentWithholding
+from django.db import transaction
+from apps.supply.builders.payment_builder import PaymentBuilder
 
 
 class PaymentService:
-    @staticmethod
-    def generate_withholdings(payment):
-        if not payment.taxable_base:
-            return
-        
-        for withholding in payment.supplier.withholdings.all():
-            PaymentWithholding.objects.create(
-                payment=payment,
-                withholding=withholding,
-                amount=payment.taxable_base * withholding.default_tax_rate / 100
-            )
-        payment.is_processed = True
+
+    @transaction.atomic
+    def create_payment(self, supplier_data, payment_data, withholdings_data=None): 
+        builder = PaymentBuilder()
+
+        payment = (
+            builder
+            .with_supplier(supplier_data)
+            .with_issue_date(payment_data.issue_date)
+            .with_amount(payment_data.amount)
+            .with_withholdings(withholdings_data)
+            .calculate_taxable_base()
+            .calculate_final_amounts()
+            .build()
+        )
+
         payment.save()
+
+        return payment

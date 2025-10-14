@@ -1,6 +1,8 @@
 from django.db import models
+from django.utils import timezone
 from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from apps.supply.models.withholding_model import Withholding
+from apps.supply.enums.tax_condition_choice_enum import TaxConditionChoice
 
 
 class IncomeTaxRegimen(AbstractAudit):
@@ -14,7 +16,7 @@ class IncomeTaxRegimen(AbstractAudit):
     
     
     withholding = models.ForeignKey(Withholding, on_delete=models.CASCADE, related_name="withholding", verbose_name="retención")
-    resolution = models.CharField(max_length=50, verbose_name="resolución",blank=False, null=True)
+    resolution = models.CharField(max_length=50, verbose_name="resolución",default='0')
     code_regimen = models.CharField(max_length=50,primary_key=True, verbose_name="código")
-    description = models.CharField(max_length=250, verbose_name="descripción")
-
+    description = models.CharField(max_length=250, verbose_name="descripción",default='')
+ 
