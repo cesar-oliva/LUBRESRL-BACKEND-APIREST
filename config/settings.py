@@ -304,6 +304,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
     ],
+    "EXCEPTION_HANDLER": "apps.common.models.exceptions.custom_exception_handler",
 }
 
 SIMPLE_JWT = {
