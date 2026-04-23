@@ -11,9 +11,11 @@ from apps.supply.views.tax_code_viewset import TaxCodeViewSet
 from apps.supply.views.suspended_subjects_viewset import SuspendedSubjectsViewSet
 from apps.supply.views.supplier_withholding_viewset import SupplierWithholdingViewSet
 from apps.supply.views.payment_viewset import PaymentViewSet
-from apps.supply.views.supplier_file_upload_viewset import SupplierFileViewSet
+from apps.supply.views.supplier_file_viewset import SupplierFileViewSet
 from apps.supply.views.income_tax_regimen_viewset import IncomeTaxRegimenViewSet
 from apps.supply.views.supplier_choice_option_viewset import SupplierChoicesViewSet
+from apps.supply.views.supplier_file_upload_viewset import SupplierFileUploadViewSet
+from apps.supply.views.supplier_file_query_viewset import SupplierFileQueryViewSet
 
 
 router = routers.DefaultRouter()
@@ -28,10 +30,12 @@ router.register(r"tax-codes", TaxCodeViewSet, basename="tax-codes")
 router.register(r"payments", PaymentViewSet, basename="payments")
 router.register(r"suspended-subjects", SuspendedSubjectsViewSet, basename="suspended-subjects")
 router.register(r"supplier-withholdings", SupplierWithholdingViewSet, basename="supplier-withholdings")
-router.register(r"supplier-files", SupplierFileViewSet, basename="supplier-files")
 router.register(r"tax-regimen", IncomeTaxRegimenViewSet, basename="tax-regimen")
 router.register(r"tax-payer", TaxPayerViewSet, basename="tax-payer")
 router.register(r'supplier-options', SupplierChoicesViewSet, basename='supplier-choices')
+router.register(r"supplier-files", SupplierFileViewSet, basename="supplier-files")
+router.register(r'supplier-files-upload', SupplierFileUploadViewSet, basename="supplier-files-upload")
+router.register(r'supplier-files-query', SupplierFileQueryViewSet, basename="supplier-files-query")
 
 
 urlpatterns = [

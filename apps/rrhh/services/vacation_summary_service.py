@@ -107,9 +107,7 @@ class VacationSummaryService(VacationSummaryCalculator):
             total_saturdays += saturdays
 
             logger.debug(
-                f"Trip {
-                    trip.start_date} to {
-                    trip.end_date}: Used Days={used_days}, Weekdays={weekdays}, Saturdays={saturdays}"
+                f"Trip {trip.start_date} to {trip.end_date}: Used Days={used_days}, Weekdays={weekdays}, Saturdays={saturdays}"
             )
 
         total_vacation_days += calculate_adjustment(

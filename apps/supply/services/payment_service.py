@@ -3,6 +3,10 @@ from apps.supply.builders.payment_builder import PaymentBuilder
 
 
 class PaymentService:
+    
+    # =========================
+    # CREA UN PAGO CON SUS RESPECTIVAS RETENCIONES EN LA FUENTE
+    # =========================
 
     @transaction.atomic
     def create_payment(self, supplier_data, payment_data, withholdings_data=None): 

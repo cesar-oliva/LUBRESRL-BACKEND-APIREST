@@ -55,9 +55,9 @@ ALLOWED_HOSTS = [
     os.getenv("HOST_IP"),
     "localhost",
     "127.0.0.1",
-    "intrasrl.local",
-    "lubresrl.local",
-    "tenant.local",
+    "sarha.intrasrl.local",
+    "sarha.lubresrl.local",
+    "sarha.tenant.local",
     "::1",
     "testserver",
 ]
@@ -87,6 +87,7 @@ THIRD_PARTY_APPS = [
     "rest_framework_simplejwt",
     "import_export",
     "drf_yasg",
+    "drf_spectacular",
     "corsheaders",
     "django_static_fontawesome",
     "easyaudit",
@@ -179,12 +180,8 @@ ROOT_URLCONF = "config.urls"
 CORS_ORIGIN_ALLOW_ALL = True
 
 CORS_ALLOWED_ORIGINS = (
-    "http://localhost:3000",
-    "http://192.168.20.253:3000",
-    "http://192.168.20.253:5173",
-    "http://tenant.local:5173",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "http://192.168.1.13:5174",
+    "http://tenant.local:5174",
 )
 
 CORS_ALLOW_HEADERS = list(default_headers) + [
@@ -221,27 +218,21 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # para produccion se debe decomentar el router + database
 
-DB_MODE = os.getenv("DB_MODE", "sqlite").lower()
 
-if DB_MODE == "mysql":
-    DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
-    DATABASES = {
-        "default": {
-            "ENGINE": os.getenv("DB_MYSQL_ENGINE", "django.db.backends.mysql"),
-            "NAME": os.getenv("DB_MYSQL_NAME"),
-            "USER": os.getenv("DB_MYSQL_USER"),
-            "PASSWORD": os.getenv("DB_MYSQL_PASSWORD"),
-            "HOST": os.getenv("DB_MYSQL_HOST", "localhost"),
-            "PORT": os.getenv("DB_MYSQL_PORT", "3306"),
-        }
+DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+DATABASES = {
+    "default": {
+        "ENGINE": os.getenv("DB_MYSQL_ENGINE", "django.db.backends.mysql"),
+        "NAME": os.getenv("DB_MYSQL_NAME", "sarha_api_admin"),
+        "USER": os.getenv("DB_MYSQL_USER", "admin"),
+        "PASSWORD": os.getenv("DB_MYSQL_PASSWORD", "Lubresrl"),
+        "HOST": os.getenv("DB_MYSQL_HOST", "sarha-mysql-dev"),
+        "PORT": os.getenv("DB_MYSQL_PORT", "3306"),
+        "OPTIONS": {
+            "charset": "utf8mb4",
+        },
     }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
-        }
-    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
@@ -304,8 +295,12 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
     ],
-    "EXCEPTION_HANDLER": "apps.common.models.exceptions.custom_exception_handler",
+    "EXCEPTION_HANDLER": "apps.common.exceptions.exception_handler.custom_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
+
+
+
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=120),  # Duración del access token

@@ -1,5 +1,6 @@
 import logging
 import sys
+import os
 from django.core.cache import cache
 from django.db import connections
 from apps.tenant.models.tenant_model import Tenant
@@ -40,8 +41,8 @@ def loadDynamicDatabases(force_reload=False):
                     "NAME": tenant.db_name,
                     "USER": tenant.db_user,
                     "PASSWORD": password,
-                    "HOST": tenant.db_host or "localhost",
-                    "PORT": tenant.db_port or "3306",
+                    "HOST": tenant.db_host or os.getenv("DB_MYSQL_HOST"),
+                    "PORT": tenant.db_port or os.getenv("DB_MYSQL_PORT", "3306"),
                     "TIME_ZONE": "America/Argentina/Buenos_Aires",
                     "CONN_HEALTH_CHECKS": True,
                     "CONN_MAX_AGE": 0,

@@ -17,10 +17,7 @@ class MediaPathBuilder:
         ext = file_name.split(".")[-1].lower()
 
         if self.allowed_extensions and ext not in self.allowed_extensions:
-            raise ValueError(
-                f"Extensión '{ext}' no permitida. Solo se permiten: {
-                    self.allowed_extensions}"
-            )
+            raise ValueError(f"Extensión '{ext}' no permitida.")
 
         unique_name = f"{uuid.uuid4()}.{ext}"
         return os.path.join(

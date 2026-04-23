@@ -23,6 +23,18 @@ class SupplierRepository(DjangoRepository[Supplier]):
         self.repo_withholding = WithholdingRepository()
         self.repo_income_tax = IncomeTaxRepository()
     
+    def create_supplier_with_relations(self, supplier_data, addresses_data, regimens_data):
+        supplier = self.create(**supplier_data)
+
+        if addresses_data:
+            self.repo_supplier_address.create(supplier, addresses_data)
+
+        if regimens_data:
+            self.repo_supplier_regimens.create(supplier, regimens_data)
+            self.repo_supplier_withholding.add_wittholdings(supplier, regimens_data)
+
+        return supplier
+    
     def get_by_id(self, document_number: str) -> Supplier:
         return self.model.objects.get(document_number=document_number)
     

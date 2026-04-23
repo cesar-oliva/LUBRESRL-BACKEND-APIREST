@@ -5,7 +5,7 @@ from apps.common.abstracts.audit_base_abstract import AbstractAudit
 from .supplier_model import Supplier
 from apps.supply.enums.letter_type_choice_enum import LetterTypeChoice
 from apps.supply.enums.receipt_type_choice_enum import ReceiptTypeChoice
-from apps.supply.utils.format_voucher_number_util import format_voucher_number
+from apps.common.utils.format_voucher_number_util import format_voucher_number
 
 class Payment(AbstractAudit):
 

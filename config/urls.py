@@ -11,6 +11,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from graphene_django.views import GraphQLView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -64,4 +65,10 @@ urlpatterns = [
         name="schema-redoc",
     ),
     path("graphql", GraphQLView.as_view(graphiql=True)),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),
 ]
+
+
+
+

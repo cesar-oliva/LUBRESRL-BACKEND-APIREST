@@ -1,6 +1,5 @@
-import os
 from django.utils.safestring import mark_safe
-
+import os
 
 class ImagePreviewBuilder:
     def __init__(self, width=50, height=50, alt_text="Preview", base_url=None):
@@ -12,13 +11,8 @@ class ImagePreviewBuilder:
     def __call__(self, image):
         if image and hasattr(image, "url"):
             return mark_safe(
-                f'<img src="{
-                    self.base_url}{
-                    image.url}" '
-                f'width="{
-                    self.width}" height="{
-                    self.height}" alt="{
-                        self.alt_text}" />'
+                f'<img src="{self.base_url}{image.url}" '
+                f'width="{self.width}" height="{self.height}" alt="{self.alt_text}" />'
             )
         return "No Image"
 

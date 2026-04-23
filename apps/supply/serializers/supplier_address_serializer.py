@@ -4,20 +4,13 @@ from apps.common.enums.address_type_choice_enum import AddressTypeChoice
 from rest_framework import serializers
 
 class SupplierAddressSerializer(serializers.ModelSerializer):
-    address = AddressSerializer()
-    is_primary = serializers.BooleanField(default=False)
+    address = AddressSerializer(read_only=True)
 
     class Meta:
         model = SupplierAddress
         exclude = ['supplier']
         
-    # ------------------------------
-    # REPRESENTACIÓN
-    # ------------------------------
-    def to_representation(self, instance):
-        data = super().to_representation(instance)
-        data['address_type'] = {
-            "id": AddressTypeChoice.choices(instance.address_type).value,
-            "name": AddressTypeChoice.choices(instance.address_type).label,
-        }
-        return data
+
+    
+    
+

@@ -15,30 +15,22 @@ class SupplierService:
         self.repo_withholding = WithholdingRepository()
 
     @transaction.atomic
-    def create_supplier(self, supplier_data, addresses_data, regimens_data = None):
+    def create_supplier(self, supplier_data, addresses_data=None, regimens_data = None):
+        """
+            Use case: Create Supplier
+            Orquesta la creación completa de un proveedor dentro de una transacción atómica.
+            Responsabilidad:
+            - Delegar creación del agregado al repository
+            - Garantizar consistencia transaccional
+            - Manejar errores de negocio y errores inesperados
+            No contiene lógica de persistencia ni reglas de dominio.
+        """
         try:
-            if not addresses_data:
-                raise ValidationError({"addresses": "At least one address is required"})
-            
-            created_supplier = self.repo_supplier.create(**supplier_data)
-            
-            if addresses_data is not None:
-                self.repo_supplier.add_address(
-                    supplier=created_supplier,
-                    addresses_data=addresses_data
-                )
-            if regimens_data is not None:
-                self.repo_supplier.add_regimens(
-                    supplier=created_supplier,
-                    regimens_data=regimens_data
-                )
-                
-            self.repo_supplier.add_wittholdings(
-                supplier=created_supplier,
-                regimens_data=regimens_data
+            return self.repo_supplier.create_supplier_with_relations(
+                supplier_data=supplier_data,
+                addresses_data=addresses_data or [],
+                regimens_data=regimens_data or []
             )
-                
-            return created_supplier
         except ValidationError as e:
             logger.warning(f"Validation error creating supplier: {e}")
             raise  

@@ -20,28 +20,22 @@ class TenantContextMiddleware:
             tenant_alias = "default"
         else:
             # Aceptar dominios como 'lubresrl.localhost'
-            tenant_alias = parts[0] if len(parts) >= 2 else "default"
+            #tenant_alias = parts[0] if len(parts) >= 2 else "default"
+            tenant_alias = parts[1] if len(parts) >= 3 else parts[0] if len(parts) == 2 else "default"
 
         try:
             tenant_obj = Tenant.objects.get(db_alias=tenant_alias)
             db_alias = tenant_obj.db_alias
-            logger.debug(
-                f"[TENANT] Tenant encontrado: {
-                    tenant_obj.db_name} (DB: {db_alias})"
-            )
+            logger.debug(f"[TENANT] Tenant encontrado: {tenant_obj.db_name} (DB: {db_alias})")
         except Tenant.DoesNotExist:
             db_alias = "default"
-            logger.warning(
-                f"[TENANT] No se encontró tenant para alias: {tenant_alias}, usando 'default'"
-            )
+            logger.warning(f"[TENANT] No se encontró tenant para alias: {tenant_alias}, usando 'default'")
 
         request.tenant_db = db_alias
         setCurrentTenant(db_alias)
 
         logger.debug(
-            f"[TENANT] Tenant activo: {tenant_alias} (DB: {db_alias}) (URL: {
-                request.path})"
-        )
+            f"[TENANT] Tenant activo: {tenant_alias} (DB: {db_alias}) (URL: {request.path})")
 
         response = self.get_response(request)
 
