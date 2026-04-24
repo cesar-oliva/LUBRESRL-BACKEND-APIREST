@@ -9,11 +9,24 @@ from apps.supply.models.supplier_model import Supplier
 from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 
 
-class SupplierWithholdingService:
+class SupplierWithholdingGrossService:
+    """
+    Servicio encargado de actualizar o crear las retenciones de tipo
+    Ingresos Brutos (retención fija 924) para todos los proveedores.
+
+    Responsabilidad:
+    - Procesar registros ya parseados (CUIT + porcentaje)
+    - Mapear proveedores existentes en el sistema
+    - Crear o actualizar SupplierWithholding para la retención 924
+    - Aplicar vigencia mensual automática (inicio/fin de mes)
+    """
 
     @staticmethod
     def update_from_records(records: list) -> dict:
-
+        """
+        Procesa una lista de registros de retenciones y actualiza
+        la información de SupplierWithholding para todos los proveedores.
+        """
         gross_income_wh = Withholding.objects.filter(pk=924).first()
         if not gross_income_wh:
             raise AppError(
@@ -21,16 +34,8 @@ class SupplierWithholdingService:
                 code="withholding_not_found",
                 status=500,
             )
-
-        regime = IncomeTaxRegimen.objects.filter(pk="00").first()
-        if not regime:
-            raise AppError(
-                message="No existe el régimen 00",
-                code="regime_not_found",
-                status=500,
-            )
-
-        # 🔥 optimización: mapear registros una sola vez
+        regime = None 
+        
         record_map = {
             str(r.get("CUIT")): r
             for r in records

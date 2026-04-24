@@ -27,7 +27,6 @@ class SupplierFileQueryViewSet(viewsets.ViewSet):
     # =========================================================
     @action(detail=False, methods=["get"], url_path="search-by-cuit/(?P<cuit>[^/]+)")
     def search_by_cuit(self, request, cuit=None):
-
         json_folder = os.path.join(
             settings.MEDIA_ROOT,
             "documents/supply/withholding",
@@ -60,11 +59,7 @@ class SupplierFileQueryViewSet(viewsets.ViewSet):
                 )
 
         if not results:
-            raise AppError(
-                message="CUIT no encontrado",
-                code="cuit_not_found",
-                status=404,
-            )
+            return Response([], status=status.HTTP_200_OK)
 
         return Response(results, status=status.HTTP_200_OK)
 

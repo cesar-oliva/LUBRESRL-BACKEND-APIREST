@@ -8,13 +8,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.permissions import IsAuthenticated
 
 from apps.common.exceptions.errors import AppError
-from apps.supply.models.supplier_file_model import SupplierFile
 
-from apps.supply.services.uploaded_supplier_tax_service import (
-    UploadSupplierTaxService,
-)
-from apps.supply.services.supplier_file_service import SupplierFileService
-from apps.supply.services.supplier_withholding_service import SupplierWithholdingService
+from apps.supply.services.supplier_file_upload_service import SupplierFileUploadService
 
 
 class SupplierFileUploadViewSet(viewsets.ViewSet):
@@ -30,10 +25,6 @@ class SupplierFileUploadViewSet(viewsets.ViewSet):
     # UPLOAD FILE
     # =========================================================
     def create(self, request):
-        """
-        POST /supplier-files-upload/
-        (DRF usa create en ViewSet sin ModelViewSet)
-        """
 
         uploaded_file = request.FILES.get("supplierFile")
 
@@ -51,28 +42,15 @@ class SupplierFileUploadViewSet(viewsets.ViewSet):
                 status=400,
             )
 
-        raw = uploaded_file.read()
+        service = SupplierFileUploadService()
 
-        # 🔥 SERVICE 1: parseo archivo
-        result = UploadSupplierTaxService.process(
-            raw,
-            uploaded_file,
-        )
-
-        # 🔥 SERVICE 2: persistencia archivo
-        supplier_file = SupplierFileService.create_file_record(result)
-
-        # 🔥 SERVICE 3: update retenciones
-        withholding_updates = SupplierWithholdingService.update_from_records(
-            result.get("records", [])
-        )
+        result = service.execute(uploaded_file)
 
         return Response(
             {
                 "ok": True,
                 "message": "Archivo procesado correctamente",
                 "data": result,
-                "withholding_updates": withholding_updates,
             },
             status=status.HTTP_201_CREATED,
         )

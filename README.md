@@ -28,3 +28,21 @@ TENANT_PASSWORD="" # clave para los usuarios admin de cada tenant
 
 6- Realizar la migracion para cada uno de los tenants Ingresar ./script/migrate
 7- crear el superusuario de cada tenant Ingresar ./script/create_superuser_tenant
+
+HTTP Request
+   ↓
+VIEW (DRF)
+   ↓
+SERVICE (orquestador)
+   ↓
+PIPELINE (parseo)
+   ↓
+RULES (negocio)
+   ↓
+BUILDER (paths)
+   ↓
+STORAGE (filesystem)
+   ↓
+REPOSITORY (DB)
+   ↓
+MODEL

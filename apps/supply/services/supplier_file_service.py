@@ -1,24 +1,25 @@
 import os
 from django.conf import settings
+from apps.supply.repositories.supplier_file_repository import SupplierFileRepository
 
-from apps.supply.models.supplier_file_model import SupplierFile
 
 class SupplierFileService:
 
-    @staticmethod
-    def create_file_record(data: dict):
-        if "txt_file" not in data:
+    def __init__(self):
+        self.repo = SupplierFileRepository()
+
+    def create_file_record(self, data: dict):
+
+        if "file_path" not in data:
             raise AppError(
-                message="El pipeline no devolvió txt_file",
-                code="missing_txt_file",
+                message="El pipeline no devolvió file_path",
+                code="missing_file_path",
                 status=500,
                 details=data
             )
 
-        file_path = data["txt_file"].split("supply/")[-1]
-
-        return SupplierFile.objects.create(
-            file=f"documents/supply/{file_path}",
-            processed=True,
-            processing_log=f"Filas: {data.get('rows')} | Encoding: {data.get('encoding')}",
+        return self.repo.create(
+            file=data["file_path"],
+            processed=data.get("processed", True),
+            processing_log=data.get("log"),
         )
