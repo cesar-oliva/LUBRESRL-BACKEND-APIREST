@@ -11,21 +11,51 @@ from apps.supply.models.income_tax_regimen_model import IncomeTaxRegimen
 
 class SupplierWithholdingGrossService:
     """
-    Servicio encargado de actualizar o crear las retenciones de tipo
-    Ingresos Brutos (retención fija 924) para todos los proveedores.
+    Servicio encargado de sincronizar las retenciones de Ingresos Brutos (IIBB)
+    para todos los proveedores en base a registros externos procesados.
 
-    Responsabilidad:
-    - Procesar registros ya parseados (CUIT + porcentaje)
-    - Mapear proveedores existentes en el sistema
-    - Crear o actualizar SupplierWithholding para la retención 924
-    - Aplicar vigencia mensual automática (inicio/fin de mes)
+    Responsabilidad principal:
+        - Recibir registros ya parseados (CUIT + porcentaje)
+        - Mapear proveedores existentes en el sistema
+        - Crear o actualizar registros de SupplierWithholding
+        - Aplicar automáticamente vigencia mensual
+        - Mantener sincronización de la retención fija 924
+
+    Reglas de negocio:
+        - Solo se procesa la retención con ID 924
+        - La vigencia se define por mes calendario actual
+        - Si el proveedor no tiene match en los registros, se ignora
     """
-
+    
     @staticmethod
     def update_from_records(records: list) -> dict:
         """
-        Procesa una lista de registros de retenciones y actualiza
-        la información de SupplierWithholding para todos los proveedores.
+        Sincroniza las retenciones de todos los proveedores a partir
+        de una lista de registros externos.
+
+        Flujo:
+            1. Obtiene la retención fija (ID 924).
+            2. Construye un mapa CUIT → registro para acceso rápido.
+            3. Recorre todos los proveedores del sistema.
+            4. Busca coincidencia por CUIT.
+            5. Convierte y valida el porcentaje.
+            6. Crea o actualiza SupplierWithholding.
+            7. Aplica vigencia mensual automática.
+
+        Args:
+            records (list): Lista de registros ya parseados con estructura:
+                - CUIT (str)
+                - PORCENTAJE (str | float)
+
+        Returns:
+            dict:
+                - updated (int): Cantidad de registros actualizados.
+                - created (int): Cantidad de registros creados.
+
+        Raises:
+            AppError:
+                - Si no existe la retención 924.
+                - Si el formato del porcentaje es inválido.
         """
         gross_income_wh = Withholding.objects.filter(pk=924).first()
         if not gross_income_wh:
@@ -42,7 +72,7 @@ class SupplierWithholdingGrossService:
             if r.get("CUIT")
         }
 
-        suppliers = Supplier.objects.all()
+        suppliers = Supplier.objects.iterator()
 
         updated, created = 0, 0
 

@@ -21,7 +21,7 @@ class SupplierFileViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     """
     queryset = SupplierFile.objects.all().order_by("-uploaded_at")
     serializer_class = SupplierFileSerializer
-    #permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated]
     
 
     

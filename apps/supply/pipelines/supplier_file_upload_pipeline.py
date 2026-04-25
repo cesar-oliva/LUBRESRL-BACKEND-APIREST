@@ -12,10 +12,34 @@ logger = logging.getLogger(__name__)
 
 
 class SupplierFileUploadPipeline:
+    """
+    Pipeline encargado de procesar archivos de proveedores:
+    validación, decodificación, parseo y verificación de resultados.
+    """
 
     @staticmethod
     def run(raw: bytes, uploaded_file=None):
+        """
+        Ejecuta el flujo completo de procesamiento de un archivo.
 
+        Args:
+            raw (bytes): Contenido binario del archivo subido.
+            uploaded_file (optional): Objeto archivo original (opcional, útil para logging o metadata).
+
+        Returns:
+            dict:
+                - records (list[dict]): Registros parseados del archivo.
+                - raw (bytes): Contenido original del archivo.
+
+        Flujo:
+            1. Valida que el archivo no esté vacío.
+            2. Decodifica el contenido (UTF-8).
+            3. Parsea el contenido a registros estructurados.
+            4. Valida que existan registros válidos.
+
+        Raises:
+            AppError: En caso de errores de validación, decoding o parseo.
+        """
         # =========================================================
         # 1. VALIDACIÓN
         # =========================================================

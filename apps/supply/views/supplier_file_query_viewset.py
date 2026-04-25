@@ -9,57 +9,64 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 
+from apps.supply.services.supplier_file_query_service import SupplierFileQueryService
+from apps.supply.storage.supplier_file_storage import SupplierFileStorage
+
 from apps.common.exceptions.errors import AppError
 
 
 class SupplierFileQueryViewSet(viewsets.ViewSet):
     """
-    Responsabilidad única:
-    - Consultar archivos procesados
-    - Buscar CUIT
-    - Ver JSON
-    """
+    ViewSet responsable de la consulta de archivos procesados de proveedores.
 
+    Responsabilidad:
+        - Buscar registros procesados por CUIT
+        - Acceder a archivos JSON generados por el pipeline
+        - Exponer datos históricos de retenciones
+
+    Arquitectura:
+        API → ViewSet → lectura de filesystem (JSON) → respuesta
+
+    Nota:
+        - Este ViewSet no modifica datos.
+        - Solo realiza lectura de archivos generados previamente.
+        - Depende directamente del filesystem (MEDIA_ROOT).
+    """
     permission_classes = [IsAuthenticated]
+    
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.service = SupplierFileQueryService()
+        self.storage = SupplierFileStorage()
 
     # =========================================================
     # SEARCH BY CUIT
     # =========================================================
     @action(detail=False, methods=["get"], url_path="search-by-cuit/(?P<cuit>[^/]+)")
     def search_by_cuit(self, request, cuit=None):
-        json_folder = os.path.join(
-            settings.MEDIA_ROOT,
-            "documents/supply/withholding",
-        )
+        """
+        Busca registros de retenciones asociados a un CUIT específico
+        dentro de todos los archivos JSON procesados.
 
-        if not os.path.exists(json_folder):
-            raise AppError(
-                message="Carpeta no encontrada",
-                code="folder_not_found",
-                status=500,
-            )
+        Flujo:
+            1. Ubica la carpeta base de archivos procesados.
+            2. Itera sobre cada carpeta mensual.
+            3. Busca el archivo JSON correspondiente.
+            4. Carga y filtra registros por CUIT.
+            5. Retorna coincidencias acumuladas.
 
-        results = []
+        Args:
+            cuit (str): CUIT a buscar.
 
-        for folder_name in os.listdir(json_folder):
-            folder_path = os.path.join(json_folder, folder_name)
+        Returns:
+            Response (200):
+                - list[dict]: Registros que coinciden con el CUIT.
 
-            if not os.path.isdir(folder_path):
-                continue
-
-            json_file_path = os.path.join(folder_path, f"{folder_name}.json")
-
-            if not os.path.exists(json_file_path):
-                continue
-
-            with open(json_file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                results.extend(
-                    [r for r in data if r.get("CUIT") == cuit]
-                )
-
-        if not results:
-            return Response([], status=status.HTTP_200_OK)
+        Raises:
+            AppError:
+                - Si la carpeta base no existe.
+        """
+        results = self.service.search_by_cuit(cuit)
 
         return Response(results, status=status.HTTP_200_OK)
 
@@ -68,27 +75,29 @@ class SupplierFileQueryViewSet(viewsets.ViewSet):
     # =========================================================
     @action(detail=False, methods=["get"], url_path="v(?P<folder_name>[^/.]+)")
     def view_json(self, request, folder_name=None):
+        """
+        Expone el contenido de un archivo JSON como stream HTTP.
 
-        folder_path = os.path.join(
-            settings.MEDIA_ROOT,
-            f"documents/supply/withholding/{folder_name}",
-        )
+        Flujo:
+            1. Construye la ruta del archivo JSON por período.
+            2. Valida existencia del archivo.
+            3. Abre el archivo en modo streaming.
+            4. Retorna respuesta tipo StreamingHttpResponse.
 
-        json_file_path = os.path.join(folder_path, f"{folder_name}.json")
+        Args:
+            folder_name (str): Nombre del período (YYYY-MM).
 
-        if not os.path.exists(json_file_path):
-            raise AppError(
-                message="JSON no encontrado",
-                code="json_not_found",
-                status=404,
-            )
+        Returns:
+            StreamingHttpResponse:
+                - Contenido del JSON en formato application/json.
 
-        def file_iterator(file_path, chunk_size=8192):
-            with open(file_path, "rb") as f:
-                while chunk := f.read(chunk_size):
-                    yield chunk
+        Raises:
+            AppError:
+                - Si el archivo JSON no existe.
+        """
+        path = self.service.get_json_stream_path(folder_name)
 
         return StreamingHttpResponse(
-            file_iterator(json_file_path),
+            self.storage.stream_file(path),
             content_type="application/json",
         )

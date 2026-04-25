@@ -1,7 +1,3 @@
-import calendar
-import datetime
-from decimal import Decimal
-
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
@@ -14,9 +10,21 @@ from apps.supply.services.supplier_file_upload_service import SupplierFileUpload
 
 class SupplierFileUploadViewSet(viewsets.ViewSet):
     """
+    ViewSet responsable de la carga de archivos de proveedores.
+
     Responsabilidad única:
-    - Subir archivo .txt
-    - Delegar procesamiento a services
+        - Recibir archivo desde la API (multipart/form-data)
+        - Validar formato básico del archivo
+        - Delegar todo el procesamiento al service layer
+        - Retornar respuesta HTTP estructurada
+
+    Arquitectura:
+        Request → ViewSet → Service → Pipeline → Storage/DB
+
+    Nota:
+        - No contiene lógica de negocio.
+        - No procesa el contenido del archivo.
+        - Solo valida entrada mínima y delega ejecución.
     """
     permission_classes = [IsAuthenticated]
     parser_classes = (MultiPartParser, FormParser)
@@ -25,6 +33,27 @@ class SupplierFileUploadViewSet(viewsets.ViewSet):
     # UPLOAD FILE
     # =========================================================
     def create(self, request):
+        """
+        Endpoint de carga de archivo de proveedores.
+
+        Flujo:
+            1. Obtiene el archivo desde request.FILES.
+            2. Valida que exista el archivo.
+            3. Valida formato (.txt).
+            4. Llama al servicio de procesamiento.
+            5. Devuelve resultado estructurado.
+
+        Returns:
+            Response (201):
+                - ok (bool)
+                - message (str)
+                - data (dict): resultado del procesamiento del archivo
+
+        Raises:
+            AppError:
+                - Si no se envía archivo.
+                - Si el formato del archivo no es .txt.
+        """
 
         uploaded_file = request.FILES.get("supplierFile")
 
