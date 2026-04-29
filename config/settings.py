@@ -120,7 +120,9 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     # 🔐 Seguridad
     "django.middleware.security.SecurityMiddleware",
-    # 🏢 Detectar tenant lo antes posible
+    # ⚡ SERVIR STATIC FILES (TE FALTA ESTO)
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+     # 🏢 Detectar tenant lo antes posible
     "apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware",
     # 📦 Ahora sí sesiones, autenticación, auditoría
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -277,6 +279,8 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),
 ]
 STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
