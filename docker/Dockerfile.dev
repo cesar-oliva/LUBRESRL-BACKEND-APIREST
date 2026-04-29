@@ -1,17 +1,13 @@
 FROM python:3.11-slim
 
-# =========================
-# CONFIGURACIÓN BASE
-# =========================
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# =========================
-# DEPENDENCIAS SISTEMA
-# =========================
+# Dependencias de sistema necesarias
 RUN apt-get update && apt-get install -y \
+    netcat-traditional \
     build-essential \
     default-libmysqlclient-dev \
     libcairo2 libcairo2-dev \
@@ -21,31 +17,17 @@ RUN apt-get update && apt-get install -y \
     libffi-dev \
  && rm -rf /var/lib/apt/lists/*
 
-# =========================
-# DEPENDENCIAS PYTHON
-# =========================
+# Copiar requirements
 COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# =========================
-# COPIA DE CÓDIGO
-# =========================
+# Copiar código
 COPY . .
 
-# =========================
-# ENTRYPOINT
-# =========================
+# Entrypoint
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-# =========================
-# PUERTO
-# =========================
 EXPOSE 8000
 
-# =========================
-# EJECUCIÓN DEFAULT
-# (puede ser sobrescrito por docker-compose)
-# =========================
-ENTRYPOINT ["/entrypoint.sh"]
+CMD ["/entrypoint.sh"]

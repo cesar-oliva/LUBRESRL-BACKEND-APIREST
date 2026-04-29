@@ -1,35 +1,58 @@
 #!/bin/sh
 set -e
 
-echo "⏳ Esperando a MySQL..."
-until mysqladmin ping -h "$DB_MYSQL_HOST" --silent; do
-  echo "MySQL no disponible aún..."
-  sleep 2
+echo "⏳ Esperando a que MySQL esté disponible..."
+
+until python -c "
+import MySQLdb
+import os
+
+try:
+    MySQLdb.connect(
+        host=os.getenv('MYSQL_HOST'),
+        user=os.getenv('MYSQL_USER'),
+        passwd=os.getenv('MYSQL_PASSWORD'),
+        db=os.getenv('MYSQL_DATABASE'),
+        port=int(os.getenv('MYSQL_PORT', '3306'))
+    )
+    exit(0)
+except Exception:
+    exit(1)
+"; do
+  echo "MySQL no disponible aún, esperando 3 segundos..."
+  sleep 3
 done
 
-echo "✅ DB lista"
+echo "✅ Base de datos accesible"
 
-if [ "$RUN_MIGRATIONS" = "true" ]; then
-  echo "📦 Migraciones..."
-  python manage.py migrate --noinput
-fi
+echo "📦 Migraciones base..."
+python manage.py migrate contenttypes --noinput
+python manage.py migrate auth --noinput
+python manage.py migrate admin --noinput
+python manage.py migrate sessions --noinput
 
-if [ "$CREATE_SUPERUSER" = "true" ]; then
-  echo "👤 Superuser..."
+echo "📦 Migraciones tenant..."
+python manage.py makemigrations tenant --noinput || true
+python manage.py migrate tenant --noinput || true
 
-  python manage.py shell -c "
+python manage.py migrate --noinput
+
+echo "📁 static/media..."
+mkdir -p /app/static /app/media
+
+echo "📦 collectstatic..."
+python manage.py collectstatic --noinput || true
+
+echo "👤 superusuario..."
+python manage.py shell -c "
 from django.contrib.auth import get_user_model;
 User = get_user_model();
-username = '$DJANGO_SUPERUSER_USERNAME';
-
-if not User.objects.filter(username=username).exists():
-    User.objects.create_superuser(
-        username,
-        '$DJANGO_SUPERUSER_EMAIL',
-        '$DJANGO_SUPERUSER_PASSWORD'
-    )
+if not User.objects.filter(username='admin').exists():
+    User.objects.create_superuser('admin','admin@example.com','admin123')
+    print('Superusuario creado')
+else:
+    print('Superusuario ya existe')
 "
-fi
 
-echo "🚀 Start server"
+echo "🚀 Iniciando servidor..."
 exec "$@"
