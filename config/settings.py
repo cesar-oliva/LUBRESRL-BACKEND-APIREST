@@ -12,7 +12,7 @@ import base64
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
-load_dotenv()
+#load_dotenv()
 
 
 """
@@ -49,7 +49,7 @@ if not FERNET_SECRET_KEY:
 fernet = Fernet(FERNET_SECRET_KEY.encode())
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG")
 
 ALLOWED_HOSTS = [
     os.getenv("HOST_IP"),
@@ -57,7 +57,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "sarha.intrasrl.local",
     "sarha.lubresrl.local",
-    "sarha.tenant.local",
+    "sarha.tenantsrl.local",
     "::1",
     "testserver",
 ]
@@ -222,12 +222,12 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
 DATABASES = {
     "default": {
-        "ENGINE": os.getenv("DB_MYSQL_ENGINE", "django.db.backends.mysql"),
-        "NAME": os.getenv("DB_MYSQL_NAME", "sarha_api_admin"),
-        "USER": os.getenv("DB_MYSQL_USER", "admin"),
-        "PASSWORD": os.getenv("DB_MYSQL_PASSWORD", "Lubresrl"),
-        "HOST": os.getenv("DB_MYSQL_HOST", "sarha-mysql-dev"),
-        "PORT": os.getenv("DB_MYSQL_PORT", "3306"),
+        "ENGINE": os.getenv("MYSQL_ENGINE", "django.db.backends.mysql"),
+        "NAME": os.getenv("MYSQL_DATABASE", "sarha_api_admin"),
+        "USER": os.getenv("MYSQL_USER", "admin"),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD", "Lubresrl"),
+        "HOST": os.getenv("MYSQL_HOST", "sarha-mysql-dev"),
+        "PORT": os.getenv("MYSQL_PORT", "3306"),
         "OPTIONS": {
             "charset": "utf8mb4",
         },
