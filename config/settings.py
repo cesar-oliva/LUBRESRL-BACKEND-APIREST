@@ -121,8 +121,8 @@ MIDDLEWARE = [
     # 🔐 Seguridad
     "django.middleware.security.SecurityMiddleware",
     # ⚡ SERVIR STATIC FILES (TE FALTA ESTO)
-    "whitenoise.middleware.WhiteNoiseMiddleware",
-     # 🏢 Detectar tenant lo antes posible
+    "django.middleware.security.SecurityMiddleware",
+    # 🏢 Detectar tenant lo antes posible
     "apps.tenant.middlewares.tenant_context_middleware.TenantContextMiddleware",
     # 📦 Ahora sí sesiones, autenticación, auditoría
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -224,12 +224,12 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
 DATABASES = {
     "default": {
-        "ENGINE": os.getenv("MYSQL_ENGINE", "django.db.backends.mysql"),
-        "NAME": os.getenv("MYSQL_DATABASE", "sarha_api_admin"),
-        "USER": os.getenv("MYSQL_USER", "admin"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD", "Lubresrl"),
-        "HOST": os.getenv("MYSQL_HOST", "sarha-mysql-dev"),
-        "PORT": os.getenv("MYSQL_PORT", "3306"),
+        "ENGINE": os.getenv("MYSQL_ENGINE"),
+        "NAME": os.getenv("MYSQL_DATABASE"),
+        "USER": os.getenv("MYSQL_USER"),
+        "PASSWORD": os.getenv("MYSQL_PASSWORD"),
+        "HOST": os.getenv("MYSQL_HOST"),
+        "PORT": os.getenv("MYSQL_PORT"),
         "OPTIONS": {
             "charset": "utf8mb4",
         },
