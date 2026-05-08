@@ -1,9 +1,17 @@
 #!/bin/sh
 set -e
 
-echo "⏳ Esperando a que MySQL esté disponible..."
+echo "🚀 Entrypoint iniciado..."
 
-until python -c "
+# =========================
+# DETECTAR BASE DE DATOS
+# =========================
+DB_ENGINE=${DB_ENGINE:-mysql}
+
+if [ "$DB_ENGINE" = "mysql" ]; then
+  echo "⏳ Esperando MySQL..."
+
+  until python -c "
 import MySQLdb
 import os
 
@@ -19,31 +27,36 @@ try:
 except Exception:
     exit(1)
 "; do
-  echo "MySQL no disponible aún, esperando 3 segundos..."
-  sleep 3
-done
+    echo "MySQL no disponible, reintentando..."
+    sleep 3
+  done
 
-echo "✅ Base de datos accesible"
+  echo "✅ MySQL listo"
 
-echo "📦 Migraciones base..."
-python manage.py migrate contenttypes --noinput
-python manage.py migrate auth --noinput
-python manage.py migrate admin --noinput
-python manage.py migrate sessions --noinput
+else
+  echo "📦 Usando SQLite (sin espera de DB)"
+fi
 
-echo "📦 Migraciones tenant..."
-python manage.py makemigrations tenant --noinput || true
-python manage.py migrate tenant --noinput || true
-
+# =========================
+# MIGRACIONES
+# =========================
+echo "📦 Migraciones..."
 python manage.py migrate --noinput
 
+# =========================
+# STATIC / MEDIA
+# =========================
 echo "📁 static/media..."
 mkdir -p /app/static /app/media
 
 echo "📦 collectstatic..."
 python manage.py collectstatic --noinput || true
 
+# =========================
+# SUPERUSER
+# =========================
 echo "👤 superusuario..."
+
 python manage.py shell -c "
 from django.contrib.auth import get_user_model;
 User = get_user_model();

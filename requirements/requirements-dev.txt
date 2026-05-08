@@ -1,0 +1,65 @@
+-r requirements.txt
+
+# =========================================================
+# DJANGO DEV / ADMIN / EXTENSIONS
+# =========================================================
+django-unfold==0.64.2
+django-import-export==4.2.0
+django-extensions==4.1
+django-easy-audit==1.3.7
+django-apscheduler==0.7.0
+whitenoise==6.7.0
+
+# =========================================================
+# TESTING / QA / BDD
+# =========================================================
+pytest==8.4.1
+pytest-django==4.11.1
+behave==1.2.7.dev6
+behave-django==1.5.0
+allure-behave==2.15.0
+allure-python-commons==2.15.0
+factory_boy==3.3.3
+Faker==37.5.3
+iniconfig==2.1.0
+pluggy==1.6.0
+attrs==25.3.0
+
+# =========================================================
+# CODE QUALITY / DEV TOOLS
+# =========================================================
+black==25.1.0
+mypy_extensions==1.1.0
+pathspec==0.12.1
+platformdirs==4.3.8
+
+# =========================================================
+# DEBUG / DEBUGGING UX
+# =========================================================
+colorama==0.4.6
+prompt_toolkit==3.0.51
+wcwidth==0.2.13
+Pygments==2.19.2
+
+# =========================================================
+# DATA / ANALYSIS (DEV ONLY)
+# =========================================================
+pandas==2.3.1
+numpy==2.3.2
+openpyxl==3.1.5
+tablib==3.7.0
+et_xmlfile==2.0.0
+
+# =========================================================
+# PDF DEV TESTING
+# =========================================================
+weasyprint==66.0
+xhtml2pdf==0.2.17
+reportlab==4.4.4
+svglib==1.5.1
+pypdf==6.0.0
+pyHanko==0.31.0
+pyhanko-certvalidator==0.29.0
+pydyf==0.11.0
+pyphen==0.17.2
+zopfli==0.2.3.post1

@@ -5,36 +5,93 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 def app_labels(app_list):
+    """
+    Convierte una lista de paths de apps en labels simples.
+
+    Ejemplo:
+        Entrada:
+            [
+                "apps.users",
+                "apps.supply",
+                "apps.rrhh"
+            ]
+
+        Salida:
+            [
+                "users",
+                "supply",
+                "rrhh"
+            ]
+
+    Objetivo:
+        Django utiliza app_label internamente para:
+            - migraciones
+            - routers
+            - relaciones
+            - permisos
+
+    Args:
+        app_list (list[str]):
+            Lista de paths completos de apps Django.
+
+    Returns:
+        list[str]:
+            Lista de labels simplificados.
+    """
     return [app.split(".")[-1] for app in app_list]
 
 APPS_ON_DEFAULT = app_labels(settings.DJANGO_APPS + ["apps.tenant", "easyaudit"])
 APPS_ON_TENANTS = app_labels(settings.DJANGO_APPS + settings.LOCAL_APPS + ["easyaudit"])
 
 class TenantRouter:
+    """
+    Router de bases de datos.
+
+    Responsabilidad:
+        - Usar el tenant ya resuelto en contexto
+        - NO resolver tenant
+        - NO leer request
+        - NO interpretar host
+    """
+
     def db_for_read(self, model, **hints):
-        tenant_db = getCurrentTenant()
-        # logger.debug(f"[Router] db_for_read: tenant_db={tenant_db} model={model.__name__}")
-        return tenant_db
+        """
+        Retorna DB de lectura según tenant activo.
+        """
+        return getCurrentTenant()
 
     def db_for_write(self, model, **hints):
-        tenant_db = getCurrentTenant()
-        # logger.debug(f"[Router] db_for_write: tenant_db={tenant_db} model={model.__name__}")
-        return tenant_db
+        """
+        Retorna DB de escritura según tenant activo.
+        """
+        return getCurrentTenant()
 
     def allow_relation(self, obj1, obj2, **hints):
-        db1 = obj1._state.db
-        db2 = obj2._state.db
-        allow = db1 == db2
-        # logger.debug(f"[Router] allow_relation: {db1} <-> {db2} => {allow}")
-        return allow
+        """
+        Permite relaciones solo dentro del mismo tenant.
+        """
+        return obj1._state.db == obj2._state.db
 
     def allow_migrate(self, db, app_label, model_name=None, **hints):
-        # logger.debug(f"[Router] allow_migrate: db={db}, app_label={app_label}, model={model_name}")
+        """
+        Control de migraciones por entorno.
 
-        # Migraciones solo en la base de datos correspondiente
+        SQLite:
+            todo en default
+
+        Multi-DB:
+            default → apps globales
+            tenant → apps funcionales
+        """
+
+        from django.conf import settings
+
+        if settings.DB_ENGINE == "sqlite":
+            return True  # simplificación dev
+
         if db == "default":
             return app_label in APPS_ON_DEFAULT
-        else:
-            # En otras bases de datos (tenants)
-            return app_label in APPS_ON_TENANTS
+
+        return app_label in APPS_ON_TENANTS

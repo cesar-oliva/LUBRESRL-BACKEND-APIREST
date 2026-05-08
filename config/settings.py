@@ -222,19 +222,31 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
-DATABASES = {
-    "default": {
-        "ENGINE": os.getenv("MYSQL_ENGINE"),
-        "NAME": os.getenv("MYSQL_DATABASE"),
-        "USER": os.getenv("MYSQL_USER"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD"),
-        "HOST": os.getenv("MYSQL_HOST"),
-        "PORT": os.getenv("MYSQL_PORT"),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-        },
+DB_ENGINE = os.getenv("DB_ENGINE", "sqlite").lower()
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+if DB_ENGINE == "sqlite":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "data/db.sqlite3",
+        }
     }
-}
+
+elif DB_ENGINE == "mysql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.getenv("MYSQL_DATABASE"),
+            "USER": os.getenv("MYSQL_USER"),
+            "PASSWORD": os.getenv("MYSQL_PASSWORD"),
+            "HOST": os.getenv("MYSQL_HOST"),
+            "PORT": os.getenv("MYSQL_PORT"),
+            "OPTIONS": {
+                "charset": "utf8mb4",
+            },
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
