@@ -4,7 +4,6 @@
 *.pyc
 __pycache__/
 media/
-migrations/
 reports/
 allure-results/
 .idea/
@@ -36,8 +35,8 @@ venv.bak/
 .mypy_cache/
 .vscode/
 allure-results/
-migrations/
-apps/*/migrations/
+data/db.sqlite3
+data/
 
 
 # Backup files # 
