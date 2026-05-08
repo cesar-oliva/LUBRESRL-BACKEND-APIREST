@@ -8,3 +8,4 @@ from .social_security_admin import *
 from .type_of_contract_admin import *
 from .vacation_summary_admin import *
 from .vacation_trip_admin import *
+from .business_unit_sequence_admin import *

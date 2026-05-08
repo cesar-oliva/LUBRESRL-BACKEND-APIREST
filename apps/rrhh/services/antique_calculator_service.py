@@ -1,7 +1,6 @@
 from datetime import datetime
 from abc import ABC, abstractmethod
 
-
 def normalize_to_date(date_obj):
     if isinstance(date_obj, datetime):
         return date_obj.date()

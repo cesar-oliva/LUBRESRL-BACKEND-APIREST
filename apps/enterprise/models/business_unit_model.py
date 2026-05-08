@@ -16,6 +16,14 @@ class BusinessUnit(AbstractAudit):
         cadena = self.description
         return cadena
 
+    acronym = models.CharField(
+        verbose_name="acrónimo",
+        max_length=20,
+        unique=True,
+        blank=True,
+        null=True,
+    )
+        
     description = models.CharField(
         max_length=50,
         blank=False,

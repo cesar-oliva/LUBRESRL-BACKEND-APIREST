@@ -4,7 +4,6 @@
 *.pyc
 __pycache__/
 media/
-migrations/
 reports/
 allure-results/
 .idea/
@@ -36,8 +35,13 @@ venv.bak/
 .mypy_cache/
 .vscode/
 allure-results/
-migrations/
-apps/*/migrations/
+# Django migrations compiled files only (opcional)
+*.pyc
+__pycache__/
+
+
+data/
+*.sqlite3
 
 
 # Backup files # 
