@@ -8,3 +8,4 @@ from .type_of_contract_model import *
 from .vacation_summary_model import *
 from .vacation_trip_model import *
 from .work_calendar_model import *
+from .business_unit_sequence_model import *

@@ -35,8 +35,18 @@ venv.bak/
 .mypy_cache/
 .vscode/
 allure-results/
+
 data/db.sqlite3
 data/
+=======
+# Django migrations compiled files only (opcional)
+*.pyc
+__pycache__/
+
+
+data/
+*.sqlite3
+>>>>>>> feature/employee-record-numbering
 
 
 # Backup files # 
