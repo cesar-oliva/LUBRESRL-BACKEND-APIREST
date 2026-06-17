@@ -28,6 +28,7 @@ class AbstractPerson(AbstractAudit):
         upload_to=MediaPathBuilder(
             base_folder="images",
             app_name="rrhh",
+            folder_name="contracts",
             allowed_extensions=["jpg", "png"],
         ),
         blank=True,
