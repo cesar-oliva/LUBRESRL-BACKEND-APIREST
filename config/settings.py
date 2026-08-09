@@ -12,7 +12,7 @@ import base64
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
-#load_dotenv()
+load_dotenv(os.path.join(Path(__file__).resolve().parent.parent, '.env'))
 
 
 """
@@ -37,19 +37,36 @@ sys.path.insert(0, os.path.join(BASE_DIR, "apps"))  # definir carpeta apps
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = (
-    "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
-)
 
-FERNET_SECRET_KEY = os.getenv("FERNET_SECRET_KEY")
-if not FERNET_SECRET_KEY:
-    raise ValueError(
-        "FERNET_SECRET_KEY no está definida en las variables de entorno"
-    )
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:  
+    raise ValueError("SECRET_KEY no está definida en las variables de entorno")   
+
+# Helper para leer y validar variables de entorno
+def get_env(name, default=None, required=False):
+    val = os.getenv(name, default)
+    if required and (val is None or val == ""):
+        raise ValueError(f"{name} no está definida en las variables de entorno")
+    return val
+
+def get_env_bool(name, default=False):
+    val = os.getenv(name)
+    if val is None:
+        return default
+    try:
+        from distutils.util import strtobool
+
+        return bool(strtobool(val))
+    except Exception:
+        return str(val).lower() in ("1", "true", "yes", "on")
+
+# Valores requeridos
+SECRET_KEY = get_env("SECRET_KEY", required=True)
+FERNET_SECRET_KEY = get_env("FERNET_SECRET_KEY", required=True)
 fernet = Fernet(FERNET_SECRET_KEY.encode())
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG")
+DEBUG = get_env_bool("DEBUG", False)
 
 ALLOWED_HOSTS = [
     os.getenv("HOST_IP"),
