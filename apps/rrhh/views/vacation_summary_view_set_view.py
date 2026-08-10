@@ -11,4 +11,4 @@ class VacationSummaryViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerVacationSummary
 
     def get_queryset(self):
-        return VacationSummaryService.get_all_vacation_Summary()
+        return VacationSummaryService.get_all_vacation_summaries()

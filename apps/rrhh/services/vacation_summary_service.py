@@ -1,5 +1,4 @@
 from datetime import date
-from abc import ABC, abstractmethod
 from apps.rrhh.services.vacation_day_processor_service import (
     calculate_trip_days_excluding_sundays,
     calculate_adjustment,
@@ -20,7 +19,6 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-
 def get_current_period():
     """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
     today = date.today()
@@ -30,67 +28,63 @@ def get_current_period():
     return str(year)
 
 
-class VacationSummaryCalculator(ABC):
-    @abstractmethod
-    def update_vacation_summaries_period():
-        pass
+class VacationSummaryService:
 
     @staticmethod
-    def calculate_total_days_taken_value(vacation_summary):
-        pass
-
-    @abstractmethod
-    def calculate_total_remaining_days_value(vacation_summary):
-        pass
-
-
-class VacationSummaryService(VacationSummaryCalculator):
-
-
-    @staticmethod
-    def get_all_vacation_Summary():
+    def get_all_vacation_summaries():
         """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
         return VacationSummaryRepository.get_all()
 
     @staticmethod
     def update_vacation_summaries_period():
-        """Devuelve los dias de vacaciones otorgados de acuerdo a la fecha de inicio del contrato
-        y para el periodo en que se ejecuta calculando al 31/12 del año evaluado
-        """
+        """Actualiza los días de vacaciones otorgados para el período actual."""
         calculator = StandardVacationCalculator()
         period = get_current_period()
         active_contracts = VacationSummaryRepository.get_active_contracts()
 
         for contract in active_contracts:
-            contract = contract
             end_of_year = date(int(period), 12, 31)
             total_days = calculator.calculate_granted_days(
                 contract.start_date, end_of_year
             )
-            print("creando para el periodo {end_of_year}")
+            logger.info("Creando resumen de vacaciones para el período %s", end_of_year)
             VacationSummaryRepository.update_or_create_summary(
                 contract, period, total_days
             )
 
     @staticmethod
     def calculate_total_days_taken_value(vacation_summary):
-        """Devuelve la cantidad de dias tomados de vacaciones"""
-        pending_days = (
-            VacationSummaryService.calculate_total_remaining_days_value(
-                vacation_summary
-            )
+        """Devuelve la cantidad de días tomados de vacaciones."""
+        pending_days = VacationSummaryService.calculate_total_remaining_days_value(
+            vacation_summary
         )
-        requested_days = (
-            VacationTripService.calculate_total_requested_days_value(
-                vacation_summary
-            )
+        requested_days = VacationTripService.calculate_total_requested_days_value(
+            vacation_summary
         )
         granted_days = vacation_summary.total_vacation_days
         return (granted_days - pending_days) - requested_days
 
     @staticmethod
+    def calculate_total_requested_days_aproved_value(vacation_summary):
+        approved_trips = VacationTripRepository.get_approved_trips(vacation_summary)
+        total_days = 0
+        for trip in approved_trips:
+            if trip.start_date and trip.end_date:
+                total_days += (trip.end_date - trip.start_date).days + 1
+        return total_days
+
+    @staticmethod
+    def calculate_total_requested_days_pendding_value(vacation_summary):
+        requested_trips = VacationTripRepository.get_requested_trips(vacation_summary)
+        total_days = 0
+        for trip in requested_trips:
+            if trip.start_date and trip.end_date:
+                total_days += (trip.end_date - trip.start_date).days + 1
+        return total_days
+
+    @staticmethod
     def calculate_total_remaining_days_value(vacation_summary):
-        """Devuelve la cantidad de dias pendientes de vacaciones"""
+        """Devuelve la cantidad de días pendientes de vacaciones."""
         trips = VacationTripRepository.get_approved_and_pending_trips(
             vacation_summary
         )
@@ -107,14 +101,20 @@ class VacationSummaryService(VacationSummaryCalculator):
             total_saturdays += saturdays
 
             logger.debug(
-                f"Trip {trip.start_date} to {trip.end_date}: Used Days={used_days}, Weekdays={weekdays}, Saturdays={saturdays}"
+                "Trip %s to %s: Used Days=%s, Weekdays=%s, Saturdays=%s",
+                trip.start_date,
+                trip.end_date,
+                used_days,
+                weekdays,
+                saturdays,
             )
 
         total_vacation_days += calculate_adjustment(
             total_weekdays, total_saturdays
         )
         logger.debug(
-            f"Total vacation days after adjustment: {total_vacation_days}"
+            "Total vacation days after adjustment: %s",
+            total_vacation_days,
         )
         return vacation_summary.total_vacation_days - (
             int(total_vacation_days)

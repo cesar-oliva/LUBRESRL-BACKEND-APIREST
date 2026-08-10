@@ -5,7 +5,7 @@ from datetime import datetime
 from rest_framework import status
 from rest_framework.pagination import LimitOffsetPagination
 from apps.rrhh.serializers.contract_serializer import SerializerContract
-from apps.rrhh.services.contract_service import ContractService
+from apps.rrhh.services.contract_query_service import ContractQueryService
 
 
 class ContractViewSet(viewsets.ModelViewSet):
@@ -13,7 +13,7 @@ class ContractViewSet(viewsets.ModelViewSet):
     pagination_class = LimitOffsetPagination
 
     def get_queryset(self):
-        return ContractService.get_all_contracts()
+        return ContractQueryService.get_all()
 
     def list(self, request, *args, **kwargs):
         queryset = self.get_queryset()
@@ -26,19 +26,19 @@ class ContractViewSet(viewsets.ModelViewSet):
             serializer = self.get_serializer(queryset, many=True)
             response = Response(serializer.data)
 
-        response["X-Total-Count"] = ContractService.get_total_contract_count()
+        response["X-Total-Count"] = ContractQueryService.count_all()
         response["Access-Control-Expose-Headers"] = "X-Total-Count"
         return response
 
     @action(detail=False, methods=["get"])
     def active_contracts(self, request):
-        active = ContractService.get_active_contracts()
+        active = ContractQueryService.get_active()
         serializer = self.get_serializer(active, many=True)
         return Response(serializer.data)
 
     @action(detail=False, methods=["get"])
     def expired(self, request):
-        expired_contracts = ContractService.get_expired_contracts()
+        expired_contracts = ContractQueryService.get_expired()
         serializer = self.get_serializer(expired_contracts, many=True)
         return Response(serializer.data)
 
@@ -50,7 +50,7 @@ class ContractViewSet(viewsets.ModelViewSet):
                 {"error": "type_id is required"},
                 status=status.HTTP_400_BAD_REQUEST,
             )
-        contracts = ContractService.get_contracts_by_type(type_id)
+        contracts = ContractQueryService.get_by_type(type_id)
         serializer = self.get_serializer(contracts, many=True)
         return Response(serializer.data)
 
@@ -72,7 +72,7 @@ class ContractViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        contracts = ContractService.get_contracts_active_between(
+        contracts = ContractQueryService.get_between_dates(
             start_date, end_date
         )
         serializer = self.get_serializer(contracts, many=True)
@@ -80,7 +80,7 @@ class ContractViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["get"])
     def count_by_status(self, request):
-        data = ContractService.get_contract_count_by_status()
+        data = ContractQueryService.count_by_status()
         return Response(data)
 
     """ http://lubresrl.localhost/:8084/api/rrhh/contracts/active_contracts/

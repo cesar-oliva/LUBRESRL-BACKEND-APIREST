@@ -18,6 +18,7 @@ class ContractAdmin(
 ):
     resource_classes = [ContractResource]
     # inlines = [WorkstationRotationInlineContract]
+    readonly_fields = ("employee_record_number",)
     list_display = (
         "employee_record_number",
         "business_unit",

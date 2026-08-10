@@ -4,6 +4,8 @@ from apps.rrhh.models.contract_model import Contract
 
 
 class SerializerContract(serializers.ModelSerializer):
+    employee_name = serializers.SerializerMethodField()
+    employee_cuit = serializers.SerializerMethodField()
 
     class Meta:
         model = Contract
@@ -15,5 +17,17 @@ class SerializerContract(serializers.ModelSerializer):
             "start_date",
             "end_date",
             "is_active",
+            "employee_name",
+            "employee_cuit",
         ]
         depth = 3  # indica que debe mostrar las relaciones
+
+    def get_employee_name(self, obj):
+        if obj.employee:
+            return obj.employee.get_full_name()
+        return None
+
+    def get_employee_cuit(self, obj):
+        if obj.employee:
+            return obj.employee.cuil
+        return None

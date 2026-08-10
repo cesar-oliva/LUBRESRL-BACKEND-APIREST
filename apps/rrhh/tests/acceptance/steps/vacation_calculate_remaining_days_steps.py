@@ -2,7 +2,7 @@ from behave import given, when, then
 from datetime import datetime
 from unittest.mock import MagicMock
 
-from apps.rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.services.vacation_summary_service import VacationSummaryService
 from apps.rrhh.tests.acceptance.factories.vacation_summary_factory import (
     VacationSummaryFactory,
 )
@@ -46,7 +46,7 @@ def step_when_calculate_remaining_days(context):
     )
 
     context.remaining_days = (
-        VacationSummaryService.calculate_remaining_days_value(
+        VacationSummaryService.calculate_total_remaining_days_value(
             context.vacation_summary
         )
     )
