@@ -10,6 +10,9 @@ class SerializerContract(serializers.ModelSerializer):
     class Meta:
         model = Contract
         fields = [
+            "id",
+            "employee_record_number",
+            "business_unit",
             "employee",
             "type_contract",
             "employment_agreement",
@@ -20,6 +23,7 @@ class SerializerContract(serializers.ModelSerializer):
             "employee_name",
             "employee_cuit",
         ]
+        read_only_fields = ["id", "employee_record_number", "employee_name", "employee_cuit", "is_active"]
         depth = 3  # indica que debe mostrar las relaciones
 
     def get_employee_name(self, obj):

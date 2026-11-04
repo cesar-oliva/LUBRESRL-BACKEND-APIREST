@@ -15,6 +15,7 @@ class SerializerVacationSummary(serializers.ModelSerializer):
     class Meta:
         model = VacationSummary
         fields = (
+            "id",
             "contract",
             "period",
             "total_vacation_days",
@@ -23,6 +24,7 @@ class SerializerVacationSummary(serializers.ModelSerializer):
             "remaining_days_value",
             "trips",
         )
+        read_only_fields = ("id",)
         depth = 1
 
     def get_total_requested_days_aproved_value(self, obj):

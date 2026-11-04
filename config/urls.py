@@ -35,6 +35,8 @@ urlpatterns = [
     path("api/common/", include("common.routers")),
     path("api/tenant/", include("tenant.urls")),
     path("api/rrhh/", include("rrhh.urls")),
+    path("api/enterprise/", include("enterprise.urls")),
+    path("api/delivery/", include("delivery.urls")),
     path("api/sma/", include("sma.urls")),
     path("api/supply/", include("supply.routers")),
     path("api/training/", include("training.urls")),
@@ -68,7 +70,6 @@ urlpatterns = [
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),
 ]
-
 
 
 

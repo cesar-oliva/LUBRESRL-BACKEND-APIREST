@@ -36,7 +36,6 @@ class Supplier(AbstractCompany):
         through='supply.SupplierRegimen',
         related_name='%(class)s_regimens',
         blank=True,
-        null=True,
     )
     
     

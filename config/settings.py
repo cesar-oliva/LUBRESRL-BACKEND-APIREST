@@ -239,7 +239,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
-DB_ENGINE = os.getenv("MYSQL_ENGINE", "sqlite").lower()
+DB_ENGINE = os.getenv("DB_ENGINE").lower()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 if DB_ENGINE == "sqlite":
