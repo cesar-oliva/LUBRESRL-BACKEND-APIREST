@@ -123,6 +123,7 @@ LOCAL_APPS = [
     "apps.training",
     "apps.maintenance",
     "apps.delivery",
+    "apps.quality",
 ]
 
 # Combinar todas las aplicaciones
@@ -570,6 +571,62 @@ UNFOLD = {
                         "icon": "experiment",
                         "link": reverse_lazy(
                             "admin:training_course_changelist"
+                        ),
+                    },
+                ],
+            },
+            {
+                "title": _("CALIDAD"),
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("No conformidades y hallazgos"),
+                        "icon": "fact_check",
+                        "link": reverse_lazy(
+                            "admin:quality_nonconformity_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Tipos de hallazgo"),
+                        "icon": "category",
+                        "link": reverse_lazy(
+                            "admin:quality_findingtype_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Acciones correctivas"),
+                        "icon": "task_alt",
+                        "link": reverse_lazy(
+                            "admin:quality_correctiveaction_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Verificaciones de eficacia"),
+                        "icon": "verified",
+                        "link": reverse_lazy(
+                            "admin:quality_effectivenessverification_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Acciones de contención"),
+                        "icon": "emergency",
+                        "link": reverse_lazy(
+                            "admin:quality_containmentaction_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Historial de no conformidades"),
+                        "icon": "history",
+                        "link": reverse_lazy(
+                            "admin:quality_nonconformityhistory_changelist"
+                        ),
+                    },
+                    {
+                        "title": _("Reprogramaciones"),
+                        "icon": "event_repeat",
+                        "link": reverse_lazy(
+                            "admin:quality_duedatechange_changelist"
                         ),
                     },
                 ],
