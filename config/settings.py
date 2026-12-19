@@ -12,7 +12,7 @@ import base64
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
-#load_dotenv()
+load_dotenv(os.path.join(Path(__file__).resolve().parent.parent, '.env'))
 
 
 """
@@ -37,9 +37,10 @@ sys.path.insert(0, os.path.join(BASE_DIR, "apps"))  # definir carpeta apps
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = (
-    "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
-)
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:  
+    raise ValueError("SECRET_KEY no está definida en las variables de entorno")         
 
 FERNET_SECRET_KEY = os.getenv("FERNET_SECRET_KEY")
 if not FERNET_SECRET_KEY:
@@ -312,7 +313,7 @@ SIMPLE_JWT = {
     'ROTATE_REFRESH_TOKENS': False,                  # No rotar refresh tokens automáticamente
     'BLACKLIST_AFTER_ROTATION': False,               # No bloquear el refresh token después de usarlo
     'ALGORITHM': 'HS256',                            # Algoritmo de firma (por defecto HS256)
-    'SIGNING_KEY': SECRET_KEY,                       # Clave secreta
+    'SIGNING_KEY': FERNET_SECRET_KEY,                       # Clave secreta
     'VERIFYING_KEY': None,                           # Clave para verificar si usas JWT con clave pública
     'AUTH_HEADER_TYPES': ('Bearer',),                # Tipo de autenticación en el header
     'USER_ID_FIELD': 'id',                           # ID del usuario
