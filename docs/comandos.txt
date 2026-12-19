@@ -1,0 +1,31 @@
+/*crear entorno de trabajo*/
+cd ruta\de\tu\proyecto
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r ./requirements/requirements-dev.txt
+
+/*actualizar .env*/
+
+
+/*realizar migraciones y crear usuario administrador*/
+/// 
+si estas en windows debes ejecutar el siguiente comando
+1- descargar MSYS2 -> https://www.msys2.org/?utm_source=chatgpt.com"
+2- (dentro de MSYS2) -> pacman -S mingw-w64-ucrt-x86_64-pango
+3- (dentro de Powershell) -> $env:WEASYPRINT_DLL_DIRECTORIES = "C:\msys64\ucrt64\bin" 
+///
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser o python .\scripts\create_superuser_default.py
+
+/*recopilar archivos estaticos*/
+python manage.py collectstatic --noinput
+
+/*recopilar archivos estaticos*/
+
+/*ejecutar proyecto*/
+python manage.py runserver 192.168.1.20:8000
+
+/*ejecutar tests*/
