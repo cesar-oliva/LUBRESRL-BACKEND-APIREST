@@ -1,0 +1,52 @@
+FROM python:3.11-slim
+
+# =========================
+# CONFIG BASE
+# =========================
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# =========================
+# DEPENDENCIAS SISTEMA
+# =========================
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    default-libmysqlclient-dev \
+    libcairo2 libcairo2-dev \
+    libpango-1.0-0 libpango1.0-dev \
+    libpangocairo-1.0-0 \
+    libgdk-pixbuf-xlib-2.0-0 \
+    libffi-dev \
+    curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# =========================
+# DEPENDENCIAS PYTHON
+# =========================
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# =========================
+# COPIA DEL CÓDIGO
+# =========================
+COPY . .
+
+# =========================
+# ENTRYPOINT (opcional pero recomendado)
+# =========================
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# =========================
+# PUERTO
+# =========================
+EXPOSE 8000
+
+# =========================
+# STAGING COMMAND
+# =========================
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]
