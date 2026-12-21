@@ -1,27 +1,30 @@
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, List
+from typing import Any, Generic, TypeVar
 
-T = TypeVar("T")  # Tipo genérico para el modelo
+from django.db.models import Model
+
+T = TypeVar("T", bound=Model)
+
 
 class BaseRepository(ABC, Generic[T]):
     """Interfaz genérica para repositorios."""
 
     @abstractmethod
-    def create(self, data: dict) -> T:
-        pass
+    def create(self, **data: Any) -> T:
+        raise NotImplementedError
 
     @abstractmethod
-    def update(self, instance: T, data: dict) -> T:
-        pass
+    def update(self, instance: T, **data: Any) -> T:
+        raise NotImplementedError
 
     @abstractmethod
-    def get_by_id(self, id: int) -> T:
-        pass
+    def get_by_id(self, object_id: Any) -> T:
+        raise NotImplementedError
 
     @abstractmethod
     def delete(self, instance: T) -> None:
-        pass
-    
+        raise NotImplementedError
+
     @abstractmethod
-    def list(self) -> List[T]:
-        pass
+    def list(self) -> list[T]:
+        raise NotImplementedError

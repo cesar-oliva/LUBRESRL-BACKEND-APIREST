@@ -1,25 +1,24 @@
 from apps.rrhh.models.vacation_summary_model import VacationSummary
 from apps.rrhh.models.contract_model import Contract
-from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from django.db.models import QuerySet
 
 
 class VacationSummaryRepository:
+    def __init__(self, db_alias: str) -> None:
+        self.db_alias = db_alias
 
-    @staticmethod
-    def get_all():
-        return VacationSummary.objects.using(getCurrentTenant()).all()
+    def get_all(self) -> QuerySet[VacationSummary]:
+        return VacationSummary.objects.using(self.db_alias).all()
 
-    @staticmethod
-    def get_active_contracts():
-        return Contract.objects.using(getCurrentTenant()).filter(
+    def get_active_contracts(self) -> QuerySet[Contract]:
+        return Contract.objects.using(self.db_alias).filter(
             is_active=True
         )
 
-    @staticmethod
-    def update_or_create_summary(contract, period, total_days):
-        return VacationSummary.objects.using(
-            getCurrentTenant()
-        ).update_or_create(
+    def update_or_create_summary(
+        self, contract: Contract, period: str, total_days: int
+    ) -> tuple[VacationSummary, bool]:
+        return VacationSummary.objects.using(self.db_alias).update_or_create(
             contract=contract,
             period=period,
             defaults={"total_vacation_days": total_days},

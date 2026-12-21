@@ -1,0 +1,153 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.8,
+    "show": 511,
+    "database": 4,
+    "databaseName": "Sarha Core - tenant",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 8,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "ed56460d08c23f1dd9442ee5b"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "ed56460d08c23f1dd9442ee5b": {
+        "id": "ed56460d08c23f1dd9442ee5b",
+        "name": "tenant_tenant",
+        "columnIds": [
+          "db9c63e72e222f5a80732ba97",
+          "ea0c0a2cc830c50de6c649a00",
+          "101f160f2cf4b5f81346cd6ef",
+          "6aa08d9dddd1e21536ab99fb1",
+          "bd6de5f705a4dbb4ca5d78461",
+          "55df5e385dc2513552d5531d9",
+          "92c434f14d97f5a1d01fe52b5",
+          "a56f5fb5aeb1824202c4ef2a1",
+          "95e9a675ca146d07730f80cfa",
+          "ea47315bdb69e7fff8b2de73d",
+          "f096765d5b223a7b8f017f193"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 0,
+          "color": "#8B5CF6"
+        },
+        "comment": "tenant"
+      }
+    },
+    "tableColumnEntities": {
+      "db9c63e72e222f5a80732ba97": {
+        "id": "db9c63e72e222f5a80732ba97",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "creation_date",
+        "dataType": "datetime",
+        "options": 8,
+        "comment": "creation date"
+      },
+      "ea0c0a2cc830c50de6c649a00": {
+        "id": "ea0c0a2cc830c50de6c649a00",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "updated_date",
+        "dataType": "datetime",
+        "options": 8,
+        "comment": "updated date"
+      },
+      "101f160f2cf4b5f81346cd6ef": {
+        "id": "101f160f2cf4b5f81346cd6ef",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "is_active",
+        "dataType": "boolean",
+        "options": 8,
+        "comment": "is active",
+        "default": "true"
+      },
+      "6aa08d9dddd1e21536ab99fb1": {
+        "id": "6aa08d9dddd1e21536ab99fb1",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "cuit",
+        "dataType": "varchar(11)",
+        "options": 2
+      },
+      "bd6de5f705a4dbb4ca5d78461": {
+        "id": "bd6de5f705a4dbb4ca5d78461",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "company",
+        "dataType": "varchar(190)",
+        "options": 8,
+        "comment": "compania"
+      },
+      "55df5e385dc2513552d5531d9": {
+        "id": "55df5e385dc2513552d5531d9",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "db_alias",
+        "dataType": "varchar(100)",
+        "options": 4,
+        "comment": "db alias"
+      },
+      "92c434f14d97f5a1d01fe52b5": {
+        "id": "92c434f14d97f5a1d01fe52b5",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "db_name",
+        "dataType": "varchar(100)",
+        "options": 0,
+        "comment": "db name"
+      },
+      "a56f5fb5aeb1824202c4ef2a1": {
+        "id": "a56f5fb5aeb1824202c4ef2a1",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "db_user",
+        "dataType": "varchar(100)",
+        "options": 0,
+        "comment": "db user"
+      },
+      "95e9a675ca146d07730f80cfa": {
+        "id": "95e9a675ca146d07730f80cfa",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "encrypted_password",
+        "dataType": "varchar(500)",
+        "options": 0,
+        "comment": "encrypted password"
+      },
+      "ea47315bdb69e7fff8b2de73d": {
+        "id": "ea47315bdb69e7fff8b2de73d",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "db_host",
+        "dataType": "varchar(100)",
+        "options": 0,
+        "comment": "db host",
+        "default": "'localhost'"
+      },
+      "f096765d5b223a7b8f017f193": {
+        "id": "f096765d5b223a7b8f017f193",
+        "tableId": "ed56460d08c23f1dd9442ee5b",
+        "name": "db_port",
+        "dataType": "varchar(10)",
+        "options": 0,
+        "comment": "db port",
+        "default": "'3306'"
+      }
+    }
+  }
+}

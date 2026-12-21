@@ -1,0 +1,42 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "enterprise_businessunit" as BusinessUnit {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  description : varchar(50)
+}
+
+entity "enterprise_department" as Department {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  description : varchar(50)
+}
+
+entity "enterprise_workstation" as Workstation {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  description : varchar(50)
+}
+
+entity "enterprise_departmentworkstation" as DepartmentWorkstation {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  department_id : bigint <<FK>>
+  workstation_id : bigint <<FK>>
+  assigned_date : date
+  usage_type : varchar(100)
+}
+
+Department ||--o{ DepartmentWorkstation : department_id
+Workstation ||--o{ DepartmentWorkstation : workstation_id
+@enduml

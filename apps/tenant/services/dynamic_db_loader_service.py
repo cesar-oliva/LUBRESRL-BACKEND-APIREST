@@ -3,7 +3,8 @@ import sys
 import os
 from django.core.cache import cache
 from django.db import connections
-from apps.tenant.models.tenant_model import Tenant
+from apps.tenant.repositories.tenant_repository import TenantRepository
+from apps.tenant.services.tenant_service import TenantService
 from apps.common.utils.encryption_reverse_util import decrypt_password
 
 logger = logging.getLogger(__name__)
@@ -20,7 +21,10 @@ def loadDynamicDatabases(force_reload=False):
         return
 
     try:
-        for tenant in Tenant.objects.using("default").all():
+        tenants = TenantService(
+            TenantRepository(db_alias="default")
+        ).list_tenants()
+        for tenant in tenants:
             alias = tenant.db_alias
             if not alias or not tenant.db_name:
                 # logger.warning(f"Tenant {tenant.pk} tiene datos incompletos, se omite.")

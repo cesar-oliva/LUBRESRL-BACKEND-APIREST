@@ -6,7 +6,7 @@ from apps.tenant.utils.tenant_context_util import setCurrentTenant
 
 @pytest.fixture(scope="session")
 def create_test_databases():
-    for tenant in ["intrasrl", "lubresrl"]:
+    for tenant in ["tenant_b", "tenant_a"]:
         setCurrentTenant(tenant)
         db_alias = connections[tenant].alias
         with connections[db_alias].cursor() as cursor:
@@ -16,7 +16,7 @@ def create_test_databases():
 
     yield
 
-    for tenant in ["intrasrl", "lubresrl"]:
+    for tenant in ["tenant_b", "tenant_a"]:
         setCurrentTenant(tenant)
         db_alias = connections[tenant].alias
         with connections[db_alias].cursor() as cursor:
@@ -24,14 +24,14 @@ def create_test_databases():
 
 
 @pytest.fixture(scope="function")
-def intrasrl_db(create_test_databases):
-    setCurrentTenant("intrasrl")
+def tenant_b_db(create_test_databases):
+    setCurrentTenant("tenant_b")
     yield
     connections.close_all()
 
 
 @pytest.fixture(scope="function")
-def lubresrl_db(create_test_databases):
-    setCurrentTenant("lubresrl")
+def tenant_a_db(create_test_databases):
+    setCurrentTenant("tenant_a")
     yield
     connections.close_all()

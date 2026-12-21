@@ -1,0 +1,136 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "rrhh_absencetype" as AbsenceType {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  name : varchar(50)
+  description : varchar(255)
+  requires_justification : boolean
+  legal_mandated : boolean
+  paid : boolean
+  requires_approval : boolean
+  deducts_from_vacation : boolean
+  affects_attendance_bonus : boolean
+  affects_bonus : boolean
+}
+
+entity "rrhh_employee" as Employee {
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  dni : varchar(8)
+  image : varchar(100)
+  birth_date : date
+  last_name : varchar(90)
+  first_name : varchar(90)
+  gender_id : bigint <<FK>>
+  phone : varchar(10)
+  email : varchar(100)
+  cuil : varchar(11) <<PK>>
+}
+
+entity "rrhh_typeofcontract" as TypeOfContract {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  code : varchar(5)
+  description : varchar(150)
+}
+
+entity "rrhh_employmentagreement" as EmploymentAgreement {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  code : varchar(12)
+  description : varchar(100)
+}
+
+entity "rrhh_socialsecurity" as SocialSecurity {
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  code : varchar(6) <<PK>>
+  description : varchar(200)
+  acronym : varchar(20)
+  phone : varchar(15)
+  email : varchar(100)
+}
+
+entity "rrhh_contract" as Contract {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  employee_id : varchar(11) <<FK>>
+  type_contract_id : bigint <<FK>>
+  employment_agreement_id : bigint <<FK>>
+  social_security_id : varchar(6) <<FK>>
+  start_date : date
+  end_date : date
+}
+
+entity "rrhh_workcalendar" as WorkCalendar {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  date : date <<UQ>>
+  description : varchar(100)
+  is_holiday : boolean
+}
+
+entity "rrhh_medicalabsence" as MedicalAbsence {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  absence_type_id : bigint <<FK>>
+  start_date : date
+  end_date : date
+  contract_id : bigint <<FK>>
+  justification : text
+  status : varchar(10)
+  pdf_file : varchar(100)
+}
+
+entity "rrhh_vacationsummary" as VacationSummary {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  period : varchar(4)
+  contract_id : bigint <<FK>>
+  total_vacation_days : int
+}
+
+entity "rrhh_vacationtrip" as VacationTrip {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  vacation_summary_id : bigint <<FK>>
+  start_date : date
+  end_date : date
+  state : varchar(2)
+}
+
+entity "common_gender" as External_Gender {
+  id : bigint <<PK>>
+}
+
+External_Gender ||--o{ Employee : gender_id
+Employee |o--o{ Contract : employee_id
+TypeOfContract ||--o{ Contract : type_contract_id
+EmploymentAgreement ||--o{ Contract : employment_agreement_id
+SocialSecurity |o--o{ Contract : social_security_id
+AbsenceType |o--o{ MedicalAbsence : absence_type_id
+Contract ||--o{ MedicalAbsence : contract_id
+Contract ||--o{ VacationSummary : contract_id
+VacationSummary |o--o{ VacationTrip : vacation_summary_id
+@enduml

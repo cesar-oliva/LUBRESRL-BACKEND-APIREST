@@ -22,14 +22,14 @@ class SerializerVacationSummary(serializers.ModelSerializer):
         depth = 1
 
     def get_total_requested_days_aproved_value(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_aproved_value(
+        return VacationSummaryService.calculate_total_requested_days_approved_value(
             obj
         )
 
     def get_total_requested_days_pendding_value(self, obj):
-        return VacationSummaryService.calculate_total_requested_days_pendding_value(
+        return VacationSummaryService.calculate_total_requested_days_pending_value(
             obj
         )
 
     def get_remaining_days_value(self, obj):
-        return VacationSummaryService.calculate_remaining_days_value(obj)
+        return VacationSummaryService.calculate_total_remaining_days_value(obj)

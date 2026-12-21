@@ -6,14 +6,10 @@ from django.templatetags.static import static
 from django.contrib.messages import constants as messages
 import os
 import sys
-import dotenv
 from corsheaders.defaults import default_headers
 import base64
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-
-#load_dotenv()
-
 
 """
 Django settings for config project.
@@ -31,15 +27,16 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, os.path.join(BASE_DIR, "apps"))  # definir carpeta apps
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = (
-    "django-insecure-5@(p#r1f7)20w(@*@#w2b_lqroj#h-o$ya=#q(k)mis(wt7(z-"
-)
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY no está definida en las variables de entorno")
 
 FERNET_SECRET_KEY = os.getenv("FERNET_SECRET_KEY")
 if not FERNET_SECRET_KEY:
@@ -49,7 +46,25 @@ if not FERNET_SECRET_KEY:
 fernet = Fernet(FERNET_SECRET_KEY.encode())
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG")
+def _parse_boolean_setting(name: str, default: str = "false") -> bool:
+    value = os.getenv(name, default).strip().lower()
+    if value in {"1", "true", "yes", "on"}:
+        return True
+    if value in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"{name} debe ser un valor booleano")
+
+
+DEBUG = _parse_boolean_setting("DEBUG")
+
+REDIS_URL = os.getenv("REDIS_URL")
+if REDIS_URL:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": REDIS_URL,
+        }
+    }
 
 ALLOWED_HOSTS = [
     os.getenv("HOST_IP"),
@@ -91,7 +106,6 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "django_static_fontawesome",
     "easyaudit",
-    "graphene_django",
 ]
 
 # Aplicaciones propias del proyecto
@@ -100,20 +114,10 @@ LOCAL_APPS = [
     "apps.common",
     "apps.enterprise",
     "apps.rrhh",
-    "apps.supply",
-    "apps.sma",
-    "apps.requirement",
-    "apps.training",
-    "apps.maintenance",
-    "apps.delivery",
 ]
 
 # Combinar todas las aplicaciones
 INSTALLED_APPS = THIRD_PARTY_APPS + DJANGO_APPS + LOCAL_APPS
-
-GRAPHENE = {
-    "SCHEMA": "config.schema.schema",  # ruta al schema raíz
-}
 
 MIDDLEWARE = [
     # 🔧 CORS puede quedarse arriba si no afecta lógica de tenant
@@ -222,14 +226,20 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 DATABASE_ROUTERS = ["apps.tenant.routers.db_router.TenantRouter"]
+
+
+def _database_setting(name: str, legacy_name: str) -> str | None:
+    return os.getenv(name) or os.getenv(legacy_name)
+
+
 DATABASES = {
     "default": {
-        "ENGINE": os.getenv("MYSQL_ENGINE"),
-        "NAME": os.getenv("MYSQL_DATABASE"),
-        "USER": os.getenv("MYSQL_USER"),
-        "PASSWORD": os.getenv("MYSQL_PASSWORD"),
-        "HOST": os.getenv("MYSQL_HOST"),
-        "PORT": os.getenv("MYSQL_PORT"),
+        "ENGINE": _database_setting("DB_MYSQL_ENGINE", "MYSQL_ENGINE"),
+        "NAME": _database_setting("DB_MYSQL_NAME", "MYSQL_DATABASE"),
+        "USER": _database_setting("DB_MYSQL_USER", "MYSQL_USER"),
+        "PASSWORD": _database_setting("DB_MYSQL_PASSWORD", "MYSQL_PASSWORD"),
+        "HOST": _database_setting("DB_MYSQL_HOST", "MYSQL_HOST"),
+        "PORT": _database_setting("DB_MYSQL_PORT", "MYSQL_PORT"),
         "OPTIONS": {
             "charset": "utf8mb4",
         },
@@ -294,15 +304,23 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "apps.tenant.authentication.TenantBoundJWTAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
     ],
     "EXCEPTION_HANDLER": "apps.common.exceptions.exception_handler.custom_exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_RATES": {
+        "login_ip": "20/minute",
+        "login_user": "5/minute",
+    },
+    "NUM_PROXIES": int(os.getenv("NUM_PROXIES", "0")),
 }
 
+LOGIN_LOCKOUT_FAILURE_LIMIT = 5
+LOGIN_IP_LOCKOUT_FAILURE_LIMIT = 20
+LOGIN_LOCKOUT_DURATION = 15 * 60
 
 
 
@@ -354,7 +372,7 @@ UNFOLD = {
         "command_search": False,  # Replace the sidebar search with the command search
         "show_all_applications": True,  # Dropdown with all applications and models
         "navigation": [
-            {
+{
                 "title": _("EMPRESA"),
                 "separator": True,  # Top border
                 "collapsible": True,  # Collapsible group of links
@@ -367,27 +385,7 @@ UNFOLD = {
                     },
                 ],
             },
-            {
-                "title": _("COMPRAS"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
-                "items": [
-                    {
-                        "title": _("Dashboard"),
-                        "icon": "dashboard",  # Supported icon set: https://fonts.google.com/icons
-                        "link": reverse_lazy("admin:index"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Proveedores"),
-                        "icon": "store",
-                        "link": reverse_lazy(
-                            "admin:supply_supplier_changelist"
-                        ),
-                    },
-                ],
-            },
-            {
+{
                 "title": _("RRHH"),
                 "separator": True,  # Top border
                 "collapsible": True,  # Collapsible group of links
@@ -438,128 +436,7 @@ UNFOLD = {
                     },
                 ],
             },
-            {
-                "title": _("REQUERIMIENTOS"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
-                "items": [
-                    {
-                        "title": _("Dashboard"),
-                        "icon": "dashboard",  # Supported icon set: https://fonts.google.com/icons
-                        "link": reverse_lazy("admin:index"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Autoridades"),
-                        "icon": "eda",
-                        "link": reverse_lazy(
-                            "admin:requirement_requirementauthority_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Fuentes"),
-                        "icon": "gavel",
-                        "link": reverse_lazy(
-                            "admin:requirement_requirementsource_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Categorias"),
-                        "icon": "quick_reference_all",
-                        "link": reverse_lazy(
-                            "admin:requirement_requirementcategory_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Requisitos"),
-                        "icon": "assured_workload",
-                        "link": reverse_lazy(
-                            "admin:requirement_requirementregulatory_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Evidencia Matafuegos"),
-                        "icon": "assured_workload",
-                        "link": reverse_lazy(
-                            "admin:sma_fireextinguisherevidence_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Evidencia analisis"),
-                        "icon": "assured_workload",
-                        "link": reverse_lazy(
-                            "admin:sma_laboratoryanalysisevidence_changelist"
-                        ),
-                    },
-                ],
-            },
-            {
-                "title": _("LOGISTICA"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
-                "items": [
-                    {
-                        "title": _("Dashboard"),
-                        "icon": "dashboard",  # Supported icon set: https://fonts.google.com/icons
-                        "link": reverse_lazy("admin:index"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Flota"),
-                        "icon": "local_shipping",
-                        "link": reverse_lazy(
-                            "admin:delivery_vehicle_changelist"
-                        ),
-                    },
-                ],
-            },
-            {
-                "title": _("SMA"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
-                "items": [
-                    {
-                        "title": _("Dashboard"),
-                        "icon": "dashboard",  # Supported icon set: https://fonts.google.com/icons
-                        "link": reverse_lazy("admin:index"),
-                        "permission": lambda request: request.user.is_superuser,
-                    },
-                    {
-                        "title": _("Extintores"),
-                        "icon": "fire_extinguisher",
-                        "link": reverse_lazy(
-                            "admin:sma_fireextinguisher_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Analisis"),
-                        "icon": "experiment",
-                        "link": reverse_lazy(
-                            "admin:sma_laboratoryanalysis_changelist"
-                        ),
-                    },
-                    {
-                        "title": _("Capacitaciones"),
-                        "icon": "experiment",
-                        "link": reverse_lazy(
-                            "admin:training_course_changelist"
-                        ),
-                    },
-                ],
-            },
-            {
-                "title": _("MANTENIMIENTO"),
-                "separator": True,  # Top border
-                "collapsible": True,  # Collapsible group of links
-                "items": [
-                    {
-                        "title": _("Equipamiento"),
-                        "icon": "tools_power_drill",  # Supported icon set: https://fonts.google.com/icons
-                        "link": reverse_lazy("admin:maintenance_equipment_changelist"),
-                    },
-                ],
-            },
-            {
+{
                 "title": _("INQUILINO"),
                 "separator": True,  # Top border
                 "collapsible": True,  # Collapsible group of links
@@ -578,7 +455,7 @@ UNFOLD = {
                     },
                 ],
             },
-            {
+{
                 "title": _("CONFIGURACION"),
                 "separator": True,  # Top border
                 "collapsible": True,  # Collapsible group of links

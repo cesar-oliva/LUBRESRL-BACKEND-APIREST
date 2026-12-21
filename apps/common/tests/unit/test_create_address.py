@@ -1,16 +1,15 @@
-import pytest
 import logging
 from unittest.mock import MagicMock
+from apps.common.repositories.address_repository import AddressRepository
 from apps.common.services.address_service import AddressService
 from apps.common.tests.factories.address_factory import AddressFactory
 
 
 logger = logging.getLogger(__name__)
 
-@pytest.mark.django_db
 def test_create_address_with_data_valid():
-    service = AddressService()
-    service.repo = MagicMock()
+    repository = MagicMock(spec=AddressRepository)
+    service = AddressService(repository)
 
     address_instance = AddressFactory.build()
     validated_data = {
@@ -30,7 +29,7 @@ def test_create_address_with_data_valid():
     logger.info(f"Validated data: {validated_data}")
 
     created_address = MagicMock()
-    service.repo.create.return_value = created_address
+    repository.create.return_value = created_address
     result = service.create_address(validated_data)
-    service.repo.create.assert_called_once_with(**validated_data)
+    repository.create.assert_called_once_with(**validated_data)
     assert result == created_address

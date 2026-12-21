@@ -1,0 +1,1199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.8,
+    "show": 511,
+    "database": 4,
+    "databaseName": "Sarha Core - rrhh",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 8,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "94de26088dc0af3810a4784b3",
+      "4f4f121976757ccad8ce988ec",
+      "1b7b6ced5c9998133d53ffb1d",
+      "65bdf86e8a6918897785d6741",
+      "2f8d97dbb115240bff230bd8a",
+      "8fe74f7691afddd1cb6b20fc6",
+      "88d5fb9f3fce2c3998e52a08f",
+      "2943357de2caa4322572189da",
+      "1cb927cd3ad44435fc8172946",
+      "6e8052021b7c86d2450dfc11a",
+      "0d56b1341d378257c13854196"
+    ],
+    "relationshipIds": [
+      "9a040665f97db2c581b2a93f7",
+      "aad1116c4338b902586e9fe47",
+      "f6db12546846c207e722132fe",
+      "2126db8fdc4faa8d7087d35f2",
+      "ab63d8e3a64c0c49790e57322",
+      "89cf16ab204146882dd48b034",
+      "fa7f2dd36cd49b5fb8d989f5e",
+      "4e25bbc65fee3f113e617f97e",
+      "58cee9e44192515406e73fccd"
+    ],
+    "indexIds": [
+      "22604c78b93c705a931acd085"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "0d56b1341d378257c13854196": {
+        "id": "0d56b1341d378257c13854196",
+        "name": "common_gender",
+        "comment": "Referencia externa: common.Gender",
+        "columnIds": [
+          "1ce2def39ece643223cc68538"
+        ],
+        "ui": {
+          "x": 420,
+          "y": 960,
+          "color": "#3B82F6"
+        }
+      },
+      "1b7b6ced5c9998133d53ffb1d": {
+        "id": "1b7b6ced5c9998133d53ffb1d",
+        "name": "rrhh_typeofcontract",
+        "comment": "type of contract",
+        "columnIds": [
+          "7412256aca95db8bb4990e171",
+          "4499f84dd8f2d882fcdfe8412",
+          "5ae1c724a43a6f3aacd769561",
+          "abad80e5ecb62ef7e50da29e5",
+          "d0dfa43d5bae428f84a961e43",
+          "2ff9a9fd40ce9642fddfd4123"
+        ],
+        "ui": {
+          "x": 972.5,
+          "y": 56.25,
+          "color": "#10B981"
+        }
+      },
+      "1cb927cd3ad44435fc8172946": {
+        "id": "1cb927cd3ad44435fc8172946",
+        "name": "rrhh_vacationsummary",
+        "comment": "vacation summary",
+        "columnIds": [
+          "617fe8cbf009e49c07bf250b7",
+          "e7edc03c26813e8e833b4478c",
+          "6bf7480c7fff9a3e6179c7586",
+          "1631f0e6e792b6f018e12f5e7",
+          "3f962ddc7514df8d3b558d21d",
+          "554f06614528aabba5f6a0d91",
+          "469e3ccf14d8f48820481410f"
+        ],
+        "ui": {
+          "x": 840,
+          "y": 640,
+          "color": "#10B981"
+        }
+      },
+      "2943357de2caa4322572189da": {
+        "id": "2943357de2caa4322572189da",
+        "name": "rrhh_medicalabsence",
+        "comment": "medical absence",
+        "columnIds": [
+          "3bb4f83ee7c70d82e1abc95bd",
+          "f6777f0c399113dd84af889f3",
+          "95bb5e6181f51b82634a93c66",
+          "80a16c079f5b2d5eaa8565458",
+          "fcf222564b158f355c1c312c4",
+          "42477e9d03a8013e119923bd2",
+          "ee82a23a2a9d36a4b9061d60c",
+          "814d5b32baee48724a84f6342",
+          "5f95cba645c4c900f7cf634e2",
+          "3c16fdd185c994429190965c6",
+          "fb4ee3a9fdc220b35610a33a4"
+        ],
+        "ui": {
+          "x": 420,
+          "y": 640,
+          "color": "#10B981"
+        }
+      },
+      "2f8d97dbb115240bff230bd8a": {
+        "id": "2f8d97dbb115240bff230bd8a",
+        "name": "rrhh_socialsecurity",
+        "comment": "social security",
+        "columnIds": [
+          "0459d0681e7d6324d18229eeb",
+          "fc9be24dafb44fdcf7231c9b3",
+          "d6d06f256b241c9f166f0cdec",
+          "aac55a8756779f11257c64dc9",
+          "de28a1b6fadb631c6a2e9c4ef",
+          "37163aee36ae3de6d7ef41958",
+          "f820f97407dde213b341b2245",
+          "1c908082fc28031d0f0fbd9c2"
+        ],
+        "ui": {
+          "x": 472.5,
+          "y": 395,
+          "color": "#10B981"
+        }
+      },
+      "4f4f121976757ccad8ce988ec": {
+        "id": "4f4f121976757ccad8ce988ec",
+        "name": "rrhh_employee",
+        "comment": "employee",
+        "columnIds": [
+          "c3206accc11df81ad59007d65",
+          "09a6689166caa8a0b34fbbcc7",
+          "14aab916de712e783ef33484d",
+          "87c2938441f9f26a6913f0341",
+          "c8c00cbf8838ea64154c48815",
+          "35717b4bfc43f4a6f3b55efaf",
+          "1faaf713c592d0ab5c8f2c8f1",
+          "ba3063d3f9ae87df5dce3aeed",
+          "648cf35fdfdc3cfc2c348658a",
+          "831302eef6dc4af8621b8303c",
+          "d8b879fdda7471cff9ba2a3c0",
+          "1bf0364dd0869afb264bde373"
+        ],
+        "ui": {
+          "x": 420,
+          "y": 0,
+          "color": "#10B981"
+        }
+      },
+      "65bdf86e8a6918897785d6741": {
+        "id": "65bdf86e8a6918897785d6741",
+        "name": "rrhh_employmentagreement",
+        "comment": "employment agreement",
+        "columnIds": [
+          "c2cd59946138b4a41bde4e3e4",
+          "e3babd9605e1afd726fc8ddbc",
+          "31095d3720c368611355be6e9",
+          "1ff1e0ea7dacc64ca05c351e1",
+          "ac9e0fff1fba03a269833e9e3",
+          "b429e453870ee7774ae71eb81"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 320,
+          "color": "#10B981"
+        }
+      },
+      "6e8052021b7c86d2450dfc11a": {
+        "id": "6e8052021b7c86d2450dfc11a",
+        "name": "rrhh_vacationtrip",
+        "comment": "vacation trip",
+        "columnIds": [
+          "02ec1bbd1bb144a9bfb5c0c03",
+          "481d6bd566f8150d5c933a9c9",
+          "389a0a33f4f086fb555eef99d",
+          "c8292d124eefabe7df15de59b",
+          "5e616b47cc0d30e3b6769c001",
+          "36a82b32d3dad87c92714c67f",
+          "182193011dee30eef0c062451",
+          "d4f7f2cae57067e7c5b085096"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 960,
+          "color": "#10B981"
+        }
+      },
+      "88d5fb9f3fce2c3998e52a08f": {
+        "id": "88d5fb9f3fce2c3998e52a08f",
+        "name": "rrhh_workcalendar",
+        "comment": "work calendar",
+        "columnIds": [
+          "307f6db6750bb6c7585b179bf",
+          "95073994238f21ce79024e012",
+          "1df231b889f0ba4113504141e",
+          "a5df1c658ddbe1d543fb33858",
+          "1595aaebc836c29b51d82f697",
+          "01fc7bbd8cd68f46aaedb06bb",
+          "153147501799930700b7bd470"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 640,
+          "color": "#10B981"
+        }
+      },
+      "8fe74f7691afddd1cb6b20fc6": {
+        "id": "8fe74f7691afddd1cb6b20fc6",
+        "name": "rrhh_contract",
+        "comment": "contract",
+        "columnIds": [
+          "228eb8d130f754311e884d622",
+          "686bc8902bfb83aafaafa2886",
+          "6dc152fc217b890e994c3f8ce",
+          "da14bc2d8ec7bdcc4c8bb9ffa",
+          "3b11560ea14244f163680d1eb",
+          "62e0ffee0d8ef5d48d4d7a7de",
+          "51d1a49f5d99ba6c6fe306e1a",
+          "328ca1aa7856d484167928bf7",
+          "b6806015fea8634841f5b3709",
+          "f4138da3f9596e4fd2b100d3a"
+        ],
+        "ui": {
+          "x": 1060,
+          "y": 350,
+          "color": "#10B981"
+        }
+      },
+      "94de26088dc0af3810a4784b3": {
+        "id": "94de26088dc0af3810a4784b3",
+        "name": "rrhh_absencetype",
+        "comment": "absence type",
+        "columnIds": [
+          "524e9cc8f1298e757b2b44c37",
+          "f5b4c700bc2fd810e74980036",
+          "c4f558e28aed1f343b06f4bf0",
+          "f5c75f1c4036e9fcfa44f7552",
+          "ceb59aabc8fd585a9f9d2971f",
+          "63933c79205fa6ee201cc4f33",
+          "8bee9ccbb73150cee537c064a",
+          "7afdb8ad887886bc59e45e789",
+          "a77ac46c18a8e3e57d6100c98",
+          "689f526ba2f41e087385235bb",
+          "5154c394b7766740591af0dc8",
+          "4d239185da5276ff358b25986",
+          "ebea40273b92a1f7c4c9faa18"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 0,
+          "color": "#10B981"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "1ce2def39ece643223cc68538": {
+        "id": "1ce2def39ece643223cc68538",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "2ff9a9fd40ce9642fddfd4123": {
+        "id": "2ff9a9fd40ce9642fddfd4123",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "description",
+        "comment": "tipo de contrato",
+        "dataType": "varchar(150)",
+        "options": 8
+      },
+      "4499f84dd8f2d882fcdfe8412": {
+        "id": "4499f84dd8f2d882fcdfe8412",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "5ae1c724a43a6f3aacd769561": {
+        "id": "5ae1c724a43a6f3aacd769561",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "7412256aca95db8bb4990e171": {
+        "id": "7412256aca95db8bb4990e171",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "abad80e5ecb62ef7e50da29e5": {
+        "id": "abad80e5ecb62ef7e50da29e5",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "d0dfa43d5bae428f84a961e43": {
+        "id": "d0dfa43d5bae428f84a961e43",
+        "tableId": "1b7b6ced5c9998133d53ffb1d",
+        "name": "code",
+        "comment": "codigo",
+        "dataType": "varchar(5)",
+        "options": 8
+      },
+      "1631f0e6e792b6f018e12f5e7": {
+        "id": "1631f0e6e792b6f018e12f5e7",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "3f962ddc7514df8d3b558d21d": {
+        "id": "3f962ddc7514df8d3b558d21d",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "period",
+        "comment": "Período (Año)",
+        "dataType": "varchar(4)",
+        "options": 8
+      },
+      "469e3ccf14d8f48820481410f": {
+        "id": "469e3ccf14d8f48820481410f",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "total_vacation_days",
+        "comment": "Días Otorgados",
+        "dataType": "int",
+        "default": "0",
+        "options": 8
+      },
+      "554f06614528aabba5f6a0d91": {
+        "id": "554f06614528aabba5f6a0d91",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "contract_id",
+        "comment": "Contrato",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "617fe8cbf009e49c07bf250b7": {
+        "id": "617fe8cbf009e49c07bf250b7",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "6bf7480c7fff9a3e6179c7586": {
+        "id": "6bf7480c7fff9a3e6179c7586",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "e7edc03c26813e8e833b4478c": {
+        "id": "e7edc03c26813e8e833b4478c",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "3bb4f83ee7c70d82e1abc95bd": {
+        "id": "3bb4f83ee7c70d82e1abc95bd",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "3c16fdd185c994429190965c6": {
+        "id": "3c16fdd185c994429190965c6",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "status",
+        "dataType": "varchar(10)",
+        "default": "'PE'",
+        "options": 8
+      },
+      "42477e9d03a8013e119923bd2": {
+        "id": "42477e9d03a8013e119923bd2",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "start_date",
+        "comment": "inicio",
+        "dataType": "date",
+        "options": 8
+      },
+      "5f95cba645c4c900f7cf634e2": {
+        "id": "5f95cba645c4c900f7cf634e2",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "justification",
+        "dataType": "text",
+        "options": 0
+      },
+      "80a16c079f5b2d5eaa8565458": {
+        "id": "80a16c079f5b2d5eaa8565458",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "814d5b32baee48724a84f6342": {
+        "id": "814d5b32baee48724a84f6342",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "contract_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "95bb5e6181f51b82634a93c66": {
+        "id": "95bb5e6181f51b82634a93c66",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "ee82a23a2a9d36a4b9061d60c": {
+        "id": "ee82a23a2a9d36a4b9061d60c",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "end_date",
+        "comment": "fin",
+        "dataType": "date",
+        "options": 8
+      },
+      "f6777f0c399113dd84af889f3": {
+        "id": "f6777f0c399113dd84af889f3",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "fb4ee3a9fdc220b35610a33a4": {
+        "id": "fb4ee3a9fdc220b35610a33a4",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "pdf_file",
+        "comment": "evidencia",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "fcf222564b158f355c1c312c4": {
+        "id": "fcf222564b158f355c1c312c4",
+        "tableId": "2943357de2caa4322572189da",
+        "name": "absence_type_id",
+        "comment": "absence type",
+        "dataType": "bigint",
+        "options": 0
+      },
+      "0459d0681e7d6324d18229eeb": {
+        "id": "0459d0681e7d6324d18229eeb",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "1c908082fc28031d0f0fbd9c2": {
+        "id": "1c908082fc28031d0f0fbd9c2",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "email",
+        "dataType": "varchar(100)",
+        "default": "'example@gmail.com'",
+        "options": 0
+      },
+      "37163aee36ae3de6d7ef41958": {
+        "id": "37163aee36ae3de6d7ef41958",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "acronym",
+        "comment": "acrónimo",
+        "dataType": "varchar(20)",
+        "options": 8
+      },
+      "aac55a8756779f11257c64dc9": {
+        "id": "aac55a8756779f11257c64dc9",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "code",
+        "comment": "codigo",
+        "dataType": "varchar(6)",
+        "options": 2
+      },
+      "d6d06f256b241c9f166f0cdec": {
+        "id": "d6d06f256b241c9f166f0cdec",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "de28a1b6fadb631c6a2e9c4ef": {
+        "id": "de28a1b6fadb631c6a2e9c4ef",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "description",
+        "comment": "obra social",
+        "dataType": "varchar(200)",
+        "options": 8
+      },
+      "f820f97407dde213b341b2245": {
+        "id": "f820f97407dde213b341b2245",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "phone",
+        "comment": "telefono",
+        "dataType": "varchar(15)",
+        "options": 0
+      },
+      "fc9be24dafb44fdcf7231c9b3": {
+        "id": "fc9be24dafb44fdcf7231c9b3",
+        "tableId": "2f8d97dbb115240bff230bd8a",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "09a6689166caa8a0b34fbbcc7": {
+        "id": "09a6689166caa8a0b34fbbcc7",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "14aab916de712e783ef33484d": {
+        "id": "14aab916de712e783ef33484d",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "1bf0364dd0869afb264bde373": {
+        "id": "1bf0364dd0869afb264bde373",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "cuil",
+        "dataType": "varchar(11)",
+        "options": 2
+      },
+      "1faaf713c592d0ab5c8f2c8f1": {
+        "id": "1faaf713c592d0ab5c8f2c8f1",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "last_name",
+        "comment": "apellidos",
+        "dataType": "varchar(90)",
+        "options": 8
+      },
+      "35717b4bfc43f4a6f3b55efaf": {
+        "id": "35717b4bfc43f4a6f3b55efaf",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "birth_date",
+        "comment": "nacimiento",
+        "dataType": "date",
+        "options": 8
+      },
+      "648cf35fdfdc3cfc2c348658a": {
+        "id": "648cf35fdfdc3cfc2c348658a",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "gender_id",
+        "comment": "genero",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "831302eef6dc4af8621b8303c": {
+        "id": "831302eef6dc4af8621b8303c",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "phone",
+        "comment": "telefono",
+        "dataType": "varchar(10)",
+        "options": 0
+      },
+      "87c2938441f9f26a6913f0341": {
+        "id": "87c2938441f9f26a6913f0341",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "dni",
+        "dataType": "varchar(8)",
+        "options": 8
+      },
+      "ba3063d3f9ae87df5dce3aeed": {
+        "id": "ba3063d3f9ae87df5dce3aeed",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "first_name",
+        "comment": "nombres",
+        "dataType": "varchar(90)",
+        "options": 8
+      },
+      "c3206accc11df81ad59007d65": {
+        "id": "c3206accc11df81ad59007d65",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "c8c00cbf8838ea64154c48815": {
+        "id": "c8c00cbf8838ea64154c48815",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "image",
+        "comment": "foto",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "d8b879fdda7471cff9ba2a3c0": {
+        "id": "d8b879fdda7471cff9ba2a3c0",
+        "tableId": "4f4f121976757ccad8ce988ec",
+        "name": "email",
+        "dataType": "varchar(100)",
+        "default": "'example@gmail.com'",
+        "options": 0
+      },
+      "1ff1e0ea7dacc64ca05c351e1": {
+        "id": "1ff1e0ea7dacc64ca05c351e1",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "31095d3720c368611355be6e9": {
+        "id": "31095d3720c368611355be6e9",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "ac9e0fff1fba03a269833e9e3": {
+        "id": "ac9e0fff1fba03a269833e9e3",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "code",
+        "dataType": "varchar(12)",
+        "options": 8
+      },
+      "b429e453870ee7774ae71eb81": {
+        "id": "b429e453870ee7774ae71eb81",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "description",
+        "comment": "convenio de trabajo",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "c2cd59946138b4a41bde4e3e4": {
+        "id": "c2cd59946138b4a41bde4e3e4",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "e3babd9605e1afd726fc8ddbc": {
+        "id": "e3babd9605e1afd726fc8ddbc",
+        "tableId": "65bdf86e8a6918897785d6741",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "02ec1bbd1bb144a9bfb5c0c03": {
+        "id": "02ec1bbd1bb144a9bfb5c0c03",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "182193011dee30eef0c062451": {
+        "id": "182193011dee30eef0c062451",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "end_date",
+        "comment": "fin",
+        "dataType": "date",
+        "options": 8
+      },
+      "36a82b32d3dad87c92714c67f": {
+        "id": "36a82b32d3dad87c92714c67f",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "start_date",
+        "comment": "inicio",
+        "dataType": "date",
+        "options": 8
+      },
+      "389a0a33f4f086fb555eef99d": {
+        "id": "389a0a33f4f086fb555eef99d",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "481d6bd566f8150d5c933a9c9": {
+        "id": "481d6bd566f8150d5c933a9c9",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "5e616b47cc0d30e3b6769c001": {
+        "id": "5e616b47cc0d30e3b6769c001",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "vacation_summary_id",
+        "comment": "Resumen de Vacaciones",
+        "dataType": "bigint",
+        "options": 0
+      },
+      "c8292d124eefabe7df15de59b": {
+        "id": "c8292d124eefabe7df15de59b",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "d4f7f2cae57067e7c5b085096": {
+        "id": "d4f7f2cae57067e7c5b085096",
+        "tableId": "6e8052021b7c86d2450dfc11a",
+        "name": "state",
+        "comment": "estado",
+        "dataType": "varchar(2)",
+        "default": "'pe'",
+        "options": 8
+      },
+      "01fc7bbd8cd68f46aaedb06bb": {
+        "id": "01fc7bbd8cd68f46aaedb06bb",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "description",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "153147501799930700b7bd470": {
+        "id": "153147501799930700b7bd470",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "is_holiday",
+        "comment": "is holiday",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "1595aaebc836c29b51d82f697": {
+        "id": "1595aaebc836c29b51d82f697",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "date",
+        "dataType": "date",
+        "options": 12
+      },
+      "1df231b889f0ba4113504141e": {
+        "id": "1df231b889f0ba4113504141e",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "307f6db6750bb6c7585b179bf": {
+        "id": "307f6db6750bb6c7585b179bf",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "95073994238f21ce79024e012": {
+        "id": "95073994238f21ce79024e012",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "a5df1c658ddbe1d543fb33858": {
+        "id": "a5df1c658ddbe1d543fb33858",
+        "tableId": "88d5fb9f3fce2c3998e52a08f",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "228eb8d130f754311e884d622": {
+        "id": "228eb8d130f754311e884d622",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "328ca1aa7856d484167928bf7": {
+        "id": "328ca1aa7856d484167928bf7",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "social_security_id",
+        "comment": "obra social",
+        "dataType": "varchar(6)",
+        "options": 0
+      },
+      "3b11560ea14244f163680d1eb": {
+        "id": "3b11560ea14244f163680d1eb",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "employee_id",
+        "comment": "empleado",
+        "dataType": "varchar(11)",
+        "options": 0
+      },
+      "51d1a49f5d99ba6c6fe306e1a": {
+        "id": "51d1a49f5d99ba6c6fe306e1a",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "employment_agreement_id",
+        "comment": "convenio de trabajo",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "62e0ffee0d8ef5d48d4d7a7de": {
+        "id": "62e0ffee0d8ef5d48d4d7a7de",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "type_contract_id",
+        "comment": "tipo de contrato",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "686bc8902bfb83aafaafa2886": {
+        "id": "686bc8902bfb83aafaafa2886",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "6dc152fc217b890e994c3f8ce": {
+        "id": "6dc152fc217b890e994c3f8ce",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "b6806015fea8634841f5b3709": {
+        "id": "b6806015fea8634841f5b3709",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "start_date",
+        "comment": "alta",
+        "dataType": "date",
+        "options": 0
+      },
+      "da14bc2d8ec7bdcc4c8bb9ffa": {
+        "id": "da14bc2d8ec7bdcc4c8bb9ffa",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "f4138da3f9596e4fd2b100d3a": {
+        "id": "f4138da3f9596e4fd2b100d3a",
+        "tableId": "8fe74f7691afddd1cb6b20fc6",
+        "name": "end_date",
+        "comment": "baja",
+        "dataType": "date",
+        "options": 0
+      },
+      "4d239185da5276ff358b25986": {
+        "id": "4d239185da5276ff358b25986",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "affects_attendance_bonus",
+        "comment": "afecta presentismo",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "5154c394b7766740591af0dc8": {
+        "id": "5154c394b7766740591af0dc8",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "deducts_from_vacation",
+        "comment": "descuenta vacaciones",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "524e9cc8f1298e757b2b44c37": {
+        "id": "524e9cc8f1298e757b2b44c37",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "63933c79205fa6ee201cc4f33": {
+        "id": "63933c79205fa6ee201cc4f33",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "description",
+        "comment": "descripción",
+        "dataType": "varchar(255)",
+        "options": 8
+      },
+      "689f526ba2f41e087385235bb": {
+        "id": "689f526ba2f41e087385235bb",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "requires_approval",
+        "comment": "requiere aprobación",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "7afdb8ad887886bc59e45e789": {
+        "id": "7afdb8ad887886bc59e45e789",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "legal_mandated",
+        "comment": "legalmente obligatorio",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "8bee9ccbb73150cee537c064a": {
+        "id": "8bee9ccbb73150cee537c064a",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "requires_justification",
+        "comment": "requiere justificación",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "a77ac46c18a8e3e57d6100c98": {
+        "id": "a77ac46c18a8e3e57d6100c98",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "paid",
+        "comment": "remunerado",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "c4f558e28aed1f343b06f4bf0": {
+        "id": "c4f558e28aed1f343b06f4bf0",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "ceb59aabc8fd585a9f9d2971f": {
+        "id": "ceb59aabc8fd585a9f9d2971f",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "name",
+        "comment": "nombre",
+        "dataType": "varchar(50)",
+        "options": 8
+      },
+      "ebea40273b92a1f7c4c9faa18": {
+        "id": "ebea40273b92a1f7c4c9faa18",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "affects_bonus",
+        "comment": "afecta bonificación",
+        "dataType": "boolean",
+        "default": "false",
+        "options": 8
+      },
+      "f5b4c700bc2fd810e74980036": {
+        "id": "f5b4c700bc2fd810e74980036",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "f5c75f1c4036e9fcfa44f7552": {
+        "id": "f5c75f1c4036e9fcfa44f7552",
+        "tableId": "94de26088dc0af3810a4784b3",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "2126db8fdc4faa8d7087d35f2": {
+        "id": "2126db8fdc4faa8d7087d35f2",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "65bdf86e8a6918897785d6741",
+          "columnIds": [
+            "c2cd59946138b4a41bde4e3e4"
+          ]
+        },
+        "end": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "51d1a49f5d99ba6c6fe306e1a"
+          ]
+        }
+      },
+      "4e25bbc65fee3f113e617f97e": {
+        "id": "4e25bbc65fee3f113e617f97e",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "228eb8d130f754311e884d622"
+          ]
+        },
+        "end": {
+          "tableId": "1cb927cd3ad44435fc8172946",
+          "columnIds": [
+            "554f06614528aabba5f6a0d91"
+          ]
+        }
+      },
+      "58cee9e44192515406e73fccd": {
+        "id": "58cee9e44192515406e73fccd",
+        "relationshipType": 4,
+        "onDelete": 8,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "1cb927cd3ad44435fc8172946",
+          "columnIds": [
+            "617fe8cbf009e49c07bf250b7"
+          ]
+        },
+        "end": {
+          "tableId": "6e8052021b7c86d2450dfc11a",
+          "columnIds": [
+            "5e616b47cc0d30e3b6769c001"
+          ]
+        }
+      },
+      "89cf16ab204146882dd48b034": {
+        "id": "89cf16ab204146882dd48b034",
+        "relationshipType": 4,
+        "onDelete": 8,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "94de26088dc0af3810a4784b3",
+          "columnIds": [
+            "524e9cc8f1298e757b2b44c37"
+          ]
+        },
+        "end": {
+          "tableId": "2943357de2caa4322572189da",
+          "columnIds": [
+            "fcf222564b158f355c1c312c4"
+          ]
+        }
+      },
+      "9a040665f97db2c581b2a93f7": {
+        "id": "9a040665f97db2c581b2a93f7",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "0d56b1341d378257c13854196",
+          "columnIds": [
+            "1ce2def39ece643223cc68538"
+          ]
+        },
+        "end": {
+          "tableId": "4f4f121976757ccad8ce988ec",
+          "columnIds": [
+            "648cf35fdfdc3cfc2c348658a"
+          ]
+        }
+      },
+      "aad1116c4338b902586e9fe47": {
+        "id": "aad1116c4338b902586e9fe47",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "4f4f121976757ccad8ce988ec",
+          "columnIds": [
+            "1bf0364dd0869afb264bde373"
+          ]
+        },
+        "end": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "3b11560ea14244f163680d1eb"
+          ]
+        }
+      },
+      "ab63d8e3a64c0c49790e57322": {
+        "id": "ab63d8e3a64c0c49790e57322",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "2f8d97dbb115240bff230bd8a",
+          "columnIds": [
+            "aac55a8756779f11257c64dc9"
+          ]
+        },
+        "end": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "328ca1aa7856d484167928bf7"
+          ]
+        }
+      },
+      "f6db12546846c207e722132fe": {
+        "id": "f6db12546846c207e722132fe",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "1b7b6ced5c9998133d53ffb1d",
+          "columnIds": [
+            "7412256aca95db8bb4990e171"
+          ]
+        },
+        "end": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "62e0ffee0d8ef5d48d4d7a7de"
+          ]
+        }
+      },
+      "fa7f2dd36cd49b5fb8d989f5e": {
+        "id": "fa7f2dd36cd49b5fb8d989f5e",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "8fe74f7691afddd1cb6b20fc6",
+          "columnIds": [
+            "228eb8d130f754311e884d622"
+          ]
+        },
+        "end": {
+          "tableId": "2943357de2caa4322572189da",
+          "columnIds": [
+            "814d5b32baee48724a84f6342"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "22604c78b93c705a931acd085": {
+        "id": "22604c78b93c705a931acd085",
+        "name": "uq_contract_period",
+        "tableId": "1cb927cd3ad44435fc8172946",
+        "indexColumnIds": [
+          "5b37824d1310eecd27cfd0adb",
+          "58d4fb8af7e49b12104c7538a"
+        ],
+        "unique": true
+      }
+    },
+    "indexColumnEntities": {
+      "5b37824d1310eecd27cfd0adb": {
+        "id": "5b37824d1310eecd27cfd0adb",
+        "indexId": "22604c78b93c705a931acd085",
+        "columnId": "554f06614528aabba5f6a0d91",
+        "orderType": 1
+      },
+      "58d4fb8af7e49b12104c7538a": {
+        "id": "58d4fb8af7e49b12104c7538a",
+        "indexId": "22604c78b93c705a931acd085",
+        "columnId": "3f962ddc7514df8d3b558d21d",
+        "orderType": 1
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import pytest
 from datetime import date
 from unittest.mock import patch
-from apps.rrhh.services.vacationSummaryService import VacationSummaryService
+from apps.rrhh.services.vacation_summary_service import VacationSummaryService
 
 
 class DummyTrip:
@@ -40,10 +40,12 @@ class DummyVacationSummary:
     ],
 )
 @patch(
-    "apps.rrhh.services.vacationSummaryService.VacationSummaryRepository.get_approved_and_pending_trips"
+    "apps.rrhh.services.vacation_summary_service.VacationTripRepository.get_approved_and_pending_trips"
 )
 def test_remaining_days(mock_get_trips, total_days, trips, expected):
     mock_get_trips.return_value = trips
     summary = DummyVacationSummary(total_days)
-    result = VacationSummaryService.calculate_remaining_days_value(summary)
+    result = VacationSummaryService.calculate_total_remaining_days_value(
+        summary
+    )
     assert result == expected

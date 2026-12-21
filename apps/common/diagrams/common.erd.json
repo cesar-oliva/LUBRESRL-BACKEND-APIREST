@@ -1,0 +1,767 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.8,
+    "show": 511,
+    "database": 4,
+    "databaseName": "Sarha Core - common",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 8,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "853a1273e4955e7a710f97c99",
+      "66aee29a4e32d02837d8e8513",
+      "f9e0aee35262e2ab685def53a",
+      "3f33958891cc8d54107d541e1",
+      "0947ab979535acc963678a092",
+      "db3465044f6eb5c8a89b5eed0",
+      "0d56b1341d378257c13854196"
+    ],
+    "relationshipIds": [
+      "bd74ec75024ce6302ccd62688",
+      "1c42fd7c71cd99c1f2f5886a5",
+      "5dc3970da9313b7960d4f67d9",
+      "d4da66d61933e75ce19d7b33b"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "0947ab979535acc963678a092": {
+        "id": "0947ab979535acc963678a092",
+        "name": "common_address",
+        "comment": "address",
+        "columnIds": [
+          "f5cba854d879773b3220820ff",
+          "748d67728dd1d4a80a5777ea4",
+          "06b942b824120d748c81d3b08",
+          "db22edd9426afd87fbb89c8bf",
+          "93fe9fc30c0520dae030c0c7b",
+          "be5c31cd6eb7fe0f5b8c212c2",
+          "be49a20c381bd81d1d2872745",
+          "938913b63873ffb9b208cf2c9",
+          "25f43c8a9b5d700d1535cd80d",
+          "739f96d31eab123fcf7381f4d",
+          "dd5ceadc2ee15203094c05aac",
+          "a467713a29b499fe1c13347c3",
+          "808d3f669599e391728771198",
+          "fbdfcb53e99036d80c3fba007",
+          "4725c1b3588172a170163e987",
+          "929cb7d20fc7553fcfb147ce1"
+        ],
+        "ui": {
+          "x": 462.5,
+          "y": 467.5,
+          "color": "#3B82F6"
+        }
+      },
+      "0d56b1341d378257c13854196": {
+        "id": "0d56b1341d378257c13854196",
+        "name": "common_gender",
+        "comment": "gender",
+        "columnIds": [
+          "1ce2def39ece643223cc68538",
+          "7d79e5601e3bff560a88a1ae2",
+          "9517236b06158aa9439fa256c",
+          "f87b5f04c8c876abc9278280f",
+          "322cf99e7ee1caa24429d27f7"
+        ],
+        "ui": {
+          "x": 1105,
+          "y": 547.5,
+          "color": "#3B82F6"
+        }
+      },
+      "3f33958891cc8d54107d541e1": {
+        "id": "3f33958891cc8d54107d541e1",
+        "name": "common_town",
+        "comment": "town",
+        "columnIds": [
+          "b2b39ed2b9b4b02323041558c",
+          "b609ec014172e6344b47bcac3",
+          "e80fdf863cc508b89c1a10122",
+          "131643d3d2ae09244e708a603",
+          "e5b326250bde1d51779ee8d61",
+          "060c0a7b0be162e3f3f1b45ea",
+          "accbc2ee76fe6f3be4b636443"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 320,
+          "color": "#3B82F6"
+        }
+      },
+      "66aee29a4e32d02837d8e8513": {
+        "id": "66aee29a4e32d02837d8e8513",
+        "name": "common_state",
+        "comment": "state",
+        "columnIds": [
+          "4b37d46a35077217eae6e69bb",
+          "d47eccade5056acbb4bd40f4a",
+          "b2f89fa2a0eae085c161090fa",
+          "8e5169d5db5f2ec7fbc08e4ae",
+          "af5f30992ef9aa13a4139b94c",
+          "158829f71684a9e3c64c7c4eb",
+          "7d3576dee46452fc6ad36b982",
+          "b40644421f6056429b7595448",
+          "0bdcbf43690bd5fd3d46a81ce"
+        ],
+        "ui": {
+          "x": 450,
+          "y": 23.75,
+          "color": "#3B82F6"
+        }
+      },
+      "853a1273e4955e7a710f97c99": {
+        "id": "853a1273e4955e7a710f97c99",
+        "name": "common_country",
+        "comment": "country",
+        "columnIds": [
+          "de1f9d665530fad2f3bd9fccc",
+          "21aa8af8f3cd08d5650cf96df",
+          "a5eb646afb47eea22be052f8c",
+          "7b5338b400e8fddd5b593510a",
+          "4352de298ec3fb9e9fb219af4",
+          "cd6c0e4ab260b3bfeababf672",
+          "d959146ef19e686a97e7c3766",
+          "2ea95c9399ccc3f5de0fb234d",
+          "16167957d106c4cad5cbcf9e9"
+        ],
+        "ui": {
+          "x": -3.75,
+          "y": 27.5,
+          "color": "#3B82F6"
+        }
+      },
+      "db3465044f6eb5c8a89b5eed0": {
+        "id": "db3465044f6eb5c8a89b5eed0",
+        "name": "common_centroid",
+        "comment": "Centroid",
+        "columnIds": [
+          "3976160f287a3af59c9bdd139",
+          "a2f52bdf369eae79d342808e4",
+          "dbb74b1c06b3c0c289be33c34",
+          "edcb21337109715b710bcdd91",
+          "dc88ac0560805219cfa7261e1",
+          "e6ef5916a1d64e911ef43d410"
+        ],
+        "ui": {
+          "x": 1080,
+          "y": 316.25,
+          "color": "#3B82F6"
+        }
+      },
+      "f9e0aee35262e2ab685def53a": {
+        "id": "f9e0aee35262e2ab685def53a",
+        "name": "common_city",
+        "comment": "city",
+        "columnIds": [
+          "8e4c237f30378c8e4aa9076cc",
+          "53a8dc84d43a2d45f3849b740",
+          "1e13aa31a3dea1b2aac840f70",
+          "340981cc71a885707f332c64b",
+          "61ecd40ec3b4fe8919c3a20f4",
+          "27320ebefe4c3dcedb40c642a",
+          "7d9dedf3ec5a0511798792185",
+          "890d79462bc9ccd53fe2ab36d",
+          "7d15d725f601e56fad9c01c07"
+        ],
+        "ui": {
+          "x": 837.5,
+          "y": 58.75,
+          "color": "#3B82F6"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "06b942b824120d748c81d3b08": {
+        "id": "06b942b824120d748c81d3b08",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "25f43c8a9b5d700d1535cd80d": {
+        "id": "25f43c8a9b5d700d1535cd80d",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "floor",
+        "comment": "piso",
+        "dataType": "varchar(10)",
+        "options": 0
+      },
+      "4725c1b3588172a170163e987": {
+        "id": "4725c1b3588172a170163e987",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "additional_reference",
+        "comment": "referencia adicional",
+        "dataType": "varchar(150)",
+        "options": 0
+      },
+      "739f96d31eab123fcf7381f4d": {
+        "id": "739f96d31eab123fcf7381f4d",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "apartment",
+        "comment": "departamento",
+        "dataType": "varchar(10)",
+        "options": 0
+      },
+      "748d67728dd1d4a80a5777ea4": {
+        "id": "748d67728dd1d4a80a5777ea4",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "808d3f669599e391728771198": {
+        "id": "808d3f669599e391728771198",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "lot",
+        "comment": "lote",
+        "dataType": "varchar(20)",
+        "options": 0
+      },
+      "929cb7d20fc7553fcfb147ce1": {
+        "id": "929cb7d20fc7553fcfb147ce1",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "raw_address",
+        "comment": "dirección original",
+        "dataType": "varchar(255)",
+        "options": 0
+      },
+      "938913b63873ffb9b208cf2c9": {
+        "id": "938913b63873ffb9b208cf2c9",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "number",
+        "comment": "número",
+        "dataType": "varchar(10)",
+        "options": 8
+      },
+      "93fe9fc30c0520dae030c0c7b": {
+        "id": "93fe9fc30c0520dae030c0c7b",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "town_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "a467713a29b499fe1c13347c3": {
+        "id": "a467713a29b499fe1c13347c3",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "block",
+        "comment": "manzana / bloque",
+        "dataType": "varchar(20)",
+        "options": 0
+      },
+      "be49a20c381bd81d1d2872745": {
+        "id": "be49a20c381bd81d1d2872745",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "street",
+        "comment": "nombre de calle",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "be5c31cd6eb7fe0f5b8c212c2": {
+        "id": "be5c31cd6eb7fe0f5b8c212c2",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "street_type",
+        "comment": "tipo de calle",
+        "dataType": "varchar(2)",
+        "default": "'cl'",
+        "options": 8
+      },
+      "db22edd9426afd87fbb89c8bf": {
+        "id": "db22edd9426afd87fbb89c8bf",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "dd5ceadc2ee15203094c05aac": {
+        "id": "dd5ceadc2ee15203094c05aac",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "neighborhood",
+        "comment": "barrio",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "f5cba854d879773b3220820ff": {
+        "id": "f5cba854d879773b3220820ff",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "fbdfcb53e99036d80c3fba007": {
+        "id": "fbdfcb53e99036d80c3fba007",
+        "tableId": "0947ab979535acc963678a092",
+        "name": "house",
+        "comment": "casa",
+        "dataType": "varchar(20)",
+        "options": 0
+      },
+      "1ce2def39ece643223cc68538": {
+        "id": "1ce2def39ece643223cc68538",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "322cf99e7ee1caa24429d27f7": {
+        "id": "322cf99e7ee1caa24429d27f7",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "description",
+        "comment": "genero",
+        "dataType": "varchar(25)",
+        "options": 12
+      },
+      "7d79e5601e3bff560a88a1ae2": {
+        "id": "7d79e5601e3bff560a88a1ae2",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "9517236b06158aa9439fa256c": {
+        "id": "9517236b06158aa9439fa256c",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "f87b5f04c8c876abc9278280f": {
+        "id": "f87b5f04c8c876abc9278280f",
+        "tableId": "0d56b1341d378257c13854196",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "060c0a7b0be162e3f3f1b45ea": {
+        "id": "060c0a7b0be162e3f3f1b45ea",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "code",
+        "comment": "codigo postal",
+        "dataType": "varchar(10)",
+        "options": 0
+      },
+      "131643d3d2ae09244e708a603": {
+        "id": "131643d3d2ae09244e708a603",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "accbc2ee76fe6f3be4b636443": {
+        "id": "accbc2ee76fe6f3be4b636443",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "name",
+        "comment": "localidad",
+        "dataType": "varchar(60)",
+        "options": 0
+      },
+      "b2b39ed2b9b4b02323041558c": {
+        "id": "b2b39ed2b9b4b02323041558c",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "b609ec014172e6344b47bcac3": {
+        "id": "b609ec014172e6344b47bcac3",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "e5b326250bde1d51779ee8d61": {
+        "id": "e5b326250bde1d51779ee8d61",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "city_id",
+        "comment": "departamento",
+        "dataType": "bigint",
+        "options": 0
+      },
+      "e80fdf863cc508b89c1a10122": {
+        "id": "e80fdf863cc508b89c1a10122",
+        "tableId": "3f33958891cc8d54107d541e1",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "0bdcbf43690bd5fd3d46a81ce": {
+        "id": "0bdcbf43690bd5fd3d46a81ce",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "iso_numeric",
+        "comment": "iso id",
+        "dataType": "varchar(10)",
+        "options": 0
+      },
+      "158829f71684a9e3c64c7c4eb": {
+        "id": "158829f71684a9e3c64c7c4eb",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "name",
+        "comment": "nombre",
+        "dataType": "varchar(70)",
+        "options": 0
+      },
+      "4b37d46a35077217eae6e69bb": {
+        "id": "4b37d46a35077217eae6e69bb",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "7d3576dee46452fc6ad36b982": {
+        "id": "7d3576dee46452fc6ad36b982",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "full_name",
+        "comment": "nombre completo",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "8e5169d5db5f2ec7fbc08e4ae": {
+        "id": "8e5169d5db5f2ec7fbc08e4ae",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "af5f30992ef9aa13a4139b94c": {
+        "id": "af5f30992ef9aa13a4139b94c",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "country_id",
+        "comment": "pais",
+        "dataType": "bigint",
+        "options": 0
+      },
+      "b2f89fa2a0eae085c161090fa": {
+        "id": "b2f89fa2a0eae085c161090fa",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "b40644421f6056429b7595448": {
+        "id": "b40644421f6056429b7595448",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "iso_alpha_2",
+        "comment": "iso nombre",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "d47eccade5056acbb4bd40f4a": {
+        "id": "d47eccade5056acbb4bd40f4a",
+        "tableId": "66aee29a4e32d02837d8e8513",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "16167957d106c4cad5cbcf9e9": {
+        "id": "16167957d106c4cad5cbcf9e9",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "iso_numeric",
+        "comment": "iso numérico",
+        "dataType": "varchar(3)",
+        "options": 8
+      },
+      "21aa8af8f3cd08d5650cf96df": {
+        "id": "21aa8af8f3cd08d5650cf96df",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "2ea95c9399ccc3f5de0fb234d": {
+        "id": "2ea95c9399ccc3f5de0fb234d",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "iso_alpha_3",
+        "comment": "iso alpha-3",
+        "dataType": "varchar(3)",
+        "options": 8
+      },
+      "4352de298ec3fb9e9fb219af4": {
+        "id": "4352de298ec3fb9e9fb219af4",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "name",
+        "comment": "nombre",
+        "dataType": "varchar(40)",
+        "options": 8
+      },
+      "7b5338b400e8fddd5b593510a": {
+        "id": "7b5338b400e8fddd5b593510a",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "a5eb646afb47eea22be052f8c": {
+        "id": "a5eb646afb47eea22be052f8c",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "cd6c0e4ab260b3bfeababf672": {
+        "id": "cd6c0e4ab260b3bfeababf672",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "full_name",
+        "comment": "nombre completo",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "d959146ef19e686a97e7c3766": {
+        "id": "d959146ef19e686a97e7c3766",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "iso_alpha_2",
+        "comment": "iso alpha-2",
+        "dataType": "varchar(2)",
+        "options": 8
+      },
+      "de1f9d665530fad2f3bd9fccc": {
+        "id": "de1f9d665530fad2f3bd9fccc",
+        "tableId": "853a1273e4955e7a710f97c99",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "3976160f287a3af59c9bdd139": {
+        "id": "3976160f287a3af59c9bdd139",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "a2f52bdf369eae79d342808e4": {
+        "id": "a2f52bdf369eae79d342808e4",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "dbb74b1c06b3c0c289be33c34": {
+        "id": "dbb74b1c06b3c0c289be33c34",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "dc88ac0560805219cfa7261e1": {
+        "id": "dc88ac0560805219cfa7261e1",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "latitude",
+        "comment": "latitud",
+        "dataType": "double",
+        "options": 8
+      },
+      "e6ef5916a1d64e911ef43d410": {
+        "id": "e6ef5916a1d64e911ef43d410",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "longitude",
+        "comment": "longitud",
+        "dataType": "double",
+        "options": 8
+      },
+      "edcb21337109715b710bcdd91": {
+        "id": "edcb21337109715b710bcdd91",
+        "tableId": "db3465044f6eb5c8a89b5eed0",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "1e13aa31a3dea1b2aac840f70": {
+        "id": "1e13aa31a3dea1b2aac840f70",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "27320ebefe4c3dcedb40c642a": {
+        "id": "27320ebefe4c3dcedb40c642a",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "name",
+        "comment": "nombre",
+        "dataType": "varchar(40)",
+        "options": 0
+      },
+      "340981cc71a885707f332c64b": {
+        "id": "340981cc71a885707f332c64b",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "53a8dc84d43a2d45f3849b740": {
+        "id": "53a8dc84d43a2d45f3849b740",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "61ecd40ec3b4fe8919c3a20f4": {
+        "id": "61ecd40ec3b4fe8919c3a20f4",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "state_id",
+        "comment": "provincia",
+        "dataType": "bigint",
+        "options": 0
+      },
+      "7d15d725f601e56fad9c01c07": {
+        "id": "7d15d725f601e56fad9c01c07",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "category",
+        "comment": "categoria",
+        "dataType": "varchar(2)",
+        "default": "'DP'",
+        "options": 8
+      },
+      "7d9dedf3ec5a0511798792185": {
+        "id": "7d9dedf3ec5a0511798792185",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "full_name",
+        "comment": "nombre completo",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "890d79462bc9ccd53fe2ab36d": {
+        "id": "890d79462bc9ccd53fe2ab36d",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "iso_alpha_2",
+        "comment": "iso nombre",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "8e4c237f30378c8e4aa9076cc": {
+        "id": "8e4c237f30378c8e4aa9076cc",
+        "tableId": "f9e0aee35262e2ab685def53a",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      }
+    },
+    "relationshipEntities": {
+      "1c42fd7c71cd99c1f2f5886a5": {
+        "id": "1c42fd7c71cd99c1f2f5886a5",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "66aee29a4e32d02837d8e8513",
+          "columnIds": [
+            "4b37d46a35077217eae6e69bb"
+          ]
+        },
+        "end": {
+          "tableId": "f9e0aee35262e2ab685def53a",
+          "columnIds": [
+            "61ecd40ec3b4fe8919c3a20f4"
+          ]
+        }
+      },
+      "5dc3970da9313b7960d4f67d9": {
+        "id": "5dc3970da9313b7960d4f67d9",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "f9e0aee35262e2ab685def53a",
+          "columnIds": [
+            "8e4c237f30378c8e4aa9076cc"
+          ]
+        },
+        "end": {
+          "tableId": "3f33958891cc8d54107d541e1",
+          "columnIds": [
+            "e5b326250bde1d51779ee8d61"
+          ]
+        }
+      },
+      "bd74ec75024ce6302ccd62688": {
+        "id": "bd74ec75024ce6302ccd62688",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "853a1273e4955e7a710f97c99",
+          "columnIds": [
+            "de1f9d665530fad2f3bd9fccc"
+          ]
+        },
+        "end": {
+          "tableId": "66aee29a4e32d02837d8e8513",
+          "columnIds": [
+            "af5f30992ef9aa13a4139b94c"
+          ]
+        }
+      },
+      "d4da66d61933e75ce19d7b33b": {
+        "id": "d4da66d61933e75ce19d7b33b",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "3f33958891cc8d54107d541e1",
+          "columnIds": [
+            "b2b39ed2b9b4b02323041558c"
+          ]
+        },
+        "end": {
+          "tableId": "0947ab979535acc963678a092",
+          "columnIds": [
+            "93fe9fc30c0520dae030c0c7b"
+          ]
+        }
+      }
+    }
+  }
+}

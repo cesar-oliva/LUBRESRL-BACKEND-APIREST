@@ -4,11 +4,13 @@ from rest_framework.decorators import action
 from rest_framework.pagination import LimitOffsetPagination
 from apps.rrhh.services.employee_service import EmployeeService
 from apps.rrhh.serializers.employee_serializer import SerializerEmployee
+from apps.rrhh.permissions import EmployeeModelPermissions
 
 
 class EmployeeViewSet(viewsets.ModelViewSet):
     serializer_class = SerializerEmployee
     pagination_class = LimitOffsetPagination
+    permission_classes = [EmployeeModelPermissions]
 
     def get_queryset(self):
         return EmployeeService.get_all_employees()

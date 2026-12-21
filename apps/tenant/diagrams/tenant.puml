@@ -1,0 +1,19 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "tenant_tenant" as Tenant {
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  cuit : varchar(11) <<PK>>
+  company : varchar(190)
+  db_alias : varchar(100) <<UQ>>
+  db_name : varchar(100)
+  db_user : varchar(100)
+  encrypted_password : varchar(500)
+  db_host : varchar(100)
+  db_port : varchar(10)
+}
+
+@enduml

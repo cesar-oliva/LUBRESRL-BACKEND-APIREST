@@ -1,0 +1,91 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "common_country" as Country {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  name : varchar(40)
+  full_name : varchar(100)
+  iso_alpha_2 : varchar(2)
+  iso_alpha_3 : varchar(3)
+  iso_numeric : varchar(3)
+}
+
+entity "common_state" as State {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  country_id : bigint <<FK>>
+  name : varchar(70)
+  full_name : varchar(100)
+  iso_alpha_2 : varchar(100)
+  iso_numeric : varchar(10)
+}
+
+entity "common_city" as City {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  state_id : bigint <<FK>>
+  name : varchar(40)
+  full_name : varchar(100)
+  iso_alpha_2 : varchar(100)
+  category : varchar(2)
+}
+
+entity "common_town" as Town {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  city_id : bigint <<FK>>
+  code : varchar(10)
+  name : varchar(60)
+}
+
+entity "common_address" as Address {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  town_id : bigint <<FK>>
+  street_type : varchar(2)
+  street : varchar(100)
+  number : varchar(10)
+  floor : varchar(10)
+  apartment : varchar(10)
+  neighborhood : varchar(100)
+  block : varchar(20)
+  lot : varchar(20)
+  house : varchar(20)
+  additional_reference : varchar(150)
+  raw_address : varchar(255)
+}
+
+entity "common_centroid" as Centroid {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  latitude : double
+  longitude : double
+}
+
+entity "common_gender" as Gender {
+  id : bigint <<PK>>
+  creation_date : datetime
+  updated_date : datetime
+  is_active : boolean
+  description : varchar(25) <<UQ>>
+}
+
+Country |o--o{ State : country_id
+State |o--o{ City : state_id
+City |o--o{ Town : city_id
+Town ||--o{ Address : town_id
+@enduml

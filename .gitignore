@@ -170,3 +170,13 @@ GitHub.sublime-settings
 !.vscode/launch.json 
 !.vscode/extensions.json 
 .history
+
+# Core Django migrations are source files and must be versioned.
+!apps/common/migrations/
+!apps/common/migrations/*.py
+!apps/enterprise/migrations/
+!apps/enterprise/migrations/*.py
+!apps/rrhh/migrations/
+!apps/rrhh/migrations/*.py
+!apps/tenant/migrations/
+!apps/tenant/migrations/*.py

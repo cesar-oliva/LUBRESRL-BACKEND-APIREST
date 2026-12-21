@@ -1,0 +1,371 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 0.8,
+    "show": 511,
+    "database": 4,
+    "databaseName": "Sarha Core - enterprise",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 8,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "36e6d1de1ed7c91dc6ee93f35",
+      "bc772eb64ce6bf2d715398a27",
+      "5dce4d6a6f2949960528efca6",
+      "658a1dd3098ea879c897866e8"
+    ],
+    "relationshipIds": [
+      "f9495981d2f7e063fe84b44fd",
+      "99ee4f25d75e4bb2822b175fb"
+    ],
+    "indexIds": [
+      "5909214fbd688f69980e2b79e"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "36e6d1de1ed7c91dc6ee93f35": {
+        "id": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "enterprise_businessunit",
+        "comment": "business_unit",
+        "columnIds": [
+          "432d96a661ddd03928941174d",
+          "1bc620cbcfffbb23623396be4",
+          "e87ee76b2f4d6a2ca711f7b28",
+          "3fa9188b86db241950db4b8f2",
+          "c0f86c27e4ea2cfcbeb59ce3d"
+        ],
+        "ui": {
+          "x": -142.5,
+          "y": -150,
+          "color": "#F59E0B"
+        }
+      },
+      "5dce4d6a6f2949960528efca6": {
+        "id": "5dce4d6a6f2949960528efca6",
+        "name": "enterprise_workstation",
+        "comment": "workstation",
+        "columnIds": [
+          "56e8c7e24331b5a7fb1fe987c",
+          "e774d86251047ba1a59cb2c3b",
+          "63ec8d94713950bbd51558f12",
+          "7b6a0f28251d2563b9a5a4bcb",
+          "ab188888347a6119e8c1b1283"
+        ],
+        "ui": {
+          "x": 838.5227,
+          "y": 145,
+          "color": "#F59E0B"
+        }
+      },
+      "658a1dd3098ea879c897866e8": {
+        "id": "658a1dd3098ea879c897866e8",
+        "name": "enterprise_departmentworkstation",
+        "comment": "department workstation",
+        "columnIds": [
+          "ff8498f6156f1acfc94256300",
+          "9d6654daf745d9dc0818bce8f",
+          "74fc4a36f5ca7707d292125e7",
+          "0fc4c3c2ae7a8527c1d8dd767",
+          "bef1591ffe8c92aff322814f0",
+          "44e42382b53f467b9a085fd50",
+          "84e8727ee10bc7ca7b5d64ab6",
+          "dd3a2884015bd79e4da702316"
+        ],
+        "ui": {
+          "x": 0,
+          "y": 320,
+          "color": "#F59E0B"
+        }
+      },
+      "bc772eb64ce6bf2d715398a27": {
+        "id": "bc772eb64ce6bf2d715398a27",
+        "name": "enterprise_department",
+        "comment": "department",
+        "columnIds": [
+          "1cd49077f76c485e85878e55c",
+          "df313e832964e79fa7210e8c9",
+          "617537e106009695dbc8fc08f",
+          "e6af5b933681f8a8d1262c510",
+          "05cdce2ef10c6cc7bd61bcd51"
+        ],
+        "ui": {
+          "x": 397.5,
+          "y": -61.25,
+          "color": "#F59E0B"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "1bc620cbcfffbb23623396be4": {
+        "id": "1bc620cbcfffbb23623396be4",
+        "tableId": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "3fa9188b86db241950db4b8f2": {
+        "id": "3fa9188b86db241950db4b8f2",
+        "tableId": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "432d96a661ddd03928941174d": {
+        "id": "432d96a661ddd03928941174d",
+        "tableId": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "c0f86c27e4ea2cfcbeb59ce3d": {
+        "id": "c0f86c27e4ea2cfcbeb59ce3d",
+        "tableId": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "description",
+        "comment": "unidad de negocio",
+        "dataType": "varchar(50)",
+        "options": 8
+      },
+      "e87ee76b2f4d6a2ca711f7b28": {
+        "id": "e87ee76b2f4d6a2ca711f7b28",
+        "tableId": "36e6d1de1ed7c91dc6ee93f35",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "56e8c7e24331b5a7fb1fe987c": {
+        "id": "56e8c7e24331b5a7fb1fe987c",
+        "tableId": "5dce4d6a6f2949960528efca6",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "63ec8d94713950bbd51558f12": {
+        "id": "63ec8d94713950bbd51558f12",
+        "tableId": "5dce4d6a6f2949960528efca6",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "7b6a0f28251d2563b9a5a4bcb": {
+        "id": "7b6a0f28251d2563b9a5a4bcb",
+        "tableId": "5dce4d6a6f2949960528efca6",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "ab188888347a6119e8c1b1283": {
+        "id": "ab188888347a6119e8c1b1283",
+        "tableId": "5dce4d6a6f2949960528efca6",
+        "name": "description",
+        "comment": "puesto",
+        "dataType": "varchar(50)",
+        "options": 8
+      },
+      "e774d86251047ba1a59cb2c3b": {
+        "id": "e774d86251047ba1a59cb2c3b",
+        "tableId": "5dce4d6a6f2949960528efca6",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "0fc4c3c2ae7a8527c1d8dd767": {
+        "id": "0fc4c3c2ae7a8527c1d8dd767",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      },
+      "44e42382b53f467b9a085fd50": {
+        "id": "44e42382b53f467b9a085fd50",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "workstation_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "74fc4a36f5ca7707d292125e7": {
+        "id": "74fc4a36f5ca7707d292125e7",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "84e8727ee10bc7ca7b5d64ab6": {
+        "id": "84e8727ee10bc7ca7b5d64ab6",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "assigned_date",
+        "comment": "assigned date",
+        "dataType": "date",
+        "options": 0
+      },
+      "9d6654daf745d9dc0818bce8f": {
+        "id": "9d6654daf745d9dc0818bce8f",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "bef1591ffe8c92aff322814f0": {
+        "id": "bef1591ffe8c92aff322814f0",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "department_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "dd3a2884015bd79e4da702316": {
+        "id": "dd3a2884015bd79e4da702316",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "usage_type",
+        "comment": "usage type",
+        "dataType": "varchar(100)",
+        "options": 0
+      },
+      "ff8498f6156f1acfc94256300": {
+        "id": "ff8498f6156f1acfc94256300",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "05cdce2ef10c6cc7bd61bcd51": {
+        "id": "05cdce2ef10c6cc7bd61bcd51",
+        "tableId": "bc772eb64ce6bf2d715398a27",
+        "name": "description",
+        "comment": "area",
+        "dataType": "varchar(50)",
+        "options": 8
+      },
+      "1cd49077f76c485e85878e55c": {
+        "id": "1cd49077f76c485e85878e55c",
+        "tableId": "bc772eb64ce6bf2d715398a27",
+        "name": "id",
+        "comment": "ID",
+        "dataType": "bigint",
+        "options": 3
+      },
+      "617537e106009695dbc8fc08f": {
+        "id": "617537e106009695dbc8fc08f",
+        "tableId": "bc772eb64ce6bf2d715398a27",
+        "name": "updated_date",
+        "comment": "updated date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "df313e832964e79fa7210e8c9": {
+        "id": "df313e832964e79fa7210e8c9",
+        "tableId": "bc772eb64ce6bf2d715398a27",
+        "name": "creation_date",
+        "comment": "creation date",
+        "dataType": "datetime",
+        "options": 8
+      },
+      "e6af5b933681f8a8d1262c510": {
+        "id": "e6af5b933681f8a8d1262c510",
+        "tableId": "bc772eb64ce6bf2d715398a27",
+        "name": "is_active",
+        "comment": "is active",
+        "dataType": "boolean",
+        "default": "true",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "99ee4f25d75e4bb2822b175fb": {
+        "id": "99ee4f25d75e4bb2822b175fb",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "5dce4d6a6f2949960528efca6",
+          "columnIds": [
+            "56e8c7e24331b5a7fb1fe987c"
+          ]
+        },
+        "end": {
+          "tableId": "658a1dd3098ea879c897866e8",
+          "columnIds": [
+            "44e42382b53f467b9a085fd50"
+          ]
+        }
+      },
+      "f9495981d2f7e063fe84b44fd": {
+        "id": "f9495981d2f7e063fe84b44fd",
+        "relationshipType": 16,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "bc772eb64ce6bf2d715398a27",
+          "columnIds": [
+            "1cd49077f76c485e85878e55c"
+          ]
+        },
+        "end": {
+          "tableId": "658a1dd3098ea879c897866e8",
+          "columnIds": [
+            "bef1591ffe8c92aff322814f0"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "5909214fbd688f69980e2b79e": {
+        "id": "5909214fbd688f69980e2b79e",
+        "name": "uq_department_workstation",
+        "tableId": "658a1dd3098ea879c897866e8",
+        "indexColumnIds": [
+          "74f75237c8cc896d6d0d97d4f",
+          "5789a038c42909d7cb8da5f0b"
+        ],
+        "unique": true
+      }
+    },
+    "indexColumnEntities": {
+      "74f75237c8cc896d6d0d97d4f": {
+        "id": "74f75237c8cc896d6d0d97d4f",
+        "indexId": "5909214fbd688f69980e2b79e",
+        "columnId": "bef1591ffe8c92aff322814f0",
+        "orderType": 1
+      },
+      "5789a038c42909d7cb8da5f0b": {
+        "id": "5789a038c42909d7cb8da5f0b",
+        "indexId": "5909214fbd688f69980e2b79e",
+        "columnId": "44e42382b53f467b9a085fd50",
+        "orderType": 1
+      }
+    }
+  }
+}

@@ -1,39 +1,31 @@
 from apps.rrhh.models.employee_model import Employee
 from django.db.models import QuerySet
-from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 
 class EmployeeRepository:
+    def __init__(self, db_alias: str) -> None:
+        self.db_alias = db_alias
 
-    @staticmethod
-    def get_all() -> QuerySet:
-        return Employee.objects.using(getCurrentTenant()).all()
+    def get_all(self) -> QuerySet[Employee]:
+        return Employee.objects.using(self.db_alias).all()
 
-    @staticmethod
-    def get_all_active() -> QuerySet:
-        return Employee.objects.using(getCurrentTenant()).filter(
-            is_active=True
-        )
+    def get_all_active(self) -> QuerySet[Employee]:
+        return Employee.objects.using(self.db_alias).filter(is_active=True)
 
-    @staticmethod
-    def count_active() -> int:
+    def count_active(self) -> int:
         return (
-            Employee.objects.using(getCurrentTenant())
-            .filter(is_active=True)
-            .count()
+            Employee.objects.using(self.db_alias).filter(is_active=True).count()
         )
 
-    @staticmethod
-    def count_by_gender() -> dict:
+    def count_by_gender(self) -> dict[str, int]:
         return {
-            "male": Employee.objects.using(getCurrentTenant())
+            "male": Employee.objects.using(self.db_alias)
             .filter(gender_id=2, is_active=True)
             .count(),
-            "female": Employee.objects.using(getCurrentTenant())
+            "female": Employee.objects.using(self.db_alias)
             .filter(gender_id=1, is_active=True)
             .count(),
         }
 
-    @staticmethod
-    def count_all() -> int:
-        return Employee.objects.using(getCurrentTenant()).count()
+    def count_all(self) -> int:
+        return Employee.objects.using(self.db_alias).count()

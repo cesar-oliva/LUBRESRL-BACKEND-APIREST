@@ -1,21 +1,18 @@
 from apps.rrhh.models.employment_agreement_model import EmploymentAgreement
-from django.db.models import Count
-from datetime import date
-from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from django.db.models import QuerySet
 
 
 class EmploymentAgreementRepository:
+    def __init__(self, db_alias: str) -> None:
+        self.db_alias = db_alias
 
-    @staticmethod
-    def get_all():
-        return EmploymentAgreement.objects.using(getCurrentTenant()).all()
+    def get_all(self) -> QuerySet[EmploymentAgreement]:
+        return EmploymentAgreement.objects.using(self.db_alias).all()
 
-    @staticmethod
-    def get_active():
-        return EmploymentAgreement.objects.using(getCurrentTenant()).filter(
+    def get_active(self) -> QuerySet[EmploymentAgreement]:
+        return EmploymentAgreement.objects.using(self.db_alias).filter(
             is_active=True
         )
 
-    @staticmethod
-    def count_all():
-        return EmploymentAgreement.objects.using(getCurrentTenant()).count()
+    def count_all(self) -> int:
+        return EmploymentAgreement.objects.using(self.db_alias).count()

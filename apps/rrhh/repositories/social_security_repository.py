@@ -1,9 +1,10 @@
 from apps.rrhh.models.social_security_model import SocialSecurity
-from apps.tenant.utils.tenant_context_util import getCurrentTenant
+from django.db.models import QuerySet
 
 
 class SocialSecurityRepository:
+    def __init__(self, db_alias: str) -> None:
+        self.db_alias = db_alias
 
-    @staticmethod
-    def get_all():
-        return SocialSecurity.objects.using(getCurrentTenant()).all()
+    def get_all(self) -> QuerySet[SocialSecurity]:
+        return SocialSecurity.objects.using(self.db_alias).all()

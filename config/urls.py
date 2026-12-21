@@ -6,12 +6,10 @@ from django.shortcuts import redirect
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from rest_framework import permissions
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
-from graphene_django.views import GraphQLView
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from apps.tenant.token_serializers import TenantTokenRefreshSerializer
+from apps.tenant.token_views import TenantTokenObtainPairView
+from rest_framework_simplejwt.views import TokenRefreshView
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -30,19 +28,22 @@ schema_view = get_schema_view(
 urlpatterns = [
     path("", lambda request: redirect("/admin/", permanent=False)),
     path("admin/", admin.site.urls),
-    path("", include("apps.sma.urls")),
     # Api
     path("api/common/", include("common.routers")),
     path("api/tenant/", include("tenant.urls")),
     path("api/rrhh/", include("rrhh.urls")),
-    path("api/sma/", include("sma.urls")),
-    path("api/supply/", include("supply.routers")),
-    path("api/training/", include("training.urls")),
+    path("api/enterprise/", include("enterprise.urls")),
     path(
-        "api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"
+        "api/token/",
+        TenantTokenObtainPairView.as_view(),
+        name="token_obtain_pair",
     ),
     path(
-        "api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"
+        "api/token/refresh/",
+        TokenRefreshView.as_view(
+            serializer_class=TenantTokenRefreshSerializer
+        ),
+        name="token_refresh",
     ),
     # Media
     re_path(
@@ -64,7 +65,6 @@ urlpatterns = [
         schema_view.with_ui("redoc", cache_timeout=0),
         name="schema-redoc",
     ),
-    path("graphql", GraphQLView.as_view(graphiql=True)),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),
 ]

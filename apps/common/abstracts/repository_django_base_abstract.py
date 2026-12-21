@@ -1,32 +1,44 @@
+from typing import Any, Type
+
 from django.db import models
-from typing import Type, List
+from django.db.models import QuerySet
+
 from .repository_base_abstract import BaseRepository, T
 
+
 class DjangoRepository(BaseRepository[T]):
-    """Implementación genérica de BaseRepository usando Django ORM."""
+    """Implementación ORM ligada a un alias explícito de base de datos."""
 
-    def __init__(self, model: Type[models.Model]):
+    def __init__(self, model: Type[T], db_alias: str) -> None:
         self.model = model
+        self.db_alias = db_alias
 
-    def create(self, **data: dict) -> T:
+    def create(self, **data: Any) -> T:
         instance = self.model(**data)
-        instance.full_clean()  
-        instance.save()
+        instance.full_clean()
+        instance.save(using=self.db_alias)
         return instance
 
-    def update(self, instance: T, **data: dict) -> T:
+    def update(self, instance: T, **data: Any) -> T:
         for attr, value in data.items():
             setattr(instance, attr, value)
         instance.full_clean()
-        instance.save()
+        instance.save(using=self.db_alias)
         return instance
 
-    def get_by_id(self, id: int) -> T:
-        return self.model.objects.get(pk=id)
+    def get_by_id(self, object_id: Any) -> T:
+        return self.queryset().get(pk=object_id)
 
     def delete(self, instance: T) -> None:
-        instance.is_status = False
-        instance.save(update_fields=["is_status"])
+        active_field = self.model._meta.get_field("is_active")
+        setattr(instance, active_field.attname, False)
+        instance.save(
+            using=self.db_alias,
+            update_fields=[active_field.name],
+        )
 
-    def list(self) -> List[T]:
-        return list(self.model.objects.all())
+    def queryset(self) -> QuerySet[T]:
+        return self.model.objects.using(self.db_alias).all()
+
+    def list(self) -> list[T]:
+        return list(self.queryset())

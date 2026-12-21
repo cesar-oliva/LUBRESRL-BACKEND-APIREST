@@ -1,17 +1,37 @@
 # API-DJ-BACKEND
-1- Crear archivo .env
+1- Crear archivo `.env` con las variables requeridas por `config/settings.py`.
+Generar `SECRET_KEY` con Django y `FERNET_SECRET_KEY` con Fernet; no reutilizar
+las claves de ejemplo ni subir el archivo `.env`.
 
-#MYSQL
-DB_MYSQL_HOST="" #host de conxion a la bd
-DB_MYSQL_PORT="" #puerto a usar por la bd
-DB_MYSQL_NAME="" #nombre de la base de datos
+```dotenv
+SECRET_KEY=
+FERNET_SECRET_KEY=
+DEBUG=False
+
 DB_MYSQL_ENGINE=django.db.backends.mysql
-DB_MYSQL_USER="" #nombre de usuario
-DB_MYSQL_PASSWORD="" #contraseña de usuario
+DB_MYSQL_HOST=
+DB_MYSQL_PORT=3306
+DB_MYSQL_NAME=
+DB_MYSQL_USER=
+DB_MYSQL_PASSWORD=
 
-# SUPERUSER
-ADMIN_PASSWORD="" #clave para el usuario admin principal
-TENANT_PASSWORD="" # clave para los usuarios admin de cada tenant
+# Opcional: caché compartida para throttling y lockout entre procesos.
+# En despliegues multiproceso, configúrala para compartir los contadores.
+# REDIS_URL=redis://localhost:6379/1
+
+# Número de proxies confiables que agregan X-Forwarded-For; predeterminado: 0.
+# Configurar solo según la topología real y la sanitización del proxy.
+# NUM_PROXIES=1
+```
+
+Las variables antiguas `MYSQL_ENGINE`, `MYSQL_HOST`, `MYSQL_PORT`,
+`MYSQL_DATABASE`, `MYSQL_USER` y `MYSQL_PASSWORD` siguen siendo aceptadas como
+compatibilidad; si se definen ambas, prevalecen las `DB_MYSQL_*`.
+
+La creación automática del superusuario en el entrypoint es opcional. Para
+habilitarla, definir `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` y
+`DJANGO_SUPERUSER_PASSWORD` mediante el entorno de despliegue; si falta alguna
+variable de un conjunto parcialmente configurado, el entrypoint falla.
 
 2- Realizar primera migracion
 3- crear superusuario Ingresar ./script/create_superuser_default

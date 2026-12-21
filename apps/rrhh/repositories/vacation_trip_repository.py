@@ -1,26 +1,31 @@
 from apps.rrhh.models.vacation_trip_model import VacationTrip
-from apps.tenant.utils.tenant_context_util import getCurrentTenant
-from django.db.models import Q
+from django.db.models import Q, QuerySet
+from apps.rrhh.models.vacation_summary_model import VacationSummary
 
 
 class VacationTripRepository:
+    def __init__(self, db_alias: str) -> None:
+        self.db_alias = db_alias
 
-    @staticmethod
-    def get_all():
-        return VacationTrip.objects.using(getCurrentTenant()).all()
+    def get_all(self) -> QuerySet[VacationTrip]:
+        return VacationTrip.objects.using(self.db_alias).all()
 
-    @staticmethod
-    def get_approved_trips(vacation_summary):
-        return vacation_summary.trips.filter(state="ap")
+    def get_approved_trips(
+        self, vacation_summary: VacationSummary
+    ) -> QuerySet[VacationTrip]:
+        return vacation_summary.trips.using(self.db_alias).filter(state="ap")
 
-    @staticmethod
-    def get_requested_trips(vacation_summary):
-        return vacation_summary.trips.filter(state="pe")
+    def get_requested_trips(
+        self, vacation_summary: VacationSummary
+    ) -> QuerySet[VacationTrip]:
+        return vacation_summary.trips.using(self.db_alias).filter(state="pe")
 
-    @staticmethod
-    def get_approved_and_pending_trips(vacation_summary):
-        return vacation_summary.trips.filter(Q(state="ap") | Q(state="as" ) | Q(state="pe" ))
-
+    def get_approved_and_pending_trips(
+        self, vacation_summary: VacationSummary
+    ) -> QuerySet[VacationTrip]:
+        return vacation_summary.trips.using(self.db_alias).filter(
+            Q(state="ap") | Q(state="as") | Q(state="pe")
+        )
 
     # ASIGNED = "AS", "ASIGNADA"
     # REQUESTED = "PE", "SOLICITADA"

@@ -1,9 +1,23 @@
 import pytest
 import logging
+from rest_framework.test import APIRequestFactory
 from apps.common.tests.factories.town_factory import TownFactory
 from apps.common.tests.factories.address_factory import AddressFactory
+from apps.common.views.address_viewset import AddressViewSet
 
 logger = logging.getLogger(__name__)
+
+
+def test_create_address_api_rejects_anonymous_write():
+    request = APIRequestFactory().post(
+        "/api/common/address/",
+        {},
+        format="json",
+    )
+    response = AddressViewSet.as_view({"post": "create"})(request)
+
+    assert response.status_code == 401
+
 
 @pytest.fixture
 def town():

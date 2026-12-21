@@ -1,5 +1,7 @@
 from datetime import date
 from abc import ABC, abstractmethod
+from django.db.models import QuerySet
+
 from apps.rrhh.services.vacation_day_processor_service import (
     calculate_trip_days_excluding_sundays,
     calculate_adjustment,
@@ -13,7 +15,9 @@ from apps.rrhh.repositories.vacation_trip_repository import (
 from apps.rrhh.repositories.vacation_summary_repository import (
     VacationSummaryRepository,
 )
+from apps.rrhh.models.vacation_summary_model import VacationSummary
 from .vacation_trip_service import VacationTripService
+from apps.tenant.utils.tenant_context_util import getCurrentTenant
 
 import logging
 
@@ -21,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 
 
-def get_current_period():
+def get_current_period() -> str:
     """Devuelve el año en curso si estamos en el mes 10 en adelante sino el año anterior"""
     today = date.today()
     year = today.year
@@ -48,9 +52,25 @@ class VacationSummaryService(VacationSummaryCalculator):
 
 
     @staticmethod
-    def get_all_vacation_Summary():
+    def get_all_vacation_Summary() -> QuerySet[VacationSummary]:
         """Devuelve el resumen de vacaciones otorgados para todos los empleados."""
-        return VacationSummaryRepository.get_all()
+        return VacationSummaryRepository(getCurrentTenant()).get_all()
+
+    @staticmethod
+    def calculate_total_requested_days_approved_value(
+        vacation_summary: VacationSummary,
+    ) -> int:
+        return VacationTripService.calculate_total_approved_days_value(
+            vacation_summary
+        )
+
+    @staticmethod
+    def calculate_total_requested_days_pending_value(
+        vacation_summary: VacationSummary,
+    ) -> int:
+        return VacationTripService.calculate_total_requested_days_value(
+            vacation_summary
+        )
 
     @staticmethod
     def update_vacation_summaries_period():
@@ -59,7 +79,8 @@ class VacationSummaryService(VacationSummaryCalculator):
         """
         calculator = StandardVacationCalculator()
         period = get_current_period()
-        active_contracts = VacationSummaryRepository.get_active_contracts()
+        repository = VacationSummaryRepository(getCurrentTenant())
+        active_contracts = repository.get_active_contracts()
 
         for contract in active_contracts:
             contract = contract
@@ -68,9 +89,7 @@ class VacationSummaryService(VacationSummaryCalculator):
                 contract.start_date, end_of_year
             )
             print("creando para el periodo {end_of_year}")
-            VacationSummaryRepository.update_or_create_summary(
-                contract, period, total_days
-            )
+            repository.update_or_create_summary(contract, period, total_days)
 
     @staticmethod
     def calculate_total_days_taken_value(vacation_summary):
@@ -89,11 +108,13 @@ class VacationSummaryService(VacationSummaryCalculator):
         return (granted_days - pending_days) - requested_days
 
     @staticmethod
-    def calculate_total_remaining_days_value(vacation_summary):
+    def calculate_total_remaining_days_value(
+        vacation_summary: VacationSummary,
+    ) -> int:
         """Devuelve la cantidad de dias pendientes de vacaciones"""
-        trips = VacationTripRepository.get_approved_and_pending_trips(
-            vacation_summary
-        )
+        trips = VacationTripRepository(
+            getCurrentTenant()
+        ).get_approved_and_pending_trips(vacation_summary)
         total_vacation_days = 0
         total_weekdays = 0
         total_saturdays = 0
